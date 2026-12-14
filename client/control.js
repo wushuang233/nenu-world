@@ -165,23 +165,16 @@ function drive(dt){
   if(brake)vt=0;
   let accel=brake?12.3:vel*forward<0?8.8:forward?5.83:2.72;
   vel+=clamp(vt-vel,-dt*accel,dt*accel);
-  turn=smooth(turn,vx,8.4,dt);
-  let rat=(min(1.86,1.16+.34*abs(vel))/(1+.0031*vel*vel))*band7(.035,1.06,abs(vel));
-  p.a+=turn*rat*dt*(vel<-.02?-1:1);
+  let err=angle(headA-p.a),dir=vel<-.02?-1:1;
+  let steerInput=abs(vx)>.05?vx:(abs(vel)>.1?clamp(err*2.4,-1,1)*dir:0);
+  turn=smooth(turn,steerInput,10.5,dt);
+  let rat=(min(2.25,1.35+.38*abs(vel))/(1+.0025*vel*vel))*band7(.035,.85,abs(vel));
+  if(abs(vx)<=.05&&abs(vel)>.1){
+   p.a+=clamp(err,-rat*dt*1.35,rat*dt*1.35);
+  }else{
+   p.a+=turn*rat*dt*dir;
+  }
   ds=vel*dt;dx=sin(p.a)*ds;dz=-cos(p.a)*ds;
- }else if(chase.lock){
-  if(abs(vel)<.001){footX7=footZ7=0}
-  const turnRate=pushing?1.95:2.35;
-  if(abs(vx)>.04){p.a=angle(p.a+vx*turnRate*dt)}
-  const speed=pushing?1.486:fast?5.1:1.943;
-  const fwd=vy>=0?vy:vy*.65;
-  let targetX=sin(p.a)*fwd*speed,targetZ=-cos(p.a)*fwd*speed;
-  let sx=targetX-footX7,sz=targetZ-footZ7,rate=(hop?2.17:!(vx||vy)?9.05:11.6)*dt;
-  let f=min(1,rate/max(.000001,hypot(sx,sz)));
-  footX7+=sx*f;footZ7+=sz*f;
-  vel=hypot(footX7,footZ7);
-  turn=smooth(turn,clamp(vx,-1,1),14,dt);
-  dx=footX7*dt;dz=footZ7*dt;ds=vel*dt*(fwd<0?-1:1);
  }else{
   if(abs(vel)<.001){footX7=footZ7=0}
   const a=lensYaw7(),w=max(1,hypot(vx,vy)),speed=(pushing?1.486:fast?5.1:1.943)/w;
@@ -190,7 +183,10 @@ function drive(dt){
   let f=min(1,rate/max(.000001,hypot(sx,sz)));
   footX7+=sx*f;footZ7+=sz*f;
   vel=hypot(footX7,footZ7);
-  if(vel>.052){
+  if(chase.lock){
+   let d=angle(headA-p.a);
+   p.a+=clamp(d*(1-Math.exp(-18*dt)),-14.2*dt,14.2*dt);
+  }else if(vel>.052){
    let aim=atan2(footX7,-footZ7),d=angle(aim-p.a);
    p.a+=clamp(d*(1-Math.exp(-21.7*dt)),-14.2*dt,14.2*dt)
   }
@@ -227,15 +223,11 @@ function drive(dt){
  lean=smooth(lean,steerTilt,8.55,dt);moving=smooth(moving,min(abs(vel)*.885,1),11.46,dt);
  mount=reduce?+ride:smooth(mount,+ride,12.75,dt);
  if(!ride)stride7(dt,dl,ds);else for(let l of legs)l.lock=null;
- if(chase.lock&&!drag){
-  let d=angle(p.a-headA);
-  headA+=d*(1-Math.exp(-14*dt));
-  if(abs(d)<.002){headA=p.a;chase.center=false}
- }else if(chase.center&&!drag){
+ if(chase.center&&!drag){
   let d=angle(p.a-headA);
   headA+=d*(1-Math.exp(-14.7*dt));if(abs(d)<.003){headA=p.a;chase.center=false}
- }else if(ride&&!drag&&vel>.35&&clock>=chase.manual){
-  headA+=angle(p.a-headA)*(1-Math.exp(-3.35*dt))
+ }else if(ride&&abs(vx)>.05&&!drag&&vel>.35){
+  headA+=angle(p.a-headA)*(1-Math.exp(-4.5*dt))
  }
  headA=angle(headA);if(abs(vel)>.012||vx||drag||ride)active=true;
  routeClock7(dt,dl);
