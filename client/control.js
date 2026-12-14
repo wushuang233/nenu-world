@@ -183,7 +183,7 @@ function drive(dt){
   let f=min(1,rate/max(.000001,hypot(sx,sz)));
   footX7+=sx*f;footZ7+=sz*f;
   vel=hypot(footX7,footZ7);
-  if(chase.lock){
+  if(chase.lock||pushing){
    let d=angle(headA-p.a);
    p.a+=clamp(d*(1-Math.exp(-18*dt)),-14.2*dt,14.2*dt);
   }else if(vel>.052){
