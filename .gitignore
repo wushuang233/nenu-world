@@ -1,0 +1,17 @@
+# Secrets and local room configuration (NEVER commit)
+.env
+private/
+
+# Build outputs
+public/play.html
+public/play.html.gz
+public/hashes.json
+public/campus.*.glb
+public/campus.*.glb.gz
+
+# Python / OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

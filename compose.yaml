@@ -1,0 +1,51 @@
+name: willow
+services:
+  game:
+    build: .
+    environment:
+      WILLOW_HTTP: "1"
+    user: "${APP_UID:?Run python3 manage.py init}:${APP_GID:?Run python3 manage.py init}"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    volumes:
+      - ./private:/srv/private:ro
+    networks: [inside]
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8878/healthz',timeout=4).status==200"]
+      interval: 20s
+      timeout: 6s
+      retries: 4
+      start_period: 10s
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
+  edge:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+      game:
+        condition: service_healthy
+    environment:
+      SITE_HOST: "${SITE_HOST:?Run python3 manage.py init}"
+    ports:
+      - "80:80"
+    networks: [default, inside]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
+networks:
+  inside:
+    internal: true
+volumes:
+  caddy_data:
+  caddy_config:

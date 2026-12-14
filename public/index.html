@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#163f35"><title>林风同游 · 净月微光</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#f8f6ee;color:#183d32;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(435px,.93fr)}
+main{display:grid;align-items:center;justify-items:center;padding:40px clamp(36px,5vw,88px)}
+.hero{display:flex;flex-direction:column;justify-content:space-between;color:#fff9e7;padding:clamp(32px,5vw,88px);background:linear-gradient(180deg,#0e241c94,transparent 48%,#0d2419bb),url(/avenue.jpg) center/cover no-repeat;min-height:100%}
+.header,.logo,.meta{display:flex;align-items:center;gap:13px}.header,.meta{justify-content:space-between}
+.logo{letter-spacing:.16em;font-weight:670}.meta,.hint,.eyebrow{font-size:12px;letter-spacing:.09em}.meta{opacity:.94}.meta div{display:flex;align-items:center;gap:8px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+h1{font-size:clamp(82px,10vw,160px);line-height:1.17;font-weight:570;letter-spacing:.04em}
+.hero .hint{letter-spacing:.2em;margin:18px 0 0}.form{max-width:358px;width:100%}
+h2{font-size:clamp(32px,3vw,48px);font-weight:640;letter-spacing:.025em;margin:13px 0}
+.eyebrow{color:#8c6230;display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:'';width:29px;height:1px;background:currentColor}
+p{line-height:1.75;color:#617269;font-size:14px}
+label{display:block;margin:21px 0 9px;font-weight:620;font-size:14px}
+input,button,a{font:inherit;font-size:16px}input{border:1px solid #cdd5c8;background:#fffefa;border-radius:12px;color:#203a32;width:100%;height:50px;padding:0 15px}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #cc954d;outline-offset:3px}input::placeholder{color:#87938c}
+button,a{background:#1d503f;color:white;border:0;border-radius:12px;min-height:52px;display:flex;width:100%;align-items:center;justify-content:space-between;padding:0 19px;font-weight:650;text-decoration:none;cursor:pointer;transition:background .16s}button:hover,a:hover{background:#133e30}button:disabled{opacity:.59}button span{font-size:22px;font-weight:450}.status{display:flex;gap:7px;align-items:center;letter-spacing:.04em;font-size:12px}.status:before{width:7px;height:7px;background:#c1e8b1;border-radius:50%;content:''}
+#message{min-height:28px;font-size:13px;padding:3px 0;color:#a33724;letter-spacing:0}#resume{margin-top:19px}
+.foot{margin-top:25px;border-top:1px solid #dce0d2;padding-top:16px;font-size:12px;line-height:1.8;color:#738078}
+[hidden]{display:none!important}
+@media(max-width:800px){body{display:block}.hero{min-height:248px;height:35svh;max-height:380px;padding:24px 8vw 20px}.hero .hint{margin-top:3px}.meta{display:none}h1{font-size:76px}.logo{font-size:14px}main{padding:29px 8vw 32px}.form{max-width:480px}h2{font-size:34px;margin:6px 0 8px}label{margin:15px 0 7px}.foot{margin-top:18px}input{height:47px}}
+</style></head>
+<body>
+<header class="hero"><div class="header"><div class="logo"><svg viewBox="0 0 36 36" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M18 34Q17 26 9 19T4 4Q10 1 18 7Q24 1 32 4Q34 11 27 19T18 34Z M18 32V7m0 16L7 7m11 16L29 7M18 16l-5-9m5 9l5-9"/></svg>净月微光</div><div class="status" id="online">邀请制同游</div></div>
+<div><h1>林风</h1><div class="hint">东北师范大学 · 净月校区</div></div>
+<div class="meta"><div>星华公寓前的秋天</div><span>JINGYUE / 01</span></div></header>
+<main><div class="form"><div class="eyebrow">同游入口</div><h2>在二号门碰头。</h2>
+<p>沿着树荫散步，骑车去球场。打开「同游」，和房间里的朋友说句话。</p>
+<a id="resume" href="/play" hidden>继续上次的同游</a>
+<form id="login" method="post" action="/enter" autocomplete="off">
+<label for="name">昵称</label><input id="name" placeholder="大家会看到这个名字" required maxlength="12" autocomplete="off">
+<label for="code">邀请码</label><input id="code" type="password" placeholder="向邀请人获取" required maxlength="64" autocomplete="off" spellcheck="false">
+<div class="hint" role="alert" id="message"></div>
+<button id="join" type="submit">进入校园 <span>→</span></button></form>
+<div class="foot">非校方项目 · 以游戏中位置为准，不读取设备定位。<br>附近玩家能看到你的角色。聊天全房间可见，不保存聊天历史。首次进入需下载约 10 MB，建议使用 Wi-Fi。</div></div></main>
+<script>
+const id=s=>document.getElementById(s);
+const sync=async()=>{
+ try{let r=await fetch('/session',{cache:'no-store'});if(!r.ok)throw Error();
+ let d=await r.json();id('online').textContent=d.online+' / '+d.limit+' 人在线';
+ id('resume').hidden=!d.name;if(d.name)id('resume').textContent='以 '+d.name+' 的身份继续  →'
+ }catch{id('online').textContent='暂时无法连接'}
+};
+sync();window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
+id('login').onsubmit=async e=>{
+ e.preventDefault();const btn=id('join'),tip=id('message');
+ btn.disabled=true;tip.textContent='';
+ try{let r=await fetch('/enter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:id('name').value,code:id('code').value})});
+ let data=await r.json();if(!r.ok){tip.textContent=data.error||'进入失败，请稍后再试。';return}
+ id('code').value='';btn.textContent='正在加载校园…';location.assign('/play')
+ }catch{tip.textContent='连接中断，请稍后重试。'}finally{btn.disabled=false}
+};
+</script></body></html>
