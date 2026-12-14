@@ -46,20 +46,58 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 .sp-pct{color:#ffefc7;font-weight:600}
 .sp-tip{margin-top:8px;font-size:11px;letter-spacing:.08em;color:#fff5;line-height:1.7}
 #hud[inert]{visibility:hidden!important}#hud[inert] *{pointer-events:none!important}
-#sheet article{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#1f483e48 transparent;scrollbar-gutter:stable}
-#sheet article::-webkit-scrollbar{width:7px;height:7px}
-#sheet article::-webkit-scrollbar-track{background:transparent;margin:18px 0}
-#sheet article::-webkit-scrollbar-thumb{background:#1f483e38;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
-#sheet article::-webkit-scrollbar-thumb:hover{background:#1f483e68;border:2px solid transparent;background-clip:padding-box}
-#sheet article::-webkit-scrollbar-button{display:none}
-#sheet{position:fixed;inset:0;z-index:40;isolation:isolate;display:flex;align-items:center;justify-content:center;background:#18282566;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
-article{width:min(760px,94vw);max-height:91dvh;overflow:auto;background:#fff9e9;color:#1d3637;padding:clamp(18px,3.2vh,28px);border-radius:22px;position:relative;box-shadow:0 25px 80px #122a2677}
-.sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-right:44px;margin-bottom:12px}
-.sheet-head h1{margin:2px 0 0;font-size:clamp(20px,2.5vw,25px)}
-.sheet-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:#e8e0cb;border:1px solid #d5cab0}
-.sheet-tabs button{padding:7px 14px;border-radius:99px;background:transparent;color:#3c5750;font-size:12.5px;font-weight:650}
-.sheet-tabs button[aria-selected=true]{background:#1e473f;color:#fff9eb;box-shadow:0 2px 8px #15332d33}
+#sheet{position:fixed;inset:0;z-index:40;isolation:isolate;background:#1a2d2b;overflow:hidden}
+#sheet article{position:relative;width:100%;height:100%;max-height:none;padding:0;margin:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;color:#fff8e6}
+.map-topbar{position:fixed;top:16px;left:16px;right:16px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.map-topbar>*{pointer-events:auto}
+.map-brand{display:flex;align-items:center;gap:12px;padding:7px 14px;border-radius:99px;background:rgba(13,30,31,0.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(232,201,122,0.28);box-shadow:0 8px 24px #0004}
+.map-brand b{font:700 16px/1 "Songti SC",serif;letter-spacing:.1em;color:#ffefc7;white-space:nowrap}
+.sheet-tabs{display:inline-flex;gap:3px;padding:3px;border-radius:99px;background:rgba(255,255,255,0.08)}
+.sheet-tabs button{padding:6px 13px;border-radius:99px;background:transparent;color:#bfd5ce;font-size:12px;font-weight:650;white-space:nowrap}
+.sheet-tabs button:hover{color:#fff}
+.sheet-tabs button[aria-selected=true]{background:#e8c97a;color:#17332e;box-shadow:0 2px 8px #0004}
+.map-ctrls{display:flex;align-items:center;gap:7px}
+.map-ctrls button,#close{width:38px;height:38px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(13,30,31,0.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(232,201,122,0.28);color:#ffefc7;font-size:18px;font-weight:600;box-shadow:0 6px 18px #0004}
+.map-ctrls button:hover,#close:hover{background:#24524a;border-color:#ffe8a3}
+#close{position:static;font-size:22px;font-weight:400}
+#planBox{position:fixed;inset:0;width:100vw;height:100dvh;margin:0;border:0;border-radius:0;background:#1a2d2b;z-index:1;transition:filter .25s ease}
+#sheet.sub-open #planBox{filter:blur(6px) brightness(.45);pointer-events:none}
+#plan{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#plan.dragging{cursor:grabbing}
+#plan.hover-hit{cursor:pointer}
+.map-bottom{position:fixed;left:16px;right:16px;bottom:14px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.map-bottom>*{pointer-events:auto}
+.map-status-row{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+#planHint,#planLegend{position:static;padding:6px 13px;border-radius:99px;background:rgba(13,30,31,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(232,201,122,0.26);color:#ffefc7;font-size:12px;letter-spacing:.04em;box-shadow:0 6px 18px #0004}
+#planLegend{display:inline-flex;align-items:center;gap:12px;color:#dcebe4}
+#planLegend span{display:inline-flex;align-items:center;gap:5px}
+#planLegend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.tab-pane{position:relative;z-index:4}
 .tab-pane[hidden]{display:none!important}
+.tab-pane.modal-pane{position:fixed;inset:72px 16px 20px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.modal-card{pointer-events:auto;width:min(640px,94vw);max-height:100%;overflow:auto;padding:24px 26px;border-radius:20px;background:rgba(15,34,35,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(232,201,122,0.28);color:#f3efe2;box-shadow:0 24px 64px #0008;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.modal-card::-webkit-scrollbar{width:6px}.modal-card::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:99px}
+.modal-card small{letter-spacing:.16em;color:#e8c97a;font:700 11px/1.1 Georgia}
+.modal-card h2{margin:6px 0 12px;font:700 22px/1.3 "Songti SC",serif;color:#ffefc7}
+.modal-card p{font-size:13px;margin:10px 0;color:#c3d7d0;line-height:1.65}
+.modal-card button{display:inline-flex;gap:6px;padding:9px 15px;border-radius:40px;background:#e8c97a;color:#17332e;font-weight:700;font-size:12.5px}
+.modal-card button:hover{background:#f5da94}
+.modal-card #reset,.modal-card #shuffle{background:rgba(255,255,255,0.1);color:#eef4f1}
+.modal-card #tasks7{background:transparent;padding:0;margin:0;border:0}
+.modal-card #tasks7 .cards7 section{background:rgba(255,255,255,0.06);border:1px solid rgba(255,244,214,0.14);color:#eef4f1}
+.modal-card #tasks7 .cards7 strong{color:#ffefc7}
+.modal-card #tasks7 .cards7 p{color:#bfd4cd}
+.modal-card #tasks7 #best7{color:#f0c47a}
+.modal-card #castBar{color:#dcebe4}
+.modal-card #castBar button{background:rgba(255,255,255,0.08);color:#dcebe4;border-color:rgba(255,255,255,0.2)}
+.modal-card #castBar button[aria-pressed=true]{background:#e8c97a;color:#17332e;border-color:#e8c97a}
+.modal-card select{background:rgba(255,255,255,0.1);color:#fff8e6;border:1px solid rgba(255,244,214,0.24);border-radius:10px;padding:7px 10px}
+.modal-card select option{background:#15302f;color:#fff8e6}
+.map-quick{max-width:min(960px,100%);display:flex;gap:6px;overflow-x:auto;padding:6px 10px;border-radius:99px;background:rgba(13,30,31,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,244,214,0.18);scrollbar-width:none;box-shadow:0 8px 24px #0004}
+.map-quick::-webkit-scrollbar{display:none}
+.map-quick button{flex:none;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,0.08);color:#f3efe2;font-size:12px;font-weight:600;white-space:nowrap}
+.map-quick button:hover{background:#e8c97a;color:#17332e}
+@media(max-width:680px){.map-brand b{display:none}.map-topbar{top:10px;left:10px;right:10px}.map-bottom{left:10px;right:10px;bottom:10px}}
 #tabBoard{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #tabBoard[hidden]{display:none!important}
 .tb-card{width:min(420px,90vw);padding:16px 18px;border-radius:18px;background:rgba(12,28,30,0.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(232,201,122,0.3);color:#fff8e6;box-shadow:0 20px 54px #0007}
@@ -72,19 +110,6 @@ article{width:min(760px,94vw);max-height:91dvh;overflow:auto;background:#fff9e9;
 .tb-row small{color:#9ab8b0;font-size:11.5px;margin-left:6px}
 .tb-tag{font-size:11.5px;color:#ffe4a0;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,0.08)}
 .tb-foot{margin-top:10px;font-size:11px;color:#9ab8b0;text-align:center}
-article,article *{touch-action:pan-y}
-article small{letter-spacing:.19em;color:#996831;font:700 11px/1.1 Georgia;}
-h1{font:700 clamp(22px,3vw,27px)/1.28 "Songti SC",serif;letter-spacing:.08em;margin:6px 0 16px}
-article p{font-size:14px;margin:12px 0;color:#536565}
-article button{display:inline-flex;gap:6px;padding:10px 16px;border-radius:40px;background:#234942;color:#fff9eb;font-weight:600}
-#reset{background:#ece5d3;color:#304744}
-#close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;font-size:24px;font-weight:400;padding:0;z-index:2}
-#planBox{position:relative;width:min(100%,calc(52vh * 1560 / 960));margin:0 auto 12px;border-radius:16px;overflow:hidden;border:2px solid #20453e42;background:#1d3331;box-shadow:0 10px 28px #152b2726,inset 0 0 0 1px #ffefc722}
-#plan{width:100%;aspect-ratio:1560/960;height:auto;display:block;cursor:pointer;touch-action:manipulation}
-#planHint{position:absolute;top:10px;left:10px;padding:5px 11px;border-radius:99px;background:#142c28d9;color:#ffefc7;font-size:11px;letter-spacing:.05em;border:1px solid #e8c97a44;pointer-events:none;backdrop-filter:blur(4px);box-shadow:0 4px 12px #0003}
-#planLegend{position:absolute;bottom:8px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:10px;background:#142c28cc;color:#e6f0e8;font-size:11px;letter-spacing:.04em;border:1px solid #ffffff1a;pointer-events:none;backdrop-filter:blur(4px)}
-#planLegend span{display:inline-flex;align-items:center;gap:5px}
-#planLegend i{display:inline-block;width:8px;height:8px;border-radius:50%}
 #sub{font-size:11px;color:#716b5c}
 .touchOnly{display:none}
 body.touch .touchOnly{display:flex}
@@ -153,7 +178,7 @@ body.touch #view{top:calc(var(--top) + 144px)}
 #locate{position:absolute;right:var(--gap);top:calc(var(--top) + 141px);padding:7px 13px;border-radius:17px;letter-spacing:.04em;color:#fff2bd;font-size:12px;background:#162f3fcb;box-shadow:inset 0 0 0 1px #ffffff2a;pointer-events:auto}
 body.touch #locate{top:calc(var(--top) + 187px)}#locate span{font-weight:bold}
 @media(max-height:460px){body.touch #locate{top:calc(var(--top) + 51px);right:calc(var(--gap) + 121px)}}
-#go,#reset{padding:8px 15px}#sheet article{max-height:94dvh;overflow-y:auto;touch-action:pan-y}#sheet article *{touch-action:pan-y}
+#go,#reset{padding:8px 15px}
 
 #curb{position:absolute;left:50%;right:auto;translate:-50% 0;bottom:calc(var(--btm) + 112px);border-radius:99px;padding:9px 16px;font-size:13px;font-weight:650;background:rgba(16,42,44,0.88);border:1px solid rgba(255,244,214,0.3);color:#ffedc6;box-shadow:0 8px 22px #0004}#curb.ok{background:#f2d281;color:#1b332e;border-color:#fff4d2}
 #shuffle{background:#d7e7e2;color:#173832;border-radius:24px;padding:9px 13px;font-size:12px}
@@ -421,30 +446,36 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <div id="card5" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden><article>
 <small id="cardPlace"></small><h2 id="cardTitle"></h2><p id="cardStory"></p><div id="stamp5"></div>
 <button id="fold">收好，继续走</button></article></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-label="校园地图与玩法" hidden><article><button id="close" aria-label="收起">×</button>
-<div class="sheet-head"><div><small>JINGYUE　/　CAMPUS MAP</small><h1>净月微光 · 晚风</h1></div>
-<div class="sheet-tabs" role="tablist"><button type="button" role="tab" data-tab="map" aria-selected="true">校园地图</button><button type="button" role="tab" data-tab="quests" aria-selected="false">校园挑战</button><button type="button" role="tab" data-tab="guide" aria-selected="false">角色与指南</button></div></div>
-
-<div class="tab-pane" data-pane="map">
-<div id="planBox"><canvas width="1560" height="960" id="plan" aria-label="交互式校园地图，点击任意地标或空地传送"></canvas><div id="planHint">点击任意地标、同伴或空地即可传送</div><div id="planLegend"><div><span><i style="background:#3da9fc;box-shadow:0 0 6px #3da9fc"></i>我</span>　<span><i style="background:#ff8566;box-shadow:0 0 6px #ff8566"></i>同伴</span>　<span><i style="background:#ffd044"></i>单车</span>　<span><i style="background:#e8bb62"></i>挑战</span></div><span>支持直接点击传送</span></div></div>
-<div id="quick"><button data-stop="41">进图书馆</button><button data-stop="42">去一食堂</button><button data-stop="43">书香小径</button><button data-stop="44">西场外沿</button><button data-stop="45">东区跑道</button><button data-stop="46">校墙边</button><button data-stop="50">看台前排</button><button data-stop="51">星华</button><button data-stop="52">日华</button><button data-stop="53">月华</button><button data-stop="54">春华</button><button data-stop="55">去二食堂</button><button data-stop="56">去体育馆</button><button data-stop="6">看紫光桥</button><button data-stop="57">看足球门</button><button data-stop="58">看篮球架</button><button data-stop="61">场间小路</button></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="校园地图与玩法" hidden><article>
+<div id="planBox"><canvas width="1560" height="960" id="plan" aria-label="全屏交互式校园地图，拖动平移、滚轮缩放、点击传送"></canvas></div>
+<div class="map-topbar">
+ <div class="map-brand"><b>净月校园地图</b><div class="sheet-tabs" role="tablist"><button type="button" role="tab" data-tab="map" aria-selected="true">校园地图</button><button type="button" role="tab" data-tab="quests" aria-selected="false">校园挑战</button><button type="button" role="tab" data-tab="guide" aria-selected="false">角色与指南</button></div></div>
+ <div class="map-ctrls"><button type="button" id="mapIn" title="放大地图">+</button><button type="button" id="mapOut" title="缩小地图">−</button><button type="button" id="mapMe" title="定位到我">◎</button><button id="close" aria-label="关闭地图 [M / Esc]" title="关闭 [M / Esc]">×</button></div>
 </div>
 
-<div class="tab-pane" data-pane="quests" hidden>
+<div class="tab-pane" data-pane="map">
+ <div class="map-bottom">
+  <div class="map-status-row"><div id="planHint">拖动平移 · 滚轮缩放 · 点击地标/同伴/空地即可传送</div><div id="planLegend"><span><i style="background:#3da9fc;box-shadow:0 0 6px #3da9fc"></i>我</span><span><i style="background:#ff8566;box-shadow:0 0 6px #ff8566"></i>同伴</span><span><i style="background:#ffd044"></i>单车</span><span><i style="background:#e8bb62"></i>挑战</span></div></div>
+  <div id="quick" class="map-quick"><button data-stop="41">进图书馆</button><button data-stop="42">去一食堂</button><button data-stop="55">去二食堂</button><button data-stop="56">去体育馆</button><button data-stop="6">紫光桥</button><button data-stop="51">星华</button><button data-stop="52">日华</button><button data-stop="53">月华</button><button data-stop="54">春华</button><button data-stop="43">书香小径</button><button data-stop="44">西场外沿</button><button data-stop="45">东区跑道</button><button data-stop="50">看台前排</button><button data-stop="57">足球门</button><button data-stop="58">篮球架</button></div>
+ </div>
+</div>
+
+<div class="tab-pane modal-pane" data-pane="quests" hidden><div class="modal-card">
 <section id="tasks7"><small>THREE WAYS TO WALK HOME / 校园挑战</small><h2>顺路玩一局</h2><div class="cards7">
 <section><strong>风线计时 · 紫光桥</strong><p>从一号门往西骑，依次过六道标记。第一道开始计时，最后一道出成绩。</p><div id="best7"></div><button type="button" id="race7">去一号门起点</button></section>
 <section><strong>净月邮戳 · 三处留念</strong><p>星华公寓门前、紫光桥边、图书馆借还台。走近印记，点盖章或按 E。</p><div id="punch7"></div><button type="button" id="post7">开始集章</button></section></div>
 <button type="button" id="stop7" hidden>退出当前挑战</button></section>
-</div>
+</div></div>
 
-<div class="tab-pane" data-pane="guide" hidden>
+<div class="tab-pane modal-pane" data-pane="guide" hidden><div class="modal-card">
+<small>CHARACTER &amp; CONTROLS</small><h2>角色与操作指南</h2>
 <div id="castBar" role="group" aria-label="切换角色"><span>角色</span><button id="cast8" aria-pressed="true">男生</button><button id="cast9" aria-pressed="false">女生</button><small>K 切换</small></div>
 <div class="trip"><select id="dest" aria-label="选择传送地点"></select><button id="travel">到这里</button><button id="follow7">侧面跟拍</button><button id="invert7" type="button" aria-pressed="false">上下反转 · 关</button><button id="mouse7" class="desk" type="button">鼠标跟看 X</button></div>
-<p style="font-size:12px;margin:8px 0;color:#3b675b">球门和篮架可近看，公寓可在门外取景，点「取景」或按 P。选「看台前排」，按 E 坐下，再按 E 起身。图书馆、两座食堂和体育馆可入内。到门口按 E 或点金色按钮；室内按 P 换视角，Q 出门。二食堂右边上楼，体育馆走到罚球线附近按 E 投篮。</p>
-<p id="tip">步行 WASD 按镜头方向前后左右移动，Shift 跑，空格跳。拖动画面独立转镜头，C 回正，滚轮调整距离。骑车后 W/S 前后、A/D 转把，空格刹车，E 上下车，F 宽路旁放车。M 看地图，长按 Tab 看在线玩家，Enter 聊天，U 挑战，Z 全屏。</p>
-<p id="sub">蓝箭头是你，彩点是车架。选 P 编号可直达车架。L 切换轻量画质。按 N 或在取景时点「看路人」跟拍，再按 N 返回。路上 E 下车推行，再按 E 骑车；架旁 E 还车。宽路旁 F 亮起可原地放车，避开树和路口。骑车或推行时传送，车辆会归还原车位。V 俯瞰，拖动旋转，滚轮缩放，C 看白模。<br>底图：东北师大净月校区 2024 总平面图与 © OpenStreetMap contributors（ODbL 1.0，openstreetmap.org/copyright）。地面米制，楼高、立面、绿化、缓坡及局部道路推定，导览馆名按 G 隐藏。仅供漫游，非导航或测绘成果。</p>
-<button id="go">继续逛逛</button> <button id="reset">回校门并重置车辆</button> <button id="shuffle">回校门换批车位</button>
-</div>
+<p style="font-size:12.5px;margin:8px 0;color:#9fd8c6">图书馆、两座食堂和体育馆可入内；到门口按 E 进入，室内按 P 换视角，Q 出门。二食堂右边上楼，体育馆罚球线附近按 E 投篮。</p>
+<p id="tip">WASD 移动 · Shift 奔跑 · Space 跳跃/刹车 · E 上下车/互动 · F 路旁放车 · Q 快速下车 · M 全屏地图 · 长按 Tab 看在线玩家 · Enter 聊天 · U 挑战 · T 日夜 · Y 下雨 · Z 全屏。</p>
+<p id="sub">底图：东北师大净月校区 2024 总平面图与 © OpenStreetMap contributors（ODbL 1.0）。仅供漫游，非导航或测绘成果。</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button id="go">继续逛逛</button> <button id="reset">回校门并重置车辆</button> <button id="shuffle">回校门换批车位</button></div>
+</div></div>
 </article></div>
 <script>__THREE__</script><script>
 const site=__DATA__;
@@ -2215,12 +2246,23 @@ const planPins=[
  [-803,248,'高级公寓',16],[-116,88,'传媒',4],[-395,112,'二食堂',55],[-396,-110,'一食堂',42],[-252,324,'体育馆',56]
 ];
 let planHover=null,planCursor=null,planPinBoxes=[];
+const planView={x:-277,z:161,scale:1,base:1,dpr:1,drag:null,moved:false};
+function fitPlanCanvas(reset=false){
+ const c=$('plan');if(!c)return;
+ const dpr=min(2,devicePixelRatio||1),W=max(320,Math.round(innerWidth*dpr)),H=max(240,Math.round(innerHeight*dpr));
+ if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+ planView.dpr=dpr;
+ planView.base=min(W/1440,H/880);
+ if(reset||!planView.scale){planView.x=-277;planView.z=161;planView.scale=planView.base}
+}
 
 function mapping(big=false){
  if(inside5&&!big){miniRoom();return}
+ if(big)fitPlanCanvas(false);
  const c=big?$('plan'):$('mini'),g=c.getContext('2d'),W=c.width,H=c.height;
- let scale=big?1.055:1.43;
- let focusX=big?-277:p.x,focusZ=big?161:p.z;
+ const dpr=big?planView.dpr:1;
+ let scale=big?planView.scale:1.43;
+ let focusX=big?planView.x:p.x,focusZ=big?planView.z:p.z;
  let X=x=>W/2+(x-focusX)*scale,Z=z=>H/2+(z-focusZ)*scale;
  function disk(x,z,r,c){g.fillStyle=c;g.beginPath();g.arc(X(x),Z(z),r*scale,0,tau);g.fill()}
  function poly(q,color,stroke,lw=1){g.beginPath();q.forEach(([x,y],j)=>j?g.lineTo(X(x),Z(y)):g.moveTo(X(x),Z(y)));g.closePath();if(color){g.fillStyle=color;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
@@ -2228,40 +2270,40 @@ function mapping(big=false){
  function pill(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 
  // Cozy twilight-sage RPG map base
- g.fillStyle=big?'#233937':'#2a413e';g.fillRect(0,0,W,H);
+ g.fillStyle=big?'#1c302e':'#2a413e';g.fillRect(0,0,W,H);
  if(big){
-  g.strokeStyle='rgba(255,244,214,0.06)';g.lineWidth=1;
-  for(let gx=-1000;gx<=500;gx+=100){let sx=X(gx);g.beginPath();g.moveTo(sx,0);g.lineTo(sx,H);g.stroke()}
-  for(let gz=-400;gz<=700;gz+=100){let sz=Z(gz);g.beginPath();g.moveTo(0,sz);g.lineTo(W,sz);g.stroke()}
+  g.strokeStyle='rgba(255,244,214,0.055)';g.lineWidth=1*dpr;
+  for(let gx=-1400;gx<=900;gx+=100){let sx=X(gx);if(sx>=0&&sx<=W){g.beginPath();g.moveTo(sx,0);g.lineTo(sx,H);g.stroke()}}
+  for(let gz=-600;gz<=900;gz+=100){let sz=Z(gz);if(sz>=0&&sz<=H){g.beginPath();g.moveTo(0,sz);g.lineTo(W,sz);g.stroke()}}
  }
- poly(site.osp,big?'#4e7562':'#567e6a','rgba(195,224,196,0.28)',big?2.4:1.6);
- for(let a of site.wet){poly(a,'#2d7a92','rgba(148,225,242,0.35)',big?2.2:1.4)}
+ poly(site.osp,big?'#4a705e':'#567e6a','rgba(195,224,196,0.28)',(big?2:1.6)*dpr);
+ for(let a of site.wet){poly(a,'#2d7a92','rgba(148,225,242,0.35)',(big?1.8:1.4)*dpr)}
  // Road casing + sandstone surface
- for(let t of site.roads)line(t.q,t.w+(big?4.4:4.6),'rgba(24,42,39,0.45)');
+ for(let t of site.roads)line(t.q,t.w+(big?4.4:4.6),'rgba(20,36,34,0.45)');
  for(let t of site.roads)line(t.q,t.w+(big?1.6:2.6),t.kind=='walk'?'#d8ceb2':'#efe5cb');
  for(let [x,z,r,h,a] of site.tracks){
   let l=[[x-.5*sin(a)*h,z-.5*cos(a)*h],[x+.5*sin(a)*h,z+.5*cos(a)*h]];
   line(l,r*2+3,'rgba(24,42,39,0.35)');line(l,r*2,'#c76b4c');line(l,r*2-18,'#458a68');
  }
- for(let [x,z,w,d,a] of site.courts)poly([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([u,v])=>[x+u*cos(a)+v*sin(a),z+v*cos(a)-u*sin(a)]),'#c9916d','rgba(255,244,214,0.3)',1.2);
+ for(let [x,z,w,d,a] of site.courts)poly([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([u,v])=>[x+u*cos(a)+v*sin(a),z+v*cos(a)-u*sin(a)]),'#c9916d','rgba(255,244,214,0.3)',1.1*dpr);
  disk(0,0,58,'#5d8d59');disk(0,0,24,'#ebd9b6');disk(0,0,6,'#9b8e7c');
  for(let a of ways.lanes)line(a.q,a.w+(big?.6:1.15),'#f6ebd0');
  for(let s of ways.runs)line(s.q,s.kind==='mesh'?1.28:1.73,s.kind==='mesh'?'#3d6971':'#555b52');
 
  // 3D drop-shadowed building footprints
- g.save();g.translate(big?4:2,big?6:3);
- for(let a of site.buildings)if(a.id!==81)poly(a.p,'rgba(14,27,25,0.42)');
- for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'rgba(14,27,25,0.42)');
+ g.save();g.translate((big?3.5:2)*dpr,(big?5.5:3)*dpr);
+ for(let a of site.buildings)if(a.id!==81)poly(a.p,'rgba(12,24,22,0.44)');
+ for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'rgba(12,24,22,0.44)');
  g.restore();
- for(let a of site.buildings)if(a.id!==81)poly(a.p,'#c87252','rgba(255,236,204,0.22)',big?1.1:.7);
- for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'#b55b40','rgba(255,236,204,0.26)',big?1.1:.7);
+ for(let a of site.buildings)if(a.id!==81)poly(a.p,'#c87252','rgba(255,236,204,0.22)',(big?1:.7)*dpr);
+ for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'#b55b40','rgba(255,236,204,0.26)',(big?1:.7)*dpr);
  for(let a of site.hard)poly(a,'#8c553b');
- for(let d of ways.doors){disk(d.x,d.z,big?6.4:4.3,'#fff7d6');disk(d.x,d.z,big?4.1:3.0,'#179886')}
+ for(let d of ways.doors){disk(d.x,d.z,big?6.2:4.3,'#fff7d6');disk(d.x,d.z,big?4:3.0,'#179886')}
 
  // Bikes
  for(let i=0;i<cycles.length;i++)if(i!==chosen||(!ride&&!pushing)){
   let {q,k}=cycles[i];if(!big&&space(q,p)>120)continue;
-  g.beginPath();g.arc(X(q.x)+(big?k*7-7:0),Z(q.z),big?6.2:5.5,0,tau);g.fillStyle=colourWays[k].css;g.fill();g.strokeStyle='#19312d';g.lineWidth=1.8;g.stroke();
+  g.beginPath();g.arc(X(q.x)+(big?(k*5-5)*dpr:0),Z(q.z),(big?4.2:5.5)*dpr,0,tau);g.fillStyle=colourWays[k].css;g.fill();g.strokeStyle='#19312d';g.lineWidth=1.5*dpr;g.stroke();
  }
  if(!ride&&!pushing&&!big){let dx=X(park.x)-W/2,dz=Z(park.z)-H/2,r=hypot(dx,dz),f=big?1:min(1,(W/2-25)/max(1,r));
   g.save();g.translate(W/2+dx*f,H/2+dz*f);g.rotate(f<1?atan2(dx,-dz):0);g.fillStyle=colourWays[cycles[chosen].k].css;g.strokeStyle='#243b36';g.lineWidth=3.6;g.beginPath();g.arc(0,0,15,0,tau);g.fill();g.stroke();
@@ -2271,72 +2313,73 @@ function mapping(big=false){
  let guess7=targetTask7();
  if(guess7&&guess7.room===0){
   const gx=X(guess7.x),gz=Z(guess7.z);
-  g.beginPath();g.arc(gx,gz,big?22:18,0,tau);g.fillStyle='rgba(232,187,98,0.25)';g.fill();
-  g.beginPath();g.arc(gx,gz,big?11:10,0,tau);g.fillStyle='#f4c96b';g.fill();g.strokeStyle='#1d3632';g.lineWidth=3;g.stroke();
+  g.beginPath();g.arc(gx,gz,(big?16:18)*dpr,0,tau);g.fillStyle='rgba(232,187,98,0.25)';g.fill();
+  g.beginPath();g.arc(gx,gz,(big?8:10)*dpr,0,tau);g.fillStyle='#f4c96b';g.fill();g.strokeStyle='#1d3632';g.lineWidth=2.5*dpr;g.stroke();
  }
 
- // Online companions on map!
+ // Online companions on map
  for(const m of room.others.values()){
   const mx=X(m.x),mz=Z(m.z);
   g.save();g.translate(mx,mz);
-  g.beginPath();g.arc(0,0,big?18:11,0,tau);g.fillStyle='rgba(255,133,102,0.26)';g.fill();
-  g.beginPath();g.moveTo(0,big?-12:-7);g.lineTo(big?10:6,0);g.lineTo(0,big?12:7);g.lineTo(big?-10:-6,0);g.closePath();
-  g.fillStyle='#ff8566';g.strokeStyle='#fff8dc';g.lineWidth=big?3:2;g.fill();g.stroke();
+  g.beginPath();g.arc(0,0,(big?13:11)*dpr,0,tau);g.fillStyle='rgba(255,133,102,0.28)';g.fill();
+  const s0=(big?8.5:6.5)*dpr;
+  g.beginPath();g.moveTo(0,-s0);g.lineTo(s0*.82,0);g.lineTo(0,s0);g.lineTo(-s0*.82,0);g.closePath();
+  g.fillStyle='#ff8566';g.strokeStyle='#fff8dc';g.lineWidth=2.2*dpr;g.fill();g.stroke();
   if(big&&m.flag){
    const nm=(m.flag.textContent||'').replace(/^◆\s*/,'').split(' · ')[0];
-   if(nm){g.font='600 18px system-ui,sans-serif';g.textAlign='center';g.textBaseline='top';
-    let tw=g.measureText(nm).width+16;pill(-tw/2,15,tw,26,13);g.fillStyle='rgba(22,44,40,0.9)';g.fill();
-    g.fillStyle='#ffd6c7';g.fillText(nm,0,19)}
+   if(nm){g.font='600 '+Math.round(12*dpr)+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='top';
+    let tw=g.measureText(nm).width+12*dpr,th=18*dpr;pill(-tw/2,s0+4*dpr,tw,th,th/2);g.fillStyle='rgba(18,38,36,0.9)';g.fill();
+    g.fillStyle='#ffd6c7';g.fillText(nm,0,s0+7*dpr)}
   }
   g.restore();
  }
 
  // Player marker with directional vision cone
  let marker5=inside5?anchor5:p;g.save();g.translate(X(marker5.x),Z(marker5.z));g.rotate(marker5.a);
- const cone=g.createRadialGradient(0,0,4,0,-48,big?88:62);
+ const coneR=(big?54:62)*dpr;
+ const cone=g.createRadialGradient(0,0,3*dpr,0,-coneR*.6,coneR);
  cone.addColorStop(0,'rgba(85,196,255,0.42)');cone.addColorStop(1,'rgba(85,196,255,0)');
- g.fillStyle=cone;g.beginPath();g.moveTo(0,0);g.arc(0,0,big?88:62,-PI/2-.52,-PI/2+.52);g.closePath();g.fill();
- g.beginPath();g.arc(0,0,big?24:18,0,tau);g.fillStyle='rgba(61,169,252,0.24)';g.fill();
- g.beginPath();g.moveTo(0,-22);g.lineTo(14,16);g.lineTo(0,9);g.lineTo(-14,16);g.closePath();
- g.strokeStyle='#fff';g.fillStyle='#2a94f4';g.lineWidth=4.5;g.stroke();g.fill();g.restore();
+ g.fillStyle=cone;g.beginPath();g.moveTo(0,0);g.arc(0,0,coneR,-PI/2-.52,-PI/2+.52);g.closePath();g.fill();
+ g.beginPath();g.arc(0,0,(big?15:18)*dpr,0,tau);g.fillStyle='rgba(61,169,252,0.24)';g.fill();
+ const pr=(big?.72:1)*dpr;
+ g.beginPath();g.moveTo(0,-20*pr);g.lineTo(13*pr,14*pr);g.lineTo(0,8*pr);g.lineTo(-13*pr,14*pr);g.closePath();
+ g.strokeStyle='#fff';g.fillStyle='#2a94f4';g.lineWidth=3.6*pr;g.stroke();g.fill();g.restore();
 
- // Stylized clickable landmark pins + compass + scale on big map
+ // Stylized clickable landmark pins + compass on full-screen map
  if(big){
   planPinBoxes=[];
   g.textAlign='center';g.textBaseline='middle';
   for(let idx=0;idx<planPins.length;idx++){
    const [lx,ly,t,si]=planPins[idx],sx=X(lx),sy=Z(ly),hov=planHover?.type==='pin'&&planHover.idx===idx;
-   g.font=(hov?'700 24px':'600 22px')+' system-ui,"PingFang SC",sans-serif';
-   const tw=g.measureText(t).width,bw=tw+30,bh=hov?40:36,bx=sx-bw/2,by=sy-bh/2;
+   const fs=Math.round((hov?14.5:13)*dpr);
+   g.font=(hov?'700 ':'600 ')+fs+'px system-ui,"PingFang SC",sans-serif';
+   const tw=g.measureText(t).width,bw=tw+24*dpr,bh=(hov?28:25)*dpr,bx=sx-bw/2,by=sy-bh/2;
    planPinBoxes.push({x:bx,y:by,w:bw,h:bh,idx,name:t,stop:si,lx,ly});
    g.save();
-   g.shadowColor='rgba(10,22,20,0.48)';g.shadowBlur=hov?16:8;g.shadowOffsetY=3;
+   g.shadowColor='rgba(10,22,20,0.45)';g.shadowBlur=(hov?14:7)*dpr;g.shadowOffsetY=2*dpr;
    pill(bx,by,bw,bh,bh/2);
-   g.fillStyle=hov?'#24594c':'rgba(19,43,39,0.92)';g.fill();
+   g.fillStyle=hov?'#24594c':'rgba(17,39,36,0.9)';g.fill();
    g.shadowColor='transparent';
-   g.strokeStyle=hov?'#ffe8a3':'rgba(232,201,122,0.58)';g.lineWidth=hov?3:1.8;g.stroke();
-   g.beginPath();g.arc(bx+13,sy,hov?4.5:3.6,0,tau);g.fillStyle=hov?'#ffe8a3':'#d8bc76';g.fill();
-   g.fillStyle=hov?'#ffffff':'#fff6dc';g.fillText(t,sx+5,sy+1);
+   g.strokeStyle=hov?'#ffe8a3':'rgba(232,201,122,0.55)';g.lineWidth=(hov?2.2:1.3)*dpr;g.stroke();
+   g.beginPath();g.arc(bx+10*dpr,sy,(hov?3.3:2.6)*dpr,0,tau);g.fillStyle=hov?'#ffe8a3':'#d8bc76';g.fill();
+   g.fillStyle=hov?'#ffffff':'#fff6dc';g.fillText(t,sx+4*dpr,sy+.5*dpr);
    g.restore();
   }
-  // Hover cursor target ring for free-click teleport
-  if(planCursor&&!planHover){
+  if(planCursor&&!planHover&&!planView.drag){
    g.save();g.translate(planCursor.cx,planCursor.cy);
-   g.beginPath();g.arc(0,0,18,0,tau);g.strokeStyle='#ffe8a3';g.lineWidth=2.5;g.setLineDash([6,5]);g.stroke();
-   g.setLineDash([]);g.beginPath();g.arc(0,0,4,0,tau);g.fillStyle='#ffe8a3';g.fill();
+   g.beginPath();g.arc(0,0,12*dpr,0,tau);g.strokeStyle='#ffe8a3';g.lineWidth=1.8*dpr;g.setLineDash([4*dpr,4*dpr]);g.stroke();
+   g.setLineDash([]);g.beginPath();g.arc(0,0,2.8*dpr,0,tau);g.fillStyle='#ffe8a3';g.fill();
    g.restore();
   }
-  // Soft game-map edge vignette
-  const vig=g.createRadialGradient(W/2,H/2,H*.38,W/2,H/2,W*.62);
-  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(12,24,22,0.38)');
+  // Soft edge vignette
+  const vig=g.createRadialGradient(W/2,H/2,min(W,H)*.36,W/2,H/2,max(W,H)*.66);
+  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(10,20,19,0.42)');
   g.fillStyle=vig;g.fillRect(0,0,W,H);
-  // Stylized compass rose & scale bar
-  g.save();g.translate(1476,84);g.beginPath();g.arc(0,0,44,0,tau);g.fillStyle='rgba(19,43,39,0.82)';g.fill();g.strokeStyle='rgba(232,201,122,0.5)';g.lineWidth=2;g.stroke();
-  g.rotate(.4653);g.fillStyle='#e8c97a';g.beginPath();g.moveTo(0,-28);g.lineTo(9,12);g.lineTo(0,5);g.lineTo(-9,12);g.closePath();g.fill();
-  g.fillStyle='#ffefc7';g.font='700 18px Georgia,serif';g.fillText('N',0,-34);g.restore();
-  g.fillStyle='rgba(19,43,39,0.78)';pill(32,812,136,44,12);g.fill();
-  g.fillStyle='#e8c97a';g.fillRect(48,841,100*scale,5);
-  g.fillStyle='#ffefc7';g.font='600 18px system-ui,sans-serif';g.fillText('100 m',100,827);
+  // Compass rose (top-right below controls)
+  const cr=28*dpr;
+  g.save();g.translate(W-44*dpr,98*dpr);g.beginPath();g.arc(0,0,cr,0,tau);g.fillStyle='rgba(15,34,33,0.8)';g.fill();g.strokeStyle='rgba(232,201,122,0.45)';g.lineWidth=1.5*dpr;g.stroke();
+  g.rotate(.4653);g.fillStyle='#e8c97a';g.beginPath();g.moveTo(0,-17*dpr);g.lineTo(6*dpr,8*dpr);g.lineTo(0,3*dpr);g.lineTo(-6*dpr,8*dpr);g.closePath();g.fill();
+  g.fillStyle='#ffefc7';g.font='700 '+Math.round(11*dpr)+'px Georgia,serif';g.fillText('N',0,-21*dpr);g.restore();
  }
 }
 function jumpXY(wx,wz,label){
@@ -2365,37 +2408,69 @@ function jumpXY(wx,wz,label){
  function planCoords(e){
   const r=cvPlan.getBoundingClientRect();
   const cx=(e.clientX-r.left)*cvPlan.width/r.width,cy=(e.clientY-r.top)*cvPlan.height/r.height;
-  const wx=-277+(cx-cvPlan.width/2)/1.055,wz=161+(cy-cvPlan.height/2)/1.055;
+  const wx=planView.x+(cx-cvPlan.width/2)/planView.scale,wz=planView.z+(cy-cvPlan.height/2)/planView.scale;
   return {cx,cy,wx,wz};
  }
  function hitPlan(cx,cy){
-  for(const b of planPinBoxes)if(cx>=b.x-6&&cx<=b.x+b.w+6&&cy>=b.y-6&&cy<=b.y+b.h+6)return {type:'pin',idx:b.idx,name:b.name,stop:b.stop};
+  const pad=5*planView.dpr;
+  for(const b of planPinBoxes)if(cx>=b.x-pad&&cx<=b.x+b.w+pad&&cy>=b.y-pad&&cy<=b.y+b.h+pad)return {type:'pin',idx:b.idx,name:b.name,stop:b.stop};
   for(const m of room.others.values()){
-   const mx=cvPlan.width/2+(m.x+277)*1.055,mz=cvPlan.height/2+(m.z-161)*1.055;
-   if(hypot(cx-mx,cy-mz)<=22){
+   const mx=cvPlan.width/2+(m.x-planView.x)*planView.scale,mz=cvPlan.height/2+(m.z-planView.z)*planView.scale;
+   if(hypot(cx-mx,cy-mz)<=18*planView.dpr){
     const nm=(m.flag?.textContent||'同伴').replace(/^◆\s*/,'').split(' · ')[0];
     return {type:'peer',x:m.x,z:m.z,name:nm};
    }
   }
   return null;
  }
+ cvPlan.addEventListener('pointerdown',e=>{
+  if($('sheet').hidden||e.button!==0)return;
+  planView.drag={x:e.clientX,y:e.clientY,px:planView.x,pz:planView.z};
+  planView.moved=false;
+  cvPlan.setPointerCapture(e.pointerId);
+ });
  cvPlan.addEventListener('pointermove',e=>{
   if($('sheet').hidden)return;
+  if(planView.drag){
+   const dx=(e.clientX-planView.drag.x)*planView.dpr,dy=(e.clientY-planView.drag.y)*planView.dpr;
+   if(hypot(dx,dy)>5*planView.dpr){planView.moved=true;cvPlan.classList.add('dragging')}
+   planView.x=clamp(planView.drag.px-dx/planView.scale,-1050,550);
+   planView.z=clamp(planView.drag.pz-dy/planView.scale,-360,700);
+   mapping(true);return;
+  }
   const pt=planCoords(e);planCursor=pt;planHover=hitPlan(pt.cx,pt.cy);
-  if(hintEl)hintEl.textContent=planHover?(planHover.type==='pin'?'点击传送至「'+planHover.name+'」':'点击传送至同伴「'+planHover.name+'」旁'):'点击地图任意空地即可传送至此';
+  cvPlan.classList.toggle('hover-hit',!!planHover);
+  if(hintEl)hintEl.textContent=planHover?(planHover.type==='pin'?'点击传送至「'+planHover.name+'」':'点击传送至同伴「'+planHover.name+'」旁'):'拖动平移 · 滚轮缩放 · 点击空地即可传送至此';
   mapping(true);
  });
- cvPlan.addEventListener('pointerleave',()=>{
-  planHover=null;planCursor=null;
-  if(hintEl)hintEl.textContent='点击任意地标、同伴或空地即可传送';
-  if(!$('sheet').hidden)mapping(true);
- });
- cvPlan.addEventListener('click',e=>{
+ cvPlan.addEventListener('pointerup',e=>{
+  if(!planView.drag)return;
+  const wasMove=planView.moved;planView.drag=null;cvPlan.classList.remove('dragging');
+  if(wasMove)return;
   const pt=planCoords(e),hit=hitPlan(pt.cx,pt.cy);
   if(hit?.type==='pin'){jump(hit.stop);return}
   if(hit?.type==='peer'){jumpXY(hit.x+2.2,hit.z+2.2,'同伴 '+hit.name+' 旁');return}
   jumpXY(pt.wx,pt.wz);
  });
+ cvPlan.addEventListener('pointerleave',()=>{
+  planHover=null;planCursor=null;cvPlan.classList.remove('hover-hit');
+  if(hintEl)hintEl.textContent='拖动平移 · 滚轮缩放 · 点击地标/同伴/空地即可传送';
+  if(!$('sheet').hidden)mapping(true);
+ });
+ cvPlan.addEventListener('wheel',e=>{
+  if($('sheet').hidden)return;
+  e.preventDefault();
+  const pt=planCoords(e),oldS=planView.scale;
+  const newS=clamp(oldS*Math.exp(-e.deltaY*.0014),planView.base*.65,planView.base*5);
+  planView.x=pt.wx-(pt.cx-cvPlan.width/2)/newS;
+  planView.z=pt.wz-(pt.cy-cvPlan.height/2)/newS;
+  planView.scale=newS;
+  mapping(true);
+ },{passive:false});
+ $('mapIn').onclick=()=>{planView.scale=clamp(planView.scale*1.35,planView.base*.65,planView.base*5);mapping(true)};
+ $('mapOut').onclick=()=>{planView.scale=clamp(planView.scale/1.35,planView.base*.65,planView.base*5);mapping(true)};
+ $('mapMe').onclick=()=>{let m=inside5?anchor5:p;planView.x=m.x;planView.z=m.z;planView.scale=max(planView.scale,planView.base*1.8);mapping(true)};
+ addEventListener('resize',()=>{if(!$('sheet').hidden)mapping(true)});
 }
 function release(){
  keyset={};jx=jy=0;
@@ -2412,7 +2487,9 @@ function pauseUI(b){
 function setSheetTab(tab='map'){
  for(const btn of document.querySelectorAll('.sheet-tabs button'))btn.setAttribute('aria-selected',String(btn.dataset.tab===tab));
  for(const pane of document.querySelectorAll('.tab-pane'))pane.hidden=pane.dataset.pane!==tab;
- if(tab==='map')mapping(true);
+ $('sheet').classList.toggle('sub-open',tab!=='map');
+ for(const id of ['mapIn','mapOut','mapMe'])if($(id))$(id).hidden=tab!=='map';
+ if(tab==='map'){fitPlanCanvas(true);mapping(true)}
 }
 for(const btn of document.querySelectorAll('.sheet-tabs button'))btn.onclick=()=>setSheetTab(btn.dataset.tab);
 function renderTabBoard(){
