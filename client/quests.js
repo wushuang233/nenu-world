@@ -149,8 +149,7 @@ function questFrame7(){
  }else $('taskB7').textContent='回到室外继续';
 }
 function gamesOpen7(){
- page(true);
- let s=$('tasks7'),scroll=s.closest('article');scroll.scrollTop=max(0,s.offsetTop-14);
+ page(true,'quests');
 }
 $('games7').onclick=gamesOpen7;$('ink7').onclick=tryStamp7;
 $('race7').onclick=raceStart7;$('post7').onclick=postStart7;$('stop7').onclick=()=>{stopTask7();page(false)};
