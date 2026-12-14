@@ -2889,6 +2889,9 @@ for(const a of ['pointerup','pointercancel','lostpointercapture'])cv.addEventLis
 
 cv.addEventListener('wheel',e=>{if(framing){frameRange=clamp(frameRange+e.deltaY*.0008,.54,2.4);return}if(skyMode){topZoom(Math.exp(-.0015*e.deltaY));return}zoom=clamp(zoom+e.deltaY*.0009,.63,1.79)},{passive:true});
 cv.oncontextmenu=e=>e.preventDefault();
+for(const el of [cv,$('joy'),$('act'),$('plan')]){
+ if(el)el.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+}
 let joy=$('joy');
 function stick(e){
  if(e.pointerId!==joyID)return;let r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,R=r.width*.295,l=max(1,hypot(x,y)/R);
