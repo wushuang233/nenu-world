@@ -1,17 +1,23 @@
-# Secrets and local room configuration (NEVER commit)
 .env
+.venv/
 private/
-
-# Build outputs
 public/play.html
 public/play.html.gz
 public/hashes.json
-public/campus.*.glb
-public/campus.*.glb.gz
-
-# Python / OS
 __pycache__/
 *.pyc
-.venv/
+run/
+*.key
+*.pem
+*.log
+art/relief.obj
+lab/
+client/*.blend*
+client/relief.obj
+lab/
+# Optimized split build outputs
+public/campus.*.glb
+public/campus.*.glb.gz
+Jingyue-Willow-Evening.html
 .DS_Store
 Thumbs.db

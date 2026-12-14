@@ -112,22 +112,23 @@ glb_name = f'campus.{tag}.glb'
 (pub / (glb_name + '.gz')).write_bytes(glb_gz)
 print(f'GLB optimized: {len(glb_bytes)} raw, {len(glb_gz)} gz -> /{glb_name}')
 
-lib = Path('three.min.js').read_text()
+lib = Path('three.min.js').read_text(encoding='utf8')
 lib = '!' + lib[lib.index('/**'):] if lib.startswith('console.warn') else lib
-source = Path('campus.src.html').read_text()
+source = Path('campus.src.html').read_text(encoding='utf8')
 for key, filename in [
-    ('ROOM', 'room.js'), ('STUDENT', 'student.js'), ('SPORTS', 'sports.js'),
-    ('GAIT', 'gait.js'), ('DAYLIGHT', 'daylight.js'), ('BOTANY', 'botany.js'),
-    ('TIDE', 'tide.js'), ('VENUES', 'venues.js'), ('THRESHOLDS', 'thresholds.js'),
+    ('ROOM', 'room.js'), ('CONTROL', 'control.js'), ('QUESTS', 'quests.js'),
+    ('STUDENT', 'student.js'), ('SPORTS', 'sports.js'), ('GAIT', 'gait.js'),
+    ('DAYLIGHT', 'daylight.js'), ('BOTANY', 'botany.js'), ('TIDE', 'tide.js'),
+    ('VENUES', 'venues.js'), ('THRESHOLDS', 'thresholds.js'),
 ]:
     if '__' + key + '__' in source:
-        source = source.replace('__' + key + '__', Path(filename).read_text())
+        source = source.replace('__' + key + '__', Path(filename).read_text(encoding='utf8'))
 source = (
     source
-    .replace('__BRIDGES__', json.dumps(json.loads(Path('river.json').read_text())['bridges'], separators=(',', ':')))
-    .replace('__PLANTING__', Path('planting.json').read_text().strip())
-    .replace('__LANES__', Path('lanes.json').read_text())
-    .replace('__DATA__', Path('site.json').read_text())
+    .replace('__BRIDGES__', json.dumps(json.loads(Path('river.json').read_text(encoding='utf8'))['bridges'], separators=(',', ':')))
+    .replace('__PLANTING__', Path('planting.json').read_text(encoding='utf8').strip())
+    .replace('__LANES__', Path('lanes.json').read_text(encoding='utf8'))
+    .replace('__DATA__', Path('site.json').read_text(encoding='utf8'))
     .replace('__TEST__', '')
 )
 out = (
@@ -136,6 +137,6 @@ out = (
     .replace('__GLB_URL__', '/' + glb_name)
     .replace('__GLB_BYTES__', str(len(glb_bytes)))
 )
-out = out.replace('</head>', '<!--\n' + Path('THREE-LICENSE.txt').read_text() + '\n-->\n</head>')
+out = out.replace('</head>', '<!--\n' + Path('THREE-LICENSE.txt').read_text(encoding='utf8') + '\n-->\n</head>')
 (pub / 'play.html').write_text(out, encoding='utf8')
 print('WebGL playground:', len(out.encode('utf8')), 'bytes')

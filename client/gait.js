@@ -123,10 +123,10 @@ function foot7(k,l,ctx){
    (leading?-.081-.163*prep:.137+.173*prep)*(.646+.354*walk)),air);
   tilt=lerp(tilt,leading?-.25-.087*tuck:-.57-.267*tuck,air);yaw*=1-air
  }
- if(local){
-  let r=crank+(s<0?PI:0),dy=sin(r),dz=cos(r),rho=.153;
-  let ped=V(s*.125,.31+dy*rho,.044+dz*rho);l.pedal.position.copy(ped);
-  aim(l.crank,V(.086*s,.31,.044),V(s*.086,ped.y,ped.z));
+ if(local||ctx.rider){
+  let r=(ctx.rider?.pedal??crank)+(s<0?PI:0),dy=sin(r),dz=cos(r),rho=.153;
+  let ped=V(s*.125,.31+dy*rho,.044+dz*rho);
+  if(l.pedal){l.pedal.position.copy(ped);aim(l.crank,V(.086*s,.31,.044),V(s*.086,ped.y,ped.z))}
   ankle.lerp(V(ped.x,ped.y+.099,ped.z+.064),m);
   tilt=lerp(tilt,-.073*dz,m);yaw*=1-m;
  }
@@ -141,14 +141,15 @@ function foot7(k,l,ctx){
  return b
 }
 function stepPose7(k,u){
- let {phase,run,length,amount,x,z,a,scale,time,m=0,air=0,op=0,crouch=0,jumpLead=1,local=false,steer=0,turnStep=0}=u;
+ let {phase,run,length,amount,x,z,a,scale,time,rider=null,m=0,air=0,op=0,crouch=0,jumpLead=1,local=false,steer=0,turnStep=0}=u;
+ let pedalTurn=rider?.pedal??crank,pushingRig=local?pushing:!!rider?.push;
  let C=phase*tau,walk=(1-m)*amount*(1-air),breath=sin(time*2.074+k.j*1.769),idle=(1-walk)*(1-m)*(1-air);
  let swing=cos(C-.021),weight=sin(C+.025),ground=u.footBase9??streetY(x,z),ramp=tiltAt(x,z,a);
  let roll=sin(C-.371),pivot=turnStep*sin(C);
  let sw=.023*weight*walk*(1-run*.387)+.008*idle*sin(time*1.28+k.j)+.016*pivot;
- let pelvis=.94+.0034*idle*breath+.042*m+.009*m*cos(crank*2)-crouch;
+ let pelvis=.94+.0034*idle*breath+.042*m+.009*m*cos(pedalTurn*2)-crouch;
  pelvis+=lerp(-.049-.022*cos(C*2+.01),-.045-.027*cos(C*2-.635),run)*walk;
- let yaw=.105*swing*walk+.061*run*walk*swing+.059*pivot-.017*m*sin(crank)+.07*air*jumpLead;
+ let yaw=.105*swing*walk+.061*run*walk*swing+.059*pivot-.017*m*sin(pedalTurn)+.07*air*jumpLead;
  let turnLean=local?lean*(1-m):0;
  let hipZ=.176*m+.073*cap01(crouch/.122);
  Object.assign(u,{ground,walk,m,air,op,turnStep,jumpLead});
@@ -167,7 +168,7 @@ function stepPose7(k,u){
  k.hip.rotation.set(-.019*m,yaw,.042*weight*walk);
  let pitch=-.049*walk-.171*run*walk-.418*m-.203*air-1.585*crouch-.28*ramp*walk;
  let torso=k.torso;torso.position.copy(base);
- torso.rotation.set(pitch,-.117*swing*walk-.123*swing*run*walk+.033*sin(crank)*m-.135*air*jumpLead+.038*idle*sin(.687*time+k.j),
+ torso.rotation.set(pitch,-.117*swing*walk-.123*swing*run*walk+.033*sin(pedalTurn)*m-.135*air*jumpLead+.038*idle*sin(.687*time+k.j),
    .012*idle-.034*roll*walk+turnLean-.031*pivot,'YXZ');
  let head=k.face;
  head.position.copy(V(0,.676,-.026-.023*walk).applyQuaternion(torso.quaternion)).add(base);
@@ -178,7 +179,7 @@ function stepPose7(k,u){
  if(k.j===9){k.bones.Hair.rotation.z+=.092*walk*sin(C-.28)+.094*turnLean;k.bones.Hair.rotation.x+=.096*run*walk*sin(2*C-1.53)-.297*crouch}
  k.bag.position.y+=.004*walk*sin(C*2-.748)+.009*run*walk*sin(C*2-.826)+.023*air;
  k.bag.rotation.z+=.019*weight*walk;
- let umbrella=k.u;umbrella.visible=!local&&!k.race&&!inside5&&wet>.29;
+ let umbrella=k.u;umbrella.visible=!local&&!k.isPeer&&!k.race&&!inside5&&wet>.29;
  if(umbrella.visible){umbrella.position.set(sw,pelvis+1.124,0);umbrella.rotation.z=.026*sin(time*2.08+k.j)}
  for(let l of k.legs){
   let s=l.s,b=l.contact,foot=b.ankle,A=base.clone().add(b.rel);
@@ -199,11 +200,21 @@ function stepPose7(k,u){
    let dest=held?V(-.229,-.937,-.262).applyQuaternion(umbrella.quaternion).add(umbrella.position):V(.063,.192,-.21).applyQuaternion(torso.quaternion).add(base);
    wrist.copy(dest);elbow=bend7(shoulder,wrist,.301,.269,V(.233*s,-.682,.321));fore=held?2.66:1.456
   }
-  if(local&&(m>.001||pushing&&s===1)){
-   let grip=V(s*.275,1.052,.198).applyAxisAngle(unit,fork.rotation.y);grip.z-=.49;
-   if(pushing&&s===1)grip.set(.268,1.057,-.282);
-   wrist.lerp(grip,pushing?1:m);
-   elbow=bend7(shoulder,wrist,.301,.269,V(.429*s,-1,.579));fore=lerp(fore,1.344,pushing?1:m)
+  let handSide=1,dx=0,dz=0;
+  if(pushingRig){
+   let ox=rider?.ox??(park.x-p.x),oz=rider?.oz??(park.z-p.z);
+   dx=ox*cos(a)+oz*sin(a);dz=-ox*sin(a)+oz*cos(a);handSide=Math.sign(dx)||1
+  }
+  if((local||rider)&&(m>.001||pushingRig&&s===handSide)){
+   let handAngle=rider?.bar??fork.rotation.y,grip=V(s*.275,1.052,.198).applyAxisAngle(unit,handAngle);
+   grip.z-=.49;
+   if(pushingRig){
+    grip.copy(V(-handSide*.269,1.052,.198).applyAxisAngle(unit,handAngle));
+    grip.x+=dx;grip.z+=dz-.49;
+   }
+   let w=pushingRig?+(s===handSide):m;
+   wrist.lerp(grip,w);
+   elbow=bend7(shoulder,wrist,.301,.269,V(.429*s,-1,.579));fore=lerp(fore,1.344,w)
   }
   fit7(l.shoulder,shoulder,elbow,.301);fit7(l.elbow,elbow,wrist,.269);
   l.hand.position.copy(wrist);l.hand.rotation.set(fore-.038,.139*s,carrying?-1.371:-.071*s-.239*m*s,'YXZ');fist7(l,max(run*walk,air*.775,m,carrying?.746:.084))

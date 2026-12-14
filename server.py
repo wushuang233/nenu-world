@@ -8,21 +8,25 @@ from manage import load,CONFIG,digest
 ROOT=Path(__file__).resolve().parent
 STATIC=ROOT/'public'
 TTL=12*3600
-PROTOCOL='willow.v1'
+PROTOCOL='willow.v2'
 
 def clean(s):
     if not isinstance(s,str):return ''
     return ''.join(c for c in unicodedata.normalize('NFC',s) if not unicodedata.category(c).startswith('C')).strip()
 
 def position(msg):
-    """Game-side bounds, not authoritative game physics. Map jumps are allowed."""
-    if len(msg)!=8 or any(type(x) not in (float,int) or abs(x)>2000 or not math.isfinite(x) for x in msg[1:]):return
-    _,x,z,yaw,mode,height,area,skin=msg
-    if any(type(x) is not int for x in (mode,area,skin)):return
+    """Bounded synchronized transforms; the server does not resolve bike collisions."""
+    if len(msg)!=14 or any(type(x) not in (float,int) or abs(x)>2000 or not math.isfinite(x) for x in msg[1:]):return
+    _,x,z,yaw,mode,height,area,skin,color,bx,bz,bar,pedal,tip=msg
+    if any(type(x) is not int for x in (mode,area,skin,color)):return
     if area not in range(5) or mode not in range(4) or skin not in (8,9):return
-    if not (-970<=x<=420 and -295<=z<=605 and abs(yaw)<=7 and 0<=height<=1.5):return
+    if not (-970<=x<=420 and -295<=z<=605 and abs(yaw)<=3.15 and 0<=height<=1.5):return
     if area and (mode>1 or abs(x)>=12 or abs(z)>=17):return
-    return [round(x,2),round(z,2),round(yaw,3),mode,round(height,2),area,skin]
+    if mode>=2:
+        if color not in (0,1,2) or math.hypot(bx,bz)>.82 or abs(bar)>.66 or abs(pedal)>3.15 or abs(tip)>.37:return
+    elif color!=-1 or any((bx,bz,bar,pedal,tip)):return
+    return [round(x,2),round(z,2),round(yaw,3),mode,round(height,2),area,skin,color,
+            round(bx,3),round(bz,3),round(bar,3),round(pedal,3),round(tip,3)]
 
 def wire(o):return json.dumps(o,ensure_ascii=False,separators=(',',':'))
 

@@ -26,7 +26,7 @@ async def test(folder,port,pid,first):
             data=await r.json()
             if status==200:assert data=={'ok':True} and 'HttpOnly' in r.headers['Set-Cookie']
     async def join(a):
-        ws=await a.ws_connect(url+'/courtyard',origin=url,protocols=['willow.v1'])
+        ws=await a.ws_connect(url+'/courtyard',origin=url,protocols=['willow.v2'])
         connections.append(ws)
         return ws
     async def read(w,kind,pred=lambda _:True):
@@ -38,7 +38,7 @@ async def test(folder,port,pid,first):
                 data=p.json()
                 if data[0]==kind and pred(data):return data
     async def point(w,x=0,area=0,skin=8):
-        await w.send_json(['p',x,3,.79,1,0,area,skin])
+        await w.send_json(['p',x,3,.79,1,0,area,skin,-1,0,0,0,0,0])
     async def load():
         peers=[]
         for k in range(20):
@@ -58,7 +58,7 @@ async def test(folder,port,pid,first):
         begin=time.monotonic();peak=0
         for f in range(80):
             for k,w in enumerate(peers):
-                await w.send_json(['p',-60+k*.3+f*.015,-178,0,1,0,0,8+(k%2)])
+                await w.send_json(['p',-60+k*.3+f*.015,-178,0,1,0,0,8+(k%2),-1,0,0,0,0,0])
             peak=max(peak,rss(pid))
             await asyncio.sleep(max(0,begin+(f+1)*.1-time.monotonic()))
         elapsed=time.monotonic()-begin
@@ -85,7 +85,13 @@ async def test(folder,port,pid,first):
         extra=await join(a);assert await read(extra,'closed')==4002
         await point(one);await point(two,1,0,9)
         got=await read(one,'near',lambda p:len(p[1])==1)
-        assert got[1][0][0]==other and got[1][0][-2:]==[9,'祺']
+        assert got[1][0][0]==other and got[1][0][7]==9 and got[1][0][-1]=='祺'
+        await two.send_json(['p',1,3,.79,2,0,0,9,2,0,0,.4,1.2,-.12])
+        rider=await read(one,'near',lambda p:bool(p[1]) and p[1][0][4]==2)
+        assert rider[1][0][8:14]==[2,0,0,.4,1.2,-.12]
+        await two.send_json(['p',1,3,.79,3,0,0,9,1,-.41,.19,.11,1.2,0])
+        pushed=await read(one,'near',lambda p:bool(p[1]) and p[1][0][4]==3)
+        assert pushed[1][0][8:14]==[1,-.41,.19,.11,1.2,0]
         await point(two,121);await read(one,'near',lambda p:not p[1])
         await point(two,1,1);await point(one,1,1)
         await read(one,'near',lambda p:len(p[1])==1)

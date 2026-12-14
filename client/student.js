@@ -494,7 +494,7 @@ function pattern7(j,race,lo,seated){
  if(!patterns.has(k))patterns.set(k,makePattern7(j,race,lo,seated));
  return patterns.get(k)
 }
-function pupilKit(j,g,race=false,seated=false,lo=false){
+function pupilKit(j,g,race=false,seated=false,lo=false,pedalRoot=g===avatar?bike:null){
  let main=j>=8;
  let {geometry:geo,binds,book,width}=pattern7(j,race,lo,seated);
  let sk=new T.SkinnedMesh(geo,lo?lightCloth7:cloth7);
@@ -521,7 +521,7 @@ function pupilKit(j,g,race=false,seated=false,lo=false){
  let arms=[-1,1].map(s=>{
   let end=s===1?'.L':'.R',leg=bones['Thigh'+end],foot=bones['Foot'+end],shin=bones['Shin'+end],shoulder=bones['UpperArm'+end],elbow=bones['Forearm'+end],palm=bones['Hand'+end];
   let l={s,up:leg,down:shin,thigh:leg,shin,joint:shin,shoe:foot,foot,elbow,shoulder,sleeve:shoulder,lower:elbow,hand:palm,palm,digits:bones['Fingers'+end],shadow:contact(.253,.453,g)};
-  if(main){l.crank=bone(bike,0x596163,.012,.011);l.pedal=block(bike,0x242628,0,0,0,.104,.024,.094)}
+  if(pedalRoot){l.crank=bone(pedalRoot,0x596163,.012,.011);l.pedal=block(pedalRoot,0x242628,0,0,0,.104,.024,.094)}
   return l
  });
  let r={j,g,sk,bones,bb,arms,legs:arms,u,torso:bones.Chest,hip:bones.Hips,face:bones.Head,bag:bones.Daypack,eyes:bones.Eyelids,width,book,race,seated,lo};

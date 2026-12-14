@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>净月微光 · 林风 | 同游</title>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>净月微光 · 晚风 | 校园同游</title>
 <meta name="theme-color" content="#192f38">
 <style>
 *{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -226,6 +226,110 @@ body.touch #out5{font-size:0}body.touch #out5:after{content:'回门外';font-siz
 body.touch #talk{position:fixed;left:var(--gap);top:max(14px,env(safe-area-inset-top));width:min(390px,calc(100vw - var(--gap) * 2));z-index:12;background:#123936f9}
 body.touch #hud:has(#talk:not([hidden])) #meeting{z-index:22}
 @media(max-height:450px){#talk{position:fixed;top:10px;left:12px}#letters{max-height:57px}}
+/* 晚风：同一套控件随方向重排。不会旋转页面或改坐标轴。 */
+#tools7{position:absolute;left:50%;top:var(--top);translate:-50% 0;display:flex;align-items:center;gap:6px;z-index:7}
+#tools7 button,#ink7{min-height:38px;min-width:44px;border-radius:22px;padding:0 13px;color:#fff6db;font-size:12px;font-weight:650;background:#183a40ed;box-shadow:inset 0 0 0 1px #fff2;text-wrap:nowrap}
+#tools7 #wide7{display:none}body.touch #tools7 #wide7{display:inline-flex}
+#tools7 #games7{color:#27504a;background:#efe7cb}
+body.touch #tools7{top:auto;bottom:calc(var(--btm) + 132px);gap:4px}
+body.touch #tools7 button{padding:0 8px;min-width:42px;min-height:42px}
+body.touch #hud.door5 #tools7,body.touch #hud.room5 #tools7{bottom:calc(var(--btm) + 112px)}
+#pedal7{display:none;background:#e6ce78dc!important;color:#202e2b!important}
+body.touch #hud.riding7 #pedal7:not([hidden]){display:inline-flex}
+#act #run[aria-pressed="true"],#act #pedal7[aria-pressed="true"]{outline:2px solid #fff3d4;background:#3d6062dc}
+body.touch #hud.riding7 #act{display:grid;grid-template-columns:repeat(2,54px);align-items:center;justify-items:center;gap:7px}
+body.touch #hud.riding7 #act button{width:54px;height:54px}
+body.touch #hud.riding7 #act #bell{grid-column:2;width:43px;height:43px}
+body.touch #hud.riding7 #act #pedal7{grid-column:1;grid-row:2}
+body.touch #hud.riding7 #act #run{grid-column:2;grid-row:2}
+#tasks7{background:#e6eddf;padding:13px 16px 15px;border-radius:14px;margin:13px 0 10px;scroll-margin:10px}
+#tasks7 h2{margin:2px 0 9px;font:700 20px/1.28 "Noto Serif CJK SC","Songti SC",serif;color:#214e47}
+#tasks7 .cards7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#tasks7 .cards7 section{background:#fff9e9;border:1px solid #b9c8b3;border-radius:12px;padding:11px 12px;min-width:0}
+#tasks7 .cards7 strong{display:block;color:#26453e}
+#tasks7 .cards7 p{font-size:12px;line-height:1.5;margin:6px 0 9px}
+#tasks7 button{min-height:38px;font-size:12px;padding:7px 12px}
+#tasks7 small{color:#52746a;font-size:10px}
+#tasks7 #punch7{letter-spacing:.12em;color:#31725b;font-size:14px;line-height:1.6}
+#tasks7 #best7{color:#976445;font-weight:700;font-size:12px}
+#taskHUD7{position:absolute;top:calc(var(--top) + 52px);left:50%;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:9px;padding:8px 11px;background:#14363aee;border:1px solid #fff3;border-radius:12px;color:#fff3d0;width:max-content;max-width:min(305px,54vw);font-variant-numeric:tabular-nums}
+#taskHUD7 strong,#taskHUD7 span{display:block}
+#taskHUD7 strong{font-size:12px}
+#taskHUD7 span{font-size:11px;color:#c2e2da;line-height:1.25}
+#arrow7{width:22px;height:22px;color:#ffe38e;flex:none;transform-origin:50% 51%;fill:none;stroke:currentColor;stroke-width:2}
+#ink7{position:absolute;bottom:calc(var(--btm) + 108px);left:50%;translate:-50% 0;color:#214340;background:#f5e2a2;z-index:6;min-height:42px}
+body.touch #taskHUD7{top:calc(var(--top) + 69px);left:auto;right:var(--gap);translate:none;max-width:calc(100% - 143px);min-height:42px}
+body.touch #hud:has(#taskHUD7:not([hidden])) #status{display:none}
+body.touch #hud:has(#taskHUD7:not([hidden])) #fly{top:calc(var(--top) + 121px)}
+body.touch #hud:has(#taskHUD7:not([hidden])) #view{top:calc(var(--top) + 161px)}
+body.touch #hud:has(#taskHUD7:not([hidden])) #locate{top:calc(var(--top) + 199px)}
+body.touch #ink7{bottom:calc(var(--btm) + 191px)}
+body.touch #hud.door5 #ink7,body.touch #hud.room5 #ink7{bottom:calc(var(--btm) + 221px)}
+body.touch #hud:has(#talk:not([hidden])) #taskHUD7{display:none}
+@media(max-width:410px) and (orientation:portrait){#tasks7 .cards7{grid-template-columns:1fr}#tasks7 .cards7 section{padding:9px 11px}}
+@media(orientation:landscape) and (max-height:615px){
+ body.touch #hud{--gap:13px;--top:calc(11px + env(safe-area-inset-top));--btm:calc(13px + env(safe-area-inset-bottom));
+   --left7:max(13px,calc(env(safe-area-inset-left) + 8px));--right7:max(13px,calc(env(safe-area-inset-right) + 8px))}
+ body.touch #brand{left:var(--left7);max-width:33%;gap:7px}body.touch #brand svg{width:25px;height:34px}body.touch #brand #loc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px!important}
+ body.touch nav{right:var(--right7);gap:5px}body.touch nav button{height:44px;width:44px}body.touch #sun{min-width:44px;width:44px;padding:0}body.touch nav #timeText{display:none}
+ body.touch #map{left:var(--left7);top:calc(var(--top) + 44px);width:76px;height:76px}
+ body.touch #status{right:var(--right7);top:calc(var(--top) + 104px)}
+ body.touch #joy{left:var(--left7);bottom:var(--btm);width:108px;height:108px}body.touch #joy b{width:42px;height:42px}
+ body.touch #act{right:var(--right7);bottom:var(--btm);flex-direction:row;gap:7px}
+ body.touch #act button{width:58px;height:58px}
+ body.touch #hud.riding7 #act{display:flex;flex-direction:row}
+ body.touch #hud.riding7 #act #bell{order:-1}
+ body.touch #tools7,body.touch #hud.door5 #tools7,body.touch #hud.room5 #tools7{top:var(--top);bottom:auto;left:49%;gap:4px}
+ body.touch #view,body.touch #hud:has(#taskHUD7:not([hidden])) #view{top:calc(var(--top) + 55px);right:var(--right7)}
+ body.touch #peer{top:calc(var(--top) + 94px);right:var(--right7)}
+ body.touch #fly,body.touch #hud:has(#taskHUD7:not([hidden])) #fly{top:calc(var(--top) + 55px);right:calc(var(--right7) + 67px);padding:8px 11px}
+ body.touch #locate,body.touch #hud:has(#taskHUD7:not([hidden])) #locate{top:calc(var(--top) + 102px);right:calc(var(--right7) + 114px)}
+ body.touch #guide{top:calc(var(--top) + 51px);left:calc(var(--left7) + 85px);padding:8px 10px}
+ body.touch #meeting,body.touch #hud.room5 #meeting{left:var(--left7);top:calc(var(--top) + 130px)}
+ body.touch #talk{left:calc(var(--left7) + 77px);top:calc(var(--top) + 44px);width:min(390px,55vw)}
+ body.touch #letters{max-height:min(88px,20dvh)}
+ body.touch #colours{bottom:calc(var(--btm) + 66px);right:var(--right7)}
+ body.touch #use{bottom:calc(var(--btm) + 72px);right:calc(var(--right7) + 151px)}
+ body.touch #curb{bottom:calc(var(--btm) + 65px);right:var(--right7)}
+ body.touch #visit{bottom:calc(var(--btm) + 14px);left:50%;right:auto}
+ body.touch #out5{top:calc(var(--top) + 55px);right:var(--right7)}
+ body.touch #switch5{top:calc(var(--top) + 55px);right:calc(var(--right7) + 83px)}
+ body.touch #taskHUD7{top:calc(var(--top) + 53px);left:46%;right:auto;translate:-50% 0;max-width:35vw}
+ body.touch #ink7,body.touch #hud.room5 #ink7,body.touch #hud.door5 #ink7{bottom:calc(var(--btm) + 63px)}
+ body.touch #hud #toast,body.touch #hud.room5 #toast,body.touch #hud:has(#meet:not([hidden])) #toast,body.touch #hud.room5:has(#meet:not([hidden])) #toast{
+   top:auto;bottom:calc(var(--btm) + 80px);max-width:44vw;width:max-content;padding:6px 12px}
+ body.touch #hud:has(#ink7:not([hidden])) #toast{bottom:calc(var(--btm) + 112px)}
+ body.touch #survey{bottom:var(--btm)}
+}
+@media(orientation:landscape) and (max-height:395px) and (max-width:740px){
+ body.touch #tools7,body.touch #hud.door5 #tools7,body.touch #hud.room5 #tools7{left:44%}
+ body.touch #taskHUD7{left:42%}
+ body.touch nav button{width:39px;min-width:39px;height:39px}
+ body.touch #sun{width:39px;min-width:39px}body.touch #joy{width:93px;height:93px}
+ body.touch #act button{width:51px;height:51px}
+ body.touch #meeting,body.touch #hud.room5 #meeting{top:calc(var(--top) + 129px)}
+}
+
+/* Keep messages and map badges out of the active challenge strip. */
+body:not(.touch) #hud:has(#taskHUD7:not([hidden])) #toast,
+body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--top) + 111px)}
+#invert7[aria-pressed="true"]{background:#dec57c;color:#242c25}
+
+/* Portrait: reserve the actual joystick footprint and the approach-action row. */
+@media (orientation:portrait){
+ body.touch #tools7,body.touch #hud.door5 #tools7,body.touch #hud.room5 #tools7{
+   left:calc(var(--gap) + 129px);translate:0 0;bottom:calc(var(--btm) + 92px)
+ }
+ body.touch #tools7 #wide7{font-size:11px;padding-inline:5px}
+}
+@media (orientation:portrait) and (max-width:360px){
+ body.touch #tools7,body.touch #hud.door5 #tools7,body.touch #hud.room5 #tools7{left:calc(var(--gap) + 114px)}
+}
+@media (orientation:portrait) and (max-width:344px){
+ body.touch #tools7,body.touch #hud.door5 #tools7,body.touch #hud.room5 #tools7{
+   left:calc(var(--gap) + 8px);bottom:calc(var(--btm) + 121px)
+ }
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -240,6 +344,9 @@ body.touch #hud:has(#talk:not([hidden])) #meeting{z-index:22}
 </defs></svg>
 <canvas id="scene" aria-label="净月大街校区三维漫游"></canvas><div id="v"></div>
 <div id="hud">
+<div id="tools7"><button id="games7" type="button" title="校园挑战 [U]">挑战</button><button id="center7" type="button" title="把镜头回正 [C]">回正</button><button id="wide7" type="button" aria-label="横屏或全屏" aria-pressed="false">横屏</button></div>
+<div id="taskHUD7" hidden><svg id="arrow7" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-7 15 7-4 7 4Z"/></svg><div><strong id="taskA7"></strong><span id="taskB7"></span></div></div><button type="button" id="ink7" hidden>盖个章</button>
+
 <button id="visit" hidden></button><button id="out5">回门外　Q</button><button id="switch5"></button><div id="room5line"></div>
 <div id="brand"><svg viewBox="0 0 48 62" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 51h42M7 56h34M14 51V21h20v30M12 21h24l-4-4H16zM20 51V35m8 16V35M19 17V9h10v8m-5-15v7"/><circle cx="24" cy="28" r="4.1" fill="#ffe090" stroke="#ffe090"/><path d="M24 25v3l2 1" stroke="#334547" stroke-width="1.4"/></svg><div><b id="loc">博硕路 · 二号门</b><span>东北师范大学　 /　净月</span></div></div>
 <nav><button id="atlas" title="路线图和玩法 [M]" aria-label="路线图和玩法"><svg><use href="#s-map"/></svg></button><button id="sun" aria-label="时段"><svg><use id="skyicon" href="#s-sun"/></svg><span id="timeText">晴昼</span></button><button id="rain" aria-label="下雨"><svg><use href="#s-rain"/></svg></button>
@@ -248,7 +355,7 @@ body.touch #hud:has(#talk:not([hidden])) #meeting{z-index:22}
 <div id="status"><div id="motion"><svg><use id="vehicle" href="#s-walk"/></svg><span id="speed">0</span><span id="unit">KM / H</span></div></div>
 <div id="pin" hidden>单车</div>
 <div id="joy" class="touchOnly"><span>▲</span><b id="knob"></b></div>
-<div id="act" class="touchOnly"><button id="bell" aria-label="车铃" hidden><svg viewBox="0 0 24 24"><path d="M5 17v-6a7 7 0 0 1 14 0v6l2 1H3Z M10 21h4M12 4V2"/></svg></button><button id="jump" aria-label="跳跃">跳</button><button id="run">奔跑</button></div>
+<div id="act" class="touchOnly"><button id="bell" aria-label="车铃" hidden><svg viewBox="0 0 24 24"><path d="M5 17v-6a7 7 0 0 1 14 0v6l2 1H3Z M10 21h4M12 4V2"/></svg></button><button id="jump" aria-label="跳跃">跳</button><button id="pedal7" type="button" hidden aria-label="按住踩踏" aria-pressed="false">踩踏</button><button id="run" aria-pressed="false">奔跑</button></div>
 <div id="colours" hidden><button id="colour0" title="骑小黄车 [1]" aria-label="骑小黄车">黄</button><button id="colour1" title="骑小红车 [2]" aria-label="骑小红车">红</button><button id="colour2" title="骑小蓝车 [3]" aria-label="骑小蓝车">蓝</button></div>
 <button id="curb" hidden></button>
 <button id="locate" title="指向最近的固定车架，点击打开地图" hidden></button>
@@ -258,7 +365,7 @@ body.touch #hud:has(#talk:not([hidden])) #meeting{z-index:22}
 <button id="guide" hidden>导览馆名 · 开</button><div id="notice" hidden></div>
 <button id="view" aria-label="切换地标取景与人物近景" title="切换取景 [P]">取景</button>
 <button id="use" hidden><svg><use href="#s-bike"/></svg><span id="label">骑车</span><kbd class="desk">E</kbd></button>
-<div id="keytips" class="desk"><span><kbd>WASD</kbd> 移动</span><span id="mod"><kbd>Shift</kbd> 奔跑</span><span>拖动看四周</span><span><kbd>M</kbd> 路线图</span></div>
+<div id="keytips" class="desk"><span><kbd>WASD</kbd> 移动</span><span id="mod"><kbd>Shift</kbd> 奔跑</span><span><kbd>C</kbd> 回正 · 拖动看四周</span><span><kbd>M</kbd> 路线图</span></div>
 
 <button id="fly" aria-label="俯瞰全校">俯瞰全校</button>
 <div id="survey" hidden><button class="zoom" id="zout" aria-label="缩小">−</button><button class="zoom" id="zin" aria-label="放大">+</button><button id="clay">白模</button><button id="return">回到地面</button></div>
@@ -268,14 +375,19 @@ body.touch #hud:has(#talk:not([hidden])) #meeting{z-index:22}
 <div id="card5" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden><article>
 <small id="cardPlace"></small><h2 id="cardTitle"></h2><p id="cardStory"></p><div id="stamp5"></div>
 <button id="fold">收好，继续走</button></article></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-label="路线图和玩法" hidden><article><button id="close" aria-label="收起路线图">×</button><small>JINGYUE　/　CAMPUS RIDE</small><h1>净月微光 · 林风</h1>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="路线图和玩法" hidden><article><button id="close" aria-label="收起路线图">×</button><small>JINGYUE　/　CAMPUS RIDE</small><h1>净月微光 · 晚风</h1>
 <div id="quick"><button data-stop="41">进图书馆</button><button data-stop="42">去一食堂</button><button data-stop="43">书香小径</button><button data-stop="44">西场外沿</button><button data-stop="45">东区跑道</button><button data-stop="46">校墙边</button><button data-stop="50">看台前排</button><button data-stop="51">星华</button><button data-stop="52">日华</button><button data-stop="53">月华</button><button data-stop="54">春华</button><button data-stop="55">去二食堂</button><button data-stop="56">去体育馆</button><button data-stop="6">看紫光桥</button><button data-stop="57">看足球门</button><button data-stop="58">看篮球架</button><button data-stop="61">场间小路</button></div>
 
 <div id="castBar" role="group" aria-label="切换角色"><span>角色</span><button id="cast8" aria-pressed="true">男生</button><button id="cast9" aria-pressed="false">女生</button><small> K　切换</small></div>
+<section id="tasks7"><small>THREE WAYS TO WALK HOME / 校园挑战</small><h2>顺路玩一局</h2><div class="cards7">
+<section><strong>风线计时 · 紫光桥</strong><p>从一号门往西骑，依次过六道标记。第一道开始计时，最后一道出成绩。</p><div id="best7"></div><button type="button" id="race7">去一号门起点</button></section>
+<section><strong>净月邮戳 · 三处留念</strong><p>星华公寓门前、紫光桥边、图书馆借还台。走近印记，点盖章或按 E。</p><div id="punch7"></div><button type="button" id="post7">开始集章</button></section></div>
+<button type="button" id="stop7" hidden>退出当前挑战</button></section>
+
 <canvas width="1560" height="960" id="plan"></canvas>
-<div class="trip"><select id="dest" aria-label="选择传送地点"></select><button id="travel">到这里</button><button id="follow7">侧面跟拍</button></div>
+<div class="trip"><select id="dest" aria-label="选择传送地点"></select><button id="travel">到这里</button><button id="follow7">侧面跟拍</button><button id="invert7" type="button" aria-pressed="false">上下反转 · 关</button><button id="mouse7" class="desk" type="button">鼠标跟看 X</button></div>
 <p style="font-size:12px;margin:8px 0;color:#3b675b">球门和篮架可近看，公寓可在门外取景，点「取景」或按 P。选「看台前排」，按 E 坐下，再按 E 起身。图书馆、两座食堂和体育馆可入内。到门口按 E 或点金色按钮；室内按 P 换视角，Q 出门。二食堂右边上楼，体育馆走到罚球线附近按 E 投篮。</p>
-<p id="tip">W / S 前进与后退，A / D 转向，拖动鼠标环顾。按 Shift 跑步或加速，E 上下车，步行空格 / J 起跳，骑行空格刹车，F 路边放车，B 按铃。滚轮拉近拉远，T 切换白天、黄昏、夜晚，Y 切换雨天。按 1 / 2 / 3 直接骑附近的黄 / 红 / 蓝车。按 P 取景。室外步行时，按 O 在背后和侧面跟拍间切换。</p>
+<p id="tip">步行 WASD 按镜头方向前后左右移动，Shift 跑，空格跳。拖动画面独立转镜头，C 回正，滚轮调整距离。骑车后 W/S 前后、A/D 转把，空格刹车，E 上下车，F 宽路旁放车。U 打开挑战，M 看路线图。</p>
 
 <p id="sub">蓝箭头是你，彩点是车架。选 P 编号可直达车架。L 切换轻量画质。按 N 或在取景时点「看路人」跟拍，再按 N 返回。路上 E 下车推行，再按 E 骑车；架旁 E 还车。宽路旁 F 亮起可原地放车，避开树和路口。骑车或推行时传送，车辆会归还原车位。V 俯瞰，拖动旋转，滚轮缩放，C 看白模。<br>底图：东北师大净月校区 2024 总平面图与 © OpenStreetMap contributors（ODbL 1.0，openstreetmap.org/copyright）。地面米制，楼高、立面、绿化、缓坡及局部道路推定，导览馆名按 G 隐藏。仅供漫游，非导航或测绘成果。</p>
 <button id="go">继续逛逛</button> <button id="reset">回校门并重置车辆</button> <button id="shuffle">回校门换批车位</button>
@@ -290,7 +402,7 @@ site.courts=ways.courts;
 let inside5=null;
 const $=id=>document.getElementById(id),T=THREE,V=(...v)=>new T.Vector3(...v),tau=Math.PI*2,{PI,sin,cos,abs,max,min,hypot,atan2,sqrt}=Math,clamp=(x,a,b)=>max(a,min(x,b)),lerp=(x,y,k)=>x+(y-x)*k,smooth=(x,y,r,t)=>lerp(x,y,1-Math.exp(-r*t)),angle=x=>atan2(sin(x),cos(x));
 let lightMode=false;const touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(touch){document.body.className='touch';$('tip').textContent='左下摇杆前后推，左右转弯。拖动画面看四周。靠近单车点「骑车」，右下可奔跑或刹车。点彩色按钮选附近的车，点太阳切时段，云朵开关下雨。「取景」可看地标和人物。'}
+if(touch){document.body.className='touch';$('tip').textContent='步行左摇杆按镜头方向移动，右半屏拖动看周围；点回正会回到身后。骑车时左摇杆可转把，右手按住踩踏或刹车。点横屏可尝试全屏；如浏览器不支持，请手动旋转手机。'}
 if(touch){
  $('tip').previousElementSibling.textContent='公寓可在门外取景。选「看台前排」，点「坐上看台」，再点「回到场边」。到图书馆、两座食堂或体育馆门口，点金色按钮进门。二食堂从右侧上楼，体育馆走到罚球线附近点「投个篮」。室内可切换视角，点「回门外」离开。';
  $('sub').firstChild.nodeValue='蓝箭头是你，彩点是车架。选 P 编号到车架旁。取景时可点「看路人」，点「继续逛」返回。骑车时可下车推行，靠近车架点「停车入架」；在宽路旁可点「就停这儿」。切换地点会把使用中的车送回原位。点「俯瞰全校」，拖动旋转，用加减按钮缩放。';
@@ -1316,10 +1428,11 @@ function sound(n=1200){try{
  let q=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+d;q.frequency.value=f;q.type="sine";g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+1.25);q.connect(g);g.connect(ctx.destination);q.start(t);q.stop(t+1.35)
  }}catch(e){}}
 function updateMode(){
- syncFollow7();$('jump').hidden=ride||pushing;icon('vehicle',ride?'bike':'walk');$('bell').hidden=!ride;$('run').textContent=ride?'刹车':'奔跑';touchHold=false;
+ syncFollow7();$('hud').classList.toggle('riding7',ride);$('pedal7').hidden=!ride;clearPedal7();$('jump').hidden=ride||pushing;icon('vehicle',ride?'bike':'walk');$('bell').hidden=!ride;$('run').textContent=ride?'刹车':'奔跑';touchHold=false;
  mode.innerHTML=ride?'<kbd>空格</kbd> 刹车　<kbd>B</kbd> 按铃':pushing?'推行中':'<kbd>Shift</kbd> 跑　<kbd>空格</kbd> 跳'
 }
 function mountBike(explicit=false){
+ if(!explicit&&tryStamp7())return;
  if(!explicit&&byStand()){sitForALap();return}
  if(inside5||door5()){visit5();return}
  if(framing){leaveFrame();return}
@@ -1354,11 +1467,11 @@ function mountBike(explicit=false){
   Object.assign(park,{x,z,a});Object.assign(p,park);
   ride=true;pushing=false;headA=p.a;active=true;first=false;
   sound(colourWays[cycles[chosen].k].ring);
-  tell(touch?'推摇杆起步 · 靠路边可点放车':'W 起步 · 车架旁 E 停车，路边 F 放车',2.36);
+  tell(touch?'按住踩踏或推摇杆起步 · 摇杆左右转把':'W 起步 · 车架旁 E 停车，路边 F 放车',2.36);
  }
  vel=0;turn=0;orbit=0;changed=clock;updateMode()
 }
-function reset(){side7=false;$('follow7').textContent='侧面跟拍';if(inside5)leave5(true);clearHop();moving=0;
+function reset(){invalidateRace7();chasingReset7();side7=false;$('follow7').textContent='侧面跟拍';if(inside5)leave5(true);clearHop();moving=0;
  Object.assign(p,{x:-73.624,z:-187.304,a:2.248});pushing=false;cycles.forEach((o,id)=>dockAt(id,o.home));choose(nearest());previousRide=-1;release();zoom=1;
  vel=step=turn=lean=orbit=mount=0;tilt=.097;headA=2.158;active=false;ride=false;first=true;updateMode();update5();tell('回到博硕路 · 二号门')
 }
@@ -1700,6 +1813,7 @@ function vehicleEnd(){
  ride=pushing=false;return was
 }
 function pushSet(){
+ invalidateRace7();
  pushing=true;ride=false;mount=vel=turn=lean=0;moving=0;updateMode();
  tell(touch?'到车架点「停车入架」，离架点「骑车」':'先推着走 · 到 P 车架按 E 还车，离架按 E 再骑',3.1)
 }
@@ -1982,43 +2096,7 @@ function syncFollow7(){
 }
 function follow7(){if(!mayFollow7())return;side7=!side7;$('follow7').textContent=side7?'切回背后':'侧面跟拍';page(false);tell(side7?(touch?'侧面跟拍 · 在地图里切回背后':'侧面跟拍 · 按 O 或从地图切回'):'背后跟拍')}
 $('follow7').onclick=follow7;
-function drive(dt){
- let forward=(keyset.KeyW||keyset.ArrowUp?1:0)-(keyset.KeyS||keyset.ArrowDown?1:0),steer=(keyset.KeyD||keyset.ArrowRight?1:0)-(keyset.KeyA||keyset.ArrowLeft?1:0);
- if(jy)forward=jy;if(jx)steer=jx;
- let boost=keyset.ShiftLeft||keyset.ShiftRight||(!ride&&touchHold),brake=(ride||pushing)&&keyset.Space||ride&&touchHold;
- turn=smooth(turn,steer,ride?8.4:16,dt);
- let vmax=ride?(boost?11.9:8.8):pushing?1.486:boost?5.1:1.943,vt=forward>0?vmax*forward:(ride?1.84:2)*forward;
- if(brake)vt=0;
- let accel=ride?(brake?12.3:vel*forward<0?8.8:forward?5.83:2.72):(hop?2.17:forward?7.8:9.05);
- vel+=clamp(vt-vel,-dt*accel,dt*accel);
- let scale=ride?(min(1.86,1.16+.34*abs(vel))/(1+.0031*vel*vel)):(1.975+.31*(1-min(1,abs(vel))));
- p.a+=turn*scale*dt*(ride&&vel<-.02?-1:1);
- let ds=vel*dt,dx=sin(p.a)*ds,dz=-cos(p.a)*ds,r=ride?.51:pushing?.64:.309,x=p.x,z=p.z;
- if(free(x+dx,z,r))p.x+=dx;if(free(p.x,z+dz,r))p.z+=dz;
- let dl=hypot(x-p.x,z-p.z);
- spring(dt);
- if(abs(ds)>.0001&&dl<.18*abs(ds)){vel=0;if(clock>linger){tell(ride?'已刹停，转把绕行或下车':'这里过不去，试试换个方向',1.42);linger=clock+2.6}}
- dist+=dl;
- if(ride){Object.assign(park,p);Object.assign(cycles[chosen].q,p);front.rotation.x-=Math.sign(ds)*dl/.347;rear.rotation.x=front.rotation.x;if(forward>0)crank+=dl/.916}
- else{
- runBlend=smooth(runBlend,clamp((abs(vel)-1.93)/2.815,0,1),9.6,dt);
- // Phase advances after changing the motion blend.
- if(pushing){
-  let a=p.a,side=.467;
-  let X=p.x+cos(a)*side,Z=p.z+sin(a)*side;
-  if(!free(X,Z,.23)){X=p.x-cos(a)*side;Z=p.z-sin(a)*side}
-  Object.assign(park,{x:X,z:Z,a});Object.assign(cycles[chosen].q,park);
-  front.rotation.x-=Math.sign(ds)*dl/.347;rear.rotation.x=front.rotation.x
- }
-}
- let steerTilt=ride?-.032*min(7,abs(vel))*turn:-.062*turn;
- lean=smooth(lean,steerTilt,8.55,dt);moving=smooth(moving,min(abs(vel)*.885,1),11.46,dt);
- mount=reduce?+ride:smooth(mount,+ride,12.75,dt);
- if(!ride)stride7(dt,dl,ds);else for(let l of legs)l.lock=null;
- if(abs(vel)>.1&&!drag)orbit=smooth(orbit,0,3.43,dt);
- let target=p.a+orbit;headA+=angle(target-headA)*(1-Math.exp(-(drag||reduce?25:8.5)*dt));
- if(abs(vel)>.01||steer||drag||ride)active=true
-}
+__CONTROL__
 // The body and chase camera do not ride every few-millimetre paver joint.
 // Remove only the local residual over nominal terrain, never the hill grade.
 // The foot IK still reads streetY independently for the exact heel and forefoot.
@@ -2037,27 +2115,14 @@ function chassis9(x,z,dt,m){
 function renderActor(dt){
  let m=mount;
  let x=lerp(ride?fromWalk.x:p.x,park.x,m),z=lerp(ride?fromWalk.z:p.z,park.z,m),y=.056*sin(m*PI);
- if(!active)headA=2.158;detail7(hero7,lightMode&&framing!==2);
+ detail7(hero7,lightMode&&framing!==2);
  let [floor9,view9]=chassis9(x,z,dt,m);
  avatar.position.set(x,y+floor9+.0012+hop,z);avatar.rotation.set(tiltAt(x,z,p.a)*m,-p.a,lean*m,'YXZ');
  bike.position.set(park.x,streetY(park.x,park.z)+(ride||pushing?-.009:.025),park.z);bike.rotation.set(tiltAt(park.x,park.z,park.a),-park.a,ride?lean:pushing?0:.051,'YXZ');fork.rotation.y=ride?-turn*.48:.11;
  personShade.material.opacity=.985-.88*hop;personShade.position.set(x,streetY(x,z)+.034,z);personShade.rotation.z=-p.a;
  cycleShade.position.set(park.x,.079+grade(park.x,park.z),park.z);cycleShade.material.opacity=.67;cycleShade.rotation.z=-park.a;
  pose(floor9);projected();
- let base=innerHeight>innerWidth?4.25:3.85;
- let length=(base+.98*m+abs(vel)*.063)*zoom,alt=1.597+.13*m+view9+(reduce?.24:.55)*hop;
- let sideView=side7&&!ride&&!pushing?1:0,viewYaw=headA+.05*m-1.43*sideView;
- let theta=tilt+.022*m-.119*sideView;length*=sideView?.788:1;alt-=.412*sideView;
- let ax=sin(viewYaw),az=-cos(viewYaw);
- let side=.385*(1-m)*(1-sideView)-.48*m,cx=x+side*cos(headA),cz=z+side*sin(headA);
- let d=length*cos(theta);
- for(let f=.3;f<d;f+=.185){
- if(!free(cx-ax*f,cz-az*f,.14,true)){d=max(.3,f-.125);break}
- }
- cam.position.set(cx-ax*d,alt+Math.tan(theta)*d,cz-az*d);
- if(d<1.03)cam.position.y=max(cam.position.y,1.83+view9);
- cam.lookAt(cx+ax*2.35,alt-.262+(.178-tilt)*2.18-.182*sideView,cz+az*2.35);cam.updateMatrixWorld();
- avatar.visible=d>.86;sky.position.copy(cam.position)
+ chase7(x,z,view9,dt,m)
 }
 const gateName='博硕路 · 二号门';
 let guideMesh=scene.children.find(o=>o.name.includes('GuideLibrary'));
@@ -2078,7 +2143,7 @@ function inform(){
  }
  let pin=$('pin');pin.hidden=true;
  if(!framing&&!ride&&!pushing&&d>2.15&&d<34){let a=V(park.x,1.48+grade(park.x,park.z),park.z).project(cam);if(a.z<1&&a.z>0&&abs(a.x)<.95&&abs(a.y)<.9){
- pin.style.left=(a.x+1)*50+'%';pin.style.top=(1-a.y)*50+'%';pin.textContent=colourWays[cycles[chosen].k].name+(near?'':' · '+Math.round(d)+' m');pin.hidden=false
+ pin.style.left=clamp((a.x+1)*innerWidth*.5,60,innerWidth-60)+'px';pin.style.top=clamp((1-a.y)*innerHeight*.5,45,innerHeight-24)+'px';pin.textContent=colourWays[cycles[chosen].k].name+(near?'':' · '+Math.round(d)+' m');pin.hidden=false
  }}
  if(clock>toastEnd)$('toast').style.opacity=0
 }
@@ -2119,10 +2184,21 @@ function mapping(big=false){
  if(!ride&&!pushing&&!big){let dx=X(park.x)-W/2,dz=Z(park.z)-H/2,r=hypot(dx,dz),f=big?1:min(1,(W/2-25)/max(1,r));
  g.save();g.translate(W/2+dx*f,H/2+dz*f);g.rotate(f<1?atan2(dx,-dz):0);g.fillStyle=colourWays[cycles[chosen].k].css;g.strokeStyle='#4d4537';g.lineWidth=4;g.beginPath();g.arc(0,0,16,0,tau);g.fill();g.stroke();
  if(f<1){g.beginPath();g.moveTo(-7,3);g.lineTo(0,-6);g.lineTo(7,3);g.stroke()}g.restore()}
+ let guess7=targetTask7();
+ if(guess7&&guess7.room===0){
+  const gx=X(guess7.x),gz=Z(guess7.z);
+  g.beginPath();g.arc(gx,gz,big?11:12,0,tau);g.fillStyle='#e8bb62';g.fill();g.strokeStyle='#254742';g.lineWidth=big?3:4;g.stroke()
+ }
  let marker5=inside5?anchor5:p;g.save();g.translate(X(marker5.x),Z(marker5.z));g.rotate(marker5.a);
  g.beginPath();g.moveTo(0,-23);g.lineTo(15,17);g.lineTo(0,10);g.lineTo(-15,17);g.closePath();g.strokeStyle='#fff';g.fillStyle='#1663bf';g.lineWidth=5;g.stroke();g.fill();g.restore()
 }
-function release(){keyset={};jx=jy=0;touchHold=false;drag=null;joyID=null;$('knob').style.transform=''}
+function release(){
+ keyset={};jx=jy=0;
+ if(document.pointerLockElement===cv)document.exitPointerLock();
+ let held=[[cv,drag?.id],[$('joy'),joyID],[$('run'),runFinger7],[$('pedal7'),chase.hold]];
+ drag=null;joyID=null;clearRun7();clearPedal7();$('knob').style.transform='';
+ for(let [o,i]of held)if(i!=null&&o.hasPointerCapture(i))try{o.releasePointerCapture(i)}catch{}
+}
 // The route card covers the whole screen. No HUD focus, clicks or shortcuts behind it.
 function pauseUI(b){
  release();paused=b;
@@ -2164,6 +2240,7 @@ function paint(){
  $('clay').textContent=whiteMode?'彩色':'白模';$('loc').textContent=whiteMode?'净月 · 空间白模':'净月 · 全校俯瞰'
 }
 function bird(v){
+ if(v)for(const m of room.others.values())ghostVisible7(m);
  if(inside5||paused)return;
  if(framing)leaveFrame();if(v)$('hud').classList.remove('clean');for(let o of cycles)o.root.visible=false;rainRig.visible=false;drift6(clock,true);
  release();skyMode=v;whiteMode=false;
@@ -2192,7 +2269,7 @@ function jump(i){
  const name=stops[i][0];
  if(inside5)leave5(true);
  side7=false;$('follow7').textContent='侧面跟拍';
- clearHop();let was=vehicleEnd();Object.assign(p,spot);headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=i===0;choose(nearest());updateMode();tilt=i===18?-.159:i===20?-.061:i===2?-.24:i===3?-.087:i===5?-.16:i===1?-.069:.038;zoom=1;if(i===55||i===56)tilt=-.19;else if(i===41)tilt=-.15;else if(i===42)tilt=-.24;else if(i===46)tilt=.106;else if(i>=51&&i<=54)tilt=-.089;update5();tell(was?'车已归还原位 · '+name:name,1.8);return true
+ invalidateRace7();chasingReset7();clearHop();let was=vehicleEnd();Object.assign(p,spot);headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=i===0;choose(nearest());updateMode();tilt=i===18?-.159:i===20?-.061:i===2?-.24:i===3?-.087:i===5?-.16:i===1?-.069:.038;zoom=1;if(i===55||i===56)tilt=-.19;else if(i===41)tilt=-.15;else if(i===42)tilt=-.24;else if(i===46)tilt=.106;else if(i>=51&&i<=54)tilt=-.089;update5();tell(was?'车已归还原位 · '+name:name,1.8);return true
 
 }
 $('travel').onclick=()=>jump($('dest').selectedIndex);
@@ -2215,7 +2292,7 @@ addEventListener('keydown',e=>{
  if(inside5&&!paused&&!e.repeat){
   if(e.code==='KeyQ'){leave5();return}
   if(e.code==='KeyP'){switch5();return}
-  if(e.code==='KeyE'){visit5();return}
+  if(e.code==='KeyE'){if(!tryStamp7())visit5();return}
   if(['KeyF','KeyG','KeyV','KeyN','Digit1','Digit2','Digit3'].includes(e.code))return
  }
  
@@ -2230,6 +2307,7 @@ addEventListener('keydown',e=>{
  if(paused)return;
  if(['Space','ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(e.code))e.preventDefault();
  if(e.repeat)return;
+ if(e.code==='KeyX'&&!touch){toggleMouse7();return}if(e.code==='KeyC'){recenter7();return}if(e.code==='KeyU'){gamesOpen7();return}
  keyset[e.code]=true;
  if(e.code==='KeyF')dropBike();if(e.code==='KeyE')mountBike();if(e.code==='KeyJ'||e.code==='Space')launch();
  if(e.code==='KeyB'&&ride)sound();
@@ -2244,7 +2322,7 @@ if(e.code==='KeyP')frameToggle();
 });
 addEventListener('keyup',e=>{keyset[e.code]=false});
 addEventListener('blur',release);
-cv.addEventListener('pointerdown',e=>{if(!drag){drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointerdown',e=>{if(!drag&&(e.pointerType!=='mouse'||e.button===0||e.button===2)){chase.center=false;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId)return;
  if(framing){frameTurn+=(framing===4?1:-1)*(e.clientX-drag.x)*.0067;framePitch=clamp(framePitch+.006*(e.clientY-drag.y),-.62,1.08);drag.x=e.clientX;drag.y=e.clientY;return}
@@ -2258,9 +2336,9 @@ cv.addEventListener('pointermove',e=>{
   }else{oYaw-=.006*dx;oPitch=clamp(oPitch+.005*dy,.31,1.56)}
   drag.x=e.clientX;drag.y=e.clientY;orbitSky();return
  }
- orbit-=(e.clientX-drag.x)*(touch?.0074:.0057);tilt=clamp(tilt-(e.clientY-drag.y)*.0048,-.26,1.22);drag.x=e.clientX;drag.y=e.clientY;active=true
+ headA=angle(headA+(e.clientX-drag.x)*(touch?.0069:.0055));tilt=clamp(tilt+(chase.invertY?-1:1)*(e.clientY-drag.y)*.00445,-.429,.914);chase.manual=clock+(ride?2.1:1);drag.x=e.clientX;drag.y=e.clientY;active=true
 });
-cv.addEventListener('lostpointercapture',e=>{if(drag&&drag.id===e.pointerId)drag=null});
+for(const a of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(a,e=>{if(drag?.id===e.pointerId)drag=null});
 
 cv.addEventListener('wheel',e=>{if(framing){frameRange=clamp(frameRange+e.deltaY*.0008,.54,2.4);return}if(skyMode){topZoom(Math.exp(-.0015*e.deltaY));return}zoom=clamp(zoom+e.deltaY*.0009,.63,1.79)},{passive:true});
 cv.oncontextmenu=e=>e.preventDefault();
@@ -2269,9 +2347,21 @@ function stick(e){
  if(e.pointerId!==joyID)return;let r=joy.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,R=r.width*.295,l=max(1,hypot(x,y)/R);
  x/=l;y/=l;jx=abs(x/R)<.105?0:x/R;jy=abs(y/R)<.085?0:-y/R;$('knob').style.transform='translate('+x+'px,'+y+'px)'
 }
-joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);joyID=e.pointerId;stick(e)};
-joy.onpointermove=stick;joy.onlostpointercapture=e=>{if(joyID===e.pointerId){joyID=null;jx=jy=0;$('knob').style.transform=''}};
-$('run').onpointerdown=e=>{$('run').setPointerCapture(e.pointerId);touchHold=true};$('run').onlostpointercapture=()=>touchHold=false;
+joy.onpointerdown=e=>{if(joyID!==null)return;joyID=e.pointerId;joy.setPointerCapture(e.pointerId);stick(e)};
+joy.onpointermove=stick;
+for(const a of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(a,e=>{if(joyID===e.pointerId){joyID=null;jx=jy=0;$('knob').style.transform=''}});
+let runFinger7=null;
+function clearPedal7(){chase.pedal=false;chase.hold=null;$('pedal7').setAttribute('aria-pressed','false')}
+function clearRun7(){touchHold=false;runFinger7=null;$('run').setAttribute('aria-pressed','false')}
+function hold7(el,test,start,stop,has){
+ el.onpointerdown=e=>{
+  if(has()!==null||!test())return;
+  el.setPointerCapture(e.pointerId);start(e.pointerId);el.setAttribute('aria-pressed','true');
+ };
+ for(const a of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(a,e=>{if(e.pointerId===has())stop()})
+}
+hold7($('run'),()=>!paused,i=>{runFinger7=i;touchHold=true},clearRun7,()=>runFinger7);
+hold7($('pedal7'),()=>ride&&!paused,i=>{chase.hold=i;chase.pedal=true},clearPedal7,()=>chase.hold);
 // A gesture gets ONE route. A cancelable touchend consumes the browser's
 // follow-up compatibility mouse events *before* the button can hide its panel.
 // This works for compound touches (stick + jump) even when a native click
@@ -2280,7 +2370,7 @@ $('run').onpointerdown=e=>{$('run').setPointerCapture(e.pointerId);touchHold=tru
 if(touch){
  const fingers=new Map();
  for(const button of document.querySelectorAll('button')){
-  if(button.id==='run')continue;
+  if(button.id==='run'||button.id==='pedal7')continue;
   button.addEventListener('touchstart',e=>{
    for(const t of e.changedTouches)fingers.set(t.identifier,[button,t.clientX,t.clientY])
   },{passive:true});
@@ -2308,10 +2398,14 @@ if(touch){
 }
 function size(){
  let w=innerWidth,h=innerHeight;let dpr=min(touch?1.65:1.6,devicePixelRatio,sqrt(1940000/(w*h)));
- renderer.setPixelRatio(lightMode?min(.78,dpr*.74):dpr);renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.75?70:57;cam.updateProjectionMatrix()
+ renderer.setPixelRatio(lightMode?min(.78,dpr*.74):dpr);renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=defaultFov7();cam.updateProjectionMatrix();viewLock7()
 }
 size();addEventListener('resize',size);
+let oldWide7=innerWidth>innerHeight;
+addEventListener('resize',()=>{const now=innerWidth>innerHeight;if(oldWide7!==now){oldWide7=now;release();chase.boom=0}});
+addEventListener('visibilitychange',()=>{if(document.hidden)release()});
 let last=0,loaded=false,lastMap=-1;
+__QUESTS__
 __ROOM__
 
 
@@ -2705,7 +2799,7 @@ function update5(){
  }
 }
 function resetKinematics(a){
- release();clearHop();ride=pushing=false;
+ release();clearHop();chasingReset7();footX7=footZ7=0;ride=pushing=false;
  vel=mount=moving=lean=orbit=turn=0;active=true;headA=p.a=a;tilt=.068;zoom=1;
  personShade.visible=avatar.visible=true;renderer.shadowMap.needsUpdate=true;shX=shZ=-3e4;current='';
  updateMode()
@@ -2751,31 +2845,7 @@ function closeCard(){$('fold').blur();$('card5').hidden=true;pauseUI(false)}
 function switch5(){if(inside5){firstEye=!firstEye;update5()}}
 $('visit').onclick=visit5;$('out5').onclick=()=>leave5();$('switch5').onclick=switch5;$('fold').onclick=closeCard;
 $('card5').onclick=e=>{if(e.target===$('card5'))closeCard()};
-function projection5(){
- let v=inside5,base=streetY(p.x,p.z);
- let ax=sin(headA),az=-cos(headA),y=base+1.49+.38*hop;
- let pitch=clamp(tilt,-.47,.793),len=firstEye?0:min(5.45,3.02*zoom)*cos(pitch);
- for(let t=.079;t<len;t+=.084){
-  let x=p.x-t*ax,z=p.z-t*az;
-  if(!v.free(x,z,.161,true)||v.floor(x,z)>base+1.103){len=max(0,t-.125);break}
- }
- let X=p.x-len*ax,Z=p.z-len*az;
- if(v.court&&v.extra7.busy&&!firstEye){
-  // Off-axis framing: the back of the player's head must not hide the ball or rim.
-  let a=min(1,len/2.9)*(v.extra7.rally?.83:1.16);
-  for(let j=1;j<=8;j++){
-   let n=X+az*a/8,b=Z-ax*a/8;if(!v.free(n,b,.17,true))break;
-   X=n;Z=b
-  }
-  y+=v.extra7.rally?.16:.39
- }
- let cap=v.court?9.41:Z>v.top&&abs(X)>1.681&&X<6.967?3.68:7.622;
- let Y=min(cap,max(v.floor(X,Z)+.89,y+len*Math.tan(pitch)));
- cam.position.set(X,Y,Z);
- let sight=max(-1.54,min(1.42,-2.472*Math.tan(pitch)))+.024;
- cam.lookAt(p.x+2.474*ax,y+sight,p.z+2.474*az);cam.updateMatrixWorld();
- avatar.visible=len>.903;personShade.visible=len>.48
-}
+function projection5(dt=1/60){chase7(p.x,p.z,streetY(p.x,p.z),dt,0,inside5)}
 function miniRoom(){
  let r=inside5,c=$('mini'),ctx=c.getContext('2d'),m=9.27,X=x=>185+x*m,Z=z=>185+z*m;
  ctx.fillStyle='#eadcc3';ctx.fillRect(0,0,370,370);
@@ -2802,7 +2872,7 @@ function renderInside(dt){
  avatar.position.set(p.x,v.floor(p.x,p.z)+hop+.003,p.z);avatar.rotation.set(0,-p.a,0,'YXZ');
  personShade.position.set(p.x,v.floor(p.x,p.z)+.049,p.z);personShade.rotation.z=-p.a;
  personShade.material.opacity=.925-.79*hop;
- pose();if(v.court)v.extra7.bind();projection5();v.update(dt);update5();renderCompanions(dt);
+ pose();if(v.court)v.extra7.bind();projection5(dt);v.update(dt);update5();questFrame7();renderCompanions(dt);
  if(clock-lastMap>.061){miniRoom();lastMap=clock}
  renderer.render(v.s,cam)
 }
@@ -2821,7 +2891,7 @@ function animate(time){
  if(inside5){renderInside(dt);requestAnimationFrame(animate);return}
  if(!reduce||!loaded){water.offset.x=Math.sin(clock*.253)*.036;water.offset.y=.024*sin(clock*.318);skyMat.uniforms.tick.value=clock}
  refreshVisibility(watch?watch.g.position.x:p.x,watch?watch.g.position.z:p.z);
- arrangeBikes();renderActor(dt);if(framing)updateFrame();stormView();for(let fn of students)fn(reduce?0:clock);renderCompanions(dt);inform();if(clock-lastMap>.061){mapping();lastMap=clock}
+ arrangeBikes();renderActor(dt);if(framing)updateFrame();stormView();for(let fn of students)fn(reduce?0:clock);questFrame7();renderCompanions(dt);inform();if(clock-lastMap>.061){mapping();lastMap=clock}
  drift6(clock);renderer.render(scene,cam);
  if(!loaded){loaded=true;$('splash').hidden=true;}
  requestAnimationFrame(animate)
