@@ -1,28 +1,12 @@
 // Third person: camera owns the viewing azimuth, not the walking rig.
-const chase={boom:0,area:-1,lastX:Infinity,lastZ:Infinity,manual:-1,center:false,lock:false,pedal:false,hold:null,invertY:false};
-try{chase.lock=localStorage.getItem('jingyue-camlock')==='1'}catch{}
+const chase={boom:0,area:-1,lastX:Infinity,lastZ:Infinity,manual:-1,center:false,pedal:false,hold:null,invertY:false};
 let footX7=0,footZ7=0;
 function lensYaw7(){return headA-(side7&&!ride&&!pushing?1.43:0)}
-function syncLockUI7(){
- const b=$('navCenter'),c=$('center7');
- if(b){b.setAttribute('aria-pressed',String(chase.lock));b.title=(chase.lock?'视野锁定：已开启 · 点击关闭':'视野锁定：关闭 · 点击开启')+' [C]'}
- if(c){c.setAttribute('aria-pressed',String(chase.lock));c.textContent=chase.lock?'已锁视野':'锁视野'}
- if(typeof syncSettingsUI==='function')syncSettingsUI();
-}
-function setViewLock7(on,quiet=false){
- chase.lock=!!on;
- try{localStorage.setItem('jingyue-camlock',chase.lock?'1':'0')}catch{}
- if(chase.lock){
-  if(framing)leaveFrame();
-  if(skyMode)bird(false);
-  side7=false;syncFollow7();$('follow7').textContent='侧面跟拍';
-  chasingReset7();chase.center=true;tilt=.094;
- }
- syncLockUI7();
- if(!quiet)tell(chase.lock?'视野锁定 · 开启（镜头跟随前进方向）':'视野锁定 · 关闭（自由视角）',1.8);
-}
 function recenter7(){
- setViewLock7(!chase.lock);
+ if(framing)leaveFrame();
+ if(skyMode)bird(false);
+ side7=false;syncFollow7();$('follow7').textContent='侧面跟拍';
+ chasingReset7();chase.center=true;tilt=.094;
 }
 function chasingReset7(){
  chase.manual=-1;chase.center=false;chase.boom=0;chase.area=-1;
@@ -183,7 +167,7 @@ function drive(dt){
   let f=min(1,rate/max(.000001,hypot(sx,sz)));
   footX7+=sx*f;footZ7+=sz*f;
   vel=hypot(footX7,footZ7);
-  if(chase.lock||pushing){
+  if(pushing){
    let d=angle(headA-p.a);
    p.a+=clamp(d*(1-Math.exp(-18*dt)),-14.2*dt,14.2*dt);
   }else if(vel>.052){

@@ -45,7 +45,8 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 .sp-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#fff8;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .sp-pct{color:#ffefc7;font-weight:600}
 .sp-tip{margin-top:8px;font-size:11px;letter-spacing:.08em;color:#fff5;line-height:1.7}
-#hud[inert]{visibility:hidden!important}#hud[inert] *{pointer-events:none!important}
+#hud{transition:opacity .18s ease}
+#hud[inert]{opacity:.28}#hud[inert] *{pointer-events:none!important}
 #sheet{position:fixed;inset:0;z-index:40;isolation:isolate;background:#1a2d2b;overflow:hidden}
 #sheet article{position:relative;width:100%;height:100%;max-height:none;padding:0;margin:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;color:#fff8e6}
 .map-topbar{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
@@ -538,7 +539,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 
 <button id="visit" hidden></button><button id="out5">回门外　Q</button><button id="switch5"></button><div id="room5line"></div>
 <div id="brand"><svg viewBox="0 0 48 62" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 51h42M7 56h34M14 51V21h20v30M12 21h24l-4-4H16zM20 51V35m8 16V35M19 17V9h10v8m-5-15v7"/><circle cx="24" cy="28" r="4.1" fill="#ffe090" stroke="#ffe090"/><path d="M24 25v3l2 1" stroke="#334547" stroke-width="1.4"/></svg><div><b id="loc">博硕路 · 二号门</b><span>东北师范大学　 /　净月</span></div></div>
-<nav><button id="atlas" title="校园地图 [M]" aria-label="校园地图"><svg><use href="#s-map"/></svg></button><button id="navQuest" title="校园挑战 [U]" aria-label="校园挑战"><svg><use href="#s-flag"/></svg></button><button id="navCenter" title="视野锁定（镜头跟随前进方向） [C]" aria-label="视野锁定"><svg><use href="#s-aim"/></svg></button><button id="sun" title="切换时段 [T]" aria-label="时段"><svg><use id="skyicon" href="#s-sun"/></svg><span id="timeText">晴昼</span></button><button id="rain" title="下雨开关 [Y]" aria-label="下雨"><svg><use href="#s-rain"/></svg></button><button id="navFull" title="全屏 / 横屏 [Z]" aria-label="全屏或横屏"><svg><use href="#s-full"/></svg></button><button id="navSet" title="游戏设置 [Esc]" aria-label="游戏设置"><svg><use href="#s-gear"/></svg></button><button id="eye" aria-label="显隐界面" title="显隐界面 [H]"><svg><use href="#s-eye"/></svg></button></nav>
+<nav><button id="atlas" title="校园地图 [M]" aria-label="校园地图"><svg><use href="#s-map"/></svg></button><button id="navQuest" title="校园挑战 [U]" aria-label="校园挑战"><svg><use href="#s-flag"/></svg></button><button id="navCenter" title="镜头回正 [C]" aria-label="镜头回正"><svg><use href="#s-aim"/></svg></button><button id="sun" title="切换时段 [T]" aria-label="时段"><svg><use id="skyicon" href="#s-sun"/></svg><span id="timeText">晴昼</span></button><button id="rain" title="下雨开关 [Y]" aria-label="下雨"><svg><use href="#s-rain"/></svg></button><button id="navFull" title="全屏 / 横屏 [Z]" aria-label="全屏或横屏"><svg><use href="#s-full"/></svg></button><button id="navSet" title="游戏设置 [Esc]" aria-label="游戏设置"><svg><use href="#s-gear"/></svg></button><button id="eye" aria-label="显隐界面" title="显隐界面 [H]"><svg><use href="#s-eye"/></svg></button></nav>
 <button id="map" aria-label="放大路线图"><canvas id="mini" width="370" height="370"></canvas></button>
 <div id="status"><div id="motion"><svg><use id="vehicle" href="#s-walk"/></svg><span id="speed">0</span><span id="unit">KM / H</span></div></div>
 <div id="pin" hidden>单车</div>
@@ -602,8 +603,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
   <div class="set-row"><span>车铃与交互音效<small>关闭后静音车铃与提示音</small></span><button type="button" class="set-toggle" id="setSfx" aria-pressed="true">开启</button></div>
   <div class="set-row"><span>轻量画质模式<small>降低渲染分辨率，提升帧率 [L]</small></span><button type="button" class="set-toggle" id="setLight" aria-pressed="false">关闭</button></div>
   <div class="set-row"><span>常驻底部按键提示<small>默认仅开局显示 30 秒，可在此切换常驻</small></span><button type="button" class="set-toggle" id="setTips" aria-pressed="false">30秒自动隐藏</button></div>
-  <div class="set-row"><span>视野锁定<small>镜头始终跟随人物前进方向，A/D 转向 [C]</small></span><button type="button" class="set-toggle" id="setLock" aria-pressed="false">关闭</button></div>
-  <div class="set-row"><span>鼠标控制镜头方向<small>开启后移动鼠标直接转视角，按 X 开关 / Esc 释放 [X]</small></span><button type="button" class="set-toggle" id="setMouse" aria-pressed="false">关闭</button></div>
+  <div class="set-row"><span>鼠标控制镜头方向<small>桌面端默认开启，移动鼠标转视角与转向，按 X 开关 / Esc 释放 [X]</small></span><button type="button" class="set-toggle" id="setMouse" aria-pressed="true">已开启</button></div>
   <div class="set-row"><span>镜头上下反转<small>拖动或鼠标跟看时反转垂直方向</small></span><button type="button" class="set-toggle" id="setInvert" aria-pressed="false">关闭</button></div>
   <div class="set-row"><span>全屏显示<small>快捷键 [Z]</small></span><button type="button" class="set-toggle" id="setFull" aria-pressed="false">切换</button></div>
  </div>
@@ -616,7 +616,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
    <div class="set-k"><span>全屏校园地图</span><kbd>M</kbd></div>
    <div class="set-k"><span>在线玩家（长按）</span><kbd>Tab</kbd></div>
    <div class="set-k"><span>快捷聊天（回车发送）</span><kbd>Enter / /</kbd></div>
-   <div class="set-k"><span>校园挑战 / 视野锁定</span><kbd>U / C</kbd></div>
+   <div class="set-k"><span>校园挑战 / 镜头回正</span><kbd>U / C</kbd></div>
    <div class="set-k"><span>切换角色（男/女）</span><kbd>K</kbd></div>
    <div class="set-k"><span>日夜时段 / 下雨</span><kbd>T / Y</kbd></div>
    <div class="set-k"><span>取景拍照 / 俯瞰全校</span><kbd>P / V</kbd></div>
@@ -2722,11 +2722,10 @@ function applyTipsPref(){
  else if(loaded){kt.classList.add('auto-hidden')}
 }
 function syncSettingsUI(){
- const sfx=$('setSfx'),lt=$('setLight'),tp=$('setTips'),lk=$('setLock'),ms=$('setMouse'),inv=$('setInvert'),fl=$('setFull');
+ const sfx=$('setSfx'),lt=$('setLight'),tp=$('setTips'),ms=$('setMouse'),inv=$('setInvert'),fl=$('setFull');
  if(sfx){sfx.setAttribute('aria-pressed',String(sfxOn));sfx.textContent=sfxOn?'开启':'静音'}
  if(lt){lt.setAttribute('aria-pressed',String(lightMode));lt.textContent=lightMode?'开启':'关闭'}
  if(tp){tp.setAttribute('aria-pressed',String(tipsAlways));tp.textContent=tipsAlways?'常驻显示':'30秒自动隐藏'}
- if(lk){lk.setAttribute('aria-pressed',String(chase.lock));lk.textContent=chase.lock?'已锁定':'关闭'}
  if(ms){ms.setAttribute('aria-pressed',String(mouseLookPref));ms.textContent=mouseLookPref?'已开启':'关闭'}
  if(inv){inv.setAttribute('aria-pressed',String(chase.invertY));inv.textContent=chase.invertY?'开启':'关闭'}
  if(fl){fl.setAttribute('aria-pressed',String(!!document.fullscreenElement));fl.textContent=document.fullscreenElement?'退出全屏':'进入全屏'}
@@ -2747,9 +2746,7 @@ $('settingsModal').onclick=e=>{if(e.target===$('settingsModal'))openSettings(fal
 $('setSfx').onclick=()=>{sfxOn=!sfxOn;try{localStorage.setItem('jingyue-sfx',sfxOn?'1':'0')}catch{};syncSettingsUI();if(sfxOn)sound(1320)};
 $('setLight').onclick=()=>{lightMode=!lightMode;shX=shZ=-2e4;size();syncSettingsUI()};
 $('setTips').onclick=()=>{tipsAlways=!tipsAlways;try{localStorage.setItem('jingyue-keytips',tipsAlways?'1':'0')}catch{};applyTipsPref();syncSettingsUI()};
-$('setLock').onclick=()=>{setViewLock7(!chase.lock)};
 $('setMouse').onclick=()=>{const next=!mouseLookPref;if(next){openSettings(false);setMouseLookPref(true)}else{setMouseLookPref(false)}};
-syncLockUI7();
 $('setInvert').onclick=()=>{$('invert7').click();syncSettingsUI()};
 $('setFull').onclick=()=>{wideScreen7();setTimeout(syncSettingsUI,120)};
 $('setGender').onclick=()=>{pick9(hero7.j===8?9:8);openSettings(false)};
