@@ -198,36 +198,35 @@ body.touch #locate{top:calc(var(--top) + 187px)}#locate span{font-weight:bold}
 #shuffle{background:#d7e7e2;color:#173832;border-radius:24px;padding:9px 13px;font-size:12px}
 body.touch #curb{left:auto;right:var(--gap);translate:none;bottom:calc(var(--btm) + 195px)}@media(max-height:510px){body.touch #curb{bottom:calc(var(--btm) + 48px);right:calc(80px + var(--gap))}}
 #hud.flying #curb{display:none!important}
-#meeting{position:absolute;left:var(--gap);bottom:calc(var(--btm) + 188px);top:auto;max-width:min(340px,78vw);pointer-events:none;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#meeting{position:absolute;left:var(--gap);bottom:calc(var(--btm) + 188px);top:auto;width:min(420px,82vw);pointer-events:none;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 #meeting>*{pointer-events:auto}
-#liveFeed{display:flex;flex-direction:column;gap:4px;width:min(320px,74vw);pointer-events:none!important}
-#liveFeed .chat-row{padding:5px 10px;border-radius:10px;background:rgba(14,34,36,0.72);backdrop-filter:blur(6px);border:1px solid rgba(255,244,214,0.12);font-size:12.5px;line-height:1.45;color:#f5f2e6;text-shadow:0 1px 2px #0006;transition:opacity .4s ease}
+#liveFeed{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;pointer-events:none!important}
+#liveFeed .chat-row{padding:2px 7px;border-radius:2px;background:rgba(0,0,0,0.46);font-size:13px;line-height:1.45;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,0.75);transition:opacity .45s ease;max-width:100%}
 #liveFeed .chat-row.fade{opacity:0}
-#meet{display:inline-flex;align-items:center;gap:7px;color:#fff8e1;background:rgba(16,44,46,0.86);backdrop-filter:blur(8px);border:1px solid rgba(255,244,214,0.22);border-radius:99px;padding:7px 13px;font-size:12.5px;box-shadow:0 4px 14px #0003}
-#meet:hover{background:rgba(24,62,64,0.94)}
-#meet .dot-on{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7cf0b0;box-shadow:0 0 8px #7cf0b0}
-#meet .unread-badge{background:#ff7b5c;color:#fff;font-size:11px;padding:1px 6px;border-radius:99px;font-weight:700}
-#meet kbd{font:600 10px/1 system-ui;padding:2px 5px;border-radius:5px;background:rgba(255,255,255,0.14);color:#ffeab5;border:1px solid rgba(255,255,255,0.18)}
-#talk{width:min(336px,80vw);color:#fff8e1;background:linear-gradient(180deg,rgba(8,18,20,0.48),rgba(8,18,20,0.74));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:7px 10px 6px;font-size:13px;box-shadow:0 8px 24px #0003}
-.roomhead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-bottom:5px;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,0.08);font-size:11px;color:#a8c8be}
-.roomhead-act{display:inline-flex;align-items:center;gap:4px}
-.roomhead-act button{color:#a8c8be;font-size:11px;padding:2px 6px;border-radius:5px;background:transparent}
-.roomhead-act button:hover{color:#fff;background:rgba(255,255,255,0.1)}
-#collapse{width:20px;height:20px;padding:0;border-radius:50%;font-size:14px;line-height:1}
-#letters{overflow:auto;max-height:min(22vh,180px);line-height:1.5;overflow-wrap:anywhere;user-select:text;display:flex;flex-direction:column;gap:3px;padding-right:4px;scrollbar-width:thin;scrollbar-color:#ffffff2a transparent}
-#letters::-webkit-scrollbar{width:4px}#letters::-webkit-scrollbar-thumb{background:#ffffff28;border-radius:99px}
-.chat-row{font-size:12.5px;color:#f3f0e4;text-shadow:0 1px 2px #0008}
-.chat-me b{color:#ffd97d;font-weight:650}
-.chat-peer b{color:#7ee8d8;font-weight:650}
-.chat-sys{color:#9bb8b0;font-size:11.5px}
-.sayline{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,0.12)}
-.saytag{flex:none;font-size:11px;color:#e8c97a;opacity:.88;letter-spacing:.04em}
-#draft{min-width:0;flex:1;font-size:13px;border:none;border-radius:0;background:transparent;color:#fff8e8;padding:3px 2px;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation;box-shadow:none}
+#meet{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,0.88);background:rgba(0,0,0,0.44);border:none;border-radius:3px;padding:4px 9px;font-size:12px;text-shadow:1px 1px 0 rgba(0,0,0,0.6)}
+#meet:hover{background:rgba(0,0,0,0.62);color:#fff}
+#meet .dot-on{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55ff55;box-shadow:0 0 6px #55ff55}
+#meet .unread-badge{color:#ffdf6b;font-weight:700}
+#talk{width:min(420px,86vw);color:#fff;background:transparent;border:none;border-radius:0;padding:0;font-size:13px;box-shadow:none;display:flex;flex-direction:column;gap:2px}
+.roomhead{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 7px;background:rgba(0,0,0,0.42);font-size:11px;color:rgba(255,255,255,0.68)}
+.roomhead-act{display:inline-flex;align-items:center;gap:6px}
+.roomhead-act button{color:rgba(255,255,255,0.7);font-size:11px;padding:1px 4px;border-radius:2px;background:transparent}
+.roomhead-act button:hover{color:#fff;background:rgba(255,255,255,0.14)}
+#collapse{width:18px;height:18px;padding:0;font-size:14px;line-height:1}
+#letters{overflow:auto;max-height:min(26vh,210px);padding:4px 7px;background:rgba(0,0,0,0.52);line-height:1.48;overflow-wrap:anywhere;user-select:text;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+#letters::-webkit-scrollbar{width:4px}#letters::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.28)}
+.chat-row{font-size:13px;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,0.8)}
+.chat-me b{color:#ffdd57;font-weight:600}
+.chat-peer b{color:#55ffff;font-weight:600}
+.chat-sys{color:#bbbbbb;font-size:12px}
+.sayline{display:flex;align-items:center;gap:6px;padding:5px 8px;background:rgba(0,0,0,0.72);border-top:1px solid rgba(255,255,255,0.18)}
+.saytag{flex:none;font-size:13px;font-weight:700;color:#ffdd57;font-family:monospace}
+#draft{min-width:0;flex:1;font-size:13.5px;border:none;border-radius:0;background:transparent;color:#fff;padding:2px 0;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation;box-shadow:none;caret-color:#fff}
 #draft:focus{background:transparent;border:none;outline:none}
-#draft::placeholder{color:rgba(200,220,214,0.52)}
-#send{flex:none;padding:3px 7px;border-radius:6px;background:transparent;color:#e8c97a;font-weight:650;font-size:12px}
-#send:hover{background:rgba(232,201,122,0.14);color:#fff2c6}
-#send:disabled{opacity:.4}
+#draft::placeholder{color:rgba(255,255,255,0.45)}
+#send{flex:none;padding:2px 6px;border-radius:2px;background:transparent;color:rgba(255,255,255,0.78);font-weight:600;font-size:12px}
+#send:hover{color:#ffdd57;background:rgba(255,255,255,0.1)}
+#send:disabled{opacity:.35}
 .traveller{color:#91fff0;background:#123639e8;border-radius:18px;padding:4px 9px;position:absolute;transform:translate(-50%,-100%);font-size:12px}
 body.touch #meeting{top:calc(var(--top) + 245px);bottom:auto}@media(max-height:510px){body.touch #meeting{top:calc(var(--top) + 76px);left:calc(var(--gap) + 102px);bottom:auto}}
 #hud.flying #friends,#hud.flying #meeting{display:none!important}
@@ -445,7 +444,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <button id="locate" title="指向最近的固定车架，点击打开地图" hidden></button>
 <button id="peer" aria-label="跟拍附近行人" title="随行 [N]">看路人</button>
 <div id="friends"></div><aside id="meeting"><div id="liveFeed" aria-live="polite"></div>
-<form id="talk" hidden><div class="roomhead"><span id="where">同游</span><div class="roomhead-act"><button id="quiet" type="button">静音</button><button id="retry" type="button" hidden>回入口</button><button id="exitRoom" type="button">退出</button><button type="button" id="collapse" aria-label="收起聊天">×</button></div></div><div id="letters" aria-live="polite"></div><div class="sayline"><span class="saytag">[全服]</span><input maxlength="96" autocomplete="off" placeholder="输入消息，Enter 发送 · Esc 收起" id="draft" aria-label="消息"><button id="send">发送</button></div></form>
+<form id="talk" hidden><div class="roomhead"><span id="where">同游</span><div class="roomhead-act"><button id="quiet" type="button">静音</button><button id="retry" type="button" hidden>回入口</button><button id="exitRoom" type="button">退出</button><button type="button" id="collapse" aria-label="收起聊天">×</button></div></div><div id="letters" aria-live="polite"></div><div class="sayline"><span class="saytag">&gt;</span><input maxlength="96" autocomplete="off" placeholder="输入消息后按 Enter 发送…" id="draft" aria-label="消息"><button id="send">发送</button></div></form>
 <button id="meet" hidden>同游</button></aside>
 <button id="guide" hidden>导览馆名 · 开</button><div id="notice" hidden></div>
 <button id="view" aria-label="切换地标取景与人物近景" title="切换取景 [P]">取景</button>
