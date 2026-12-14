@@ -1737,7 +1737,7 @@ function mountBike(explicit=false){
     if(free(x,z,.345)){spot={x,z,a:target.a+PI};break}
    }
    dockAt(chosen,j);previousRide=chosen;Object.assign(p,spot);
-   ride=pushing=false;mount=0;vel=turn=lean=0;headA=p.a;active=true;
+   ride=pushing=false;mount=0;vel=turn=lean=0;active=true;
    tell(racks[target.m].name+' · '+colourWays[cycles[chosen].k].name+'已入架')
   }else if(ride){pushSet();return}
   else{
@@ -1756,7 +1756,7 @@ function mountBike(explicit=false){
   if(id>=0&&!free(x,z,.535)){let q=standPoint(id);x=q.x;z=q.z}
   let a=id===0?atan2(-59.24-x,z+174.2):slot.a;
   Object.assign(park,{x,z,a});Object.assign(p,park);
-  ride=true;pushing=false;headA=p.a;active=true;first=false;
+  ride=true;pushing=false;active=true;first=false;
   sound(colourWays[cycles[chosen].k].ring);
   tell(touch?'按住踩踏或推摇杆起步 · 摇杆左右转把':'W 起步 · 车架旁 E 停车，路边 F 放车',2.36);
  }
@@ -2166,7 +2166,7 @@ function dropBike(){
  let {x,z,a,stand}=spot,c=cycles[chosen];
  c.slot=c.m=-1;Object.assign(c.q,{x,z,a});Object.assign(park,c.q);
  ride=pushing=false;mount=vel=turn=lean=orbit=moving=0;
- Object.assign(p,stand);headA=p.a;updateMode();tell(touch?'已靠边停好 · 走近点骑车即可再骑':'已靠边停好 · 走近按 E 可以再骑',2)
+ Object.assign(p,stand);updateMode();tell(touch?'已靠边停好 · 走近点骑车即可再骑':'已靠边停好 · 走近按 E 可以再骑',2)
 }
 $('curb').onclick=dropBike;
 
