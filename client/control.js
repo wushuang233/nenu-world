@@ -65,8 +65,8 @@ function mouseDelta7(dx,dy){
  tilt=clamp(tilt+(chase.invertY?-1:1)*dy*.00415,-.429,.914);
  chase.manual=clock+(ride?2.1:1);active=true
 }
-let mouseLookPref=false;
-try{mouseLookPref=localStorage.getItem('jingyue-mouselook')==='1'}catch{}
+let mouseLookPref=!touch;
+try{const savedML=localStorage.getItem('jingyue-mouselook');if(savedML!==null)mouseLookPref=savedML==='1'}catch{}
 function setMouseLookPref(on){
  mouseLookPref=!!on;
  try{localStorage.setItem('jingyue-mouselook',mouseLookPref?'1':'0')}catch{}
