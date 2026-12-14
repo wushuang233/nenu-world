@@ -21,11 +21,11 @@ nav button:hover,.shade:hover{background:#214b50}
 nav svg,#motion svg,#use svg,.touch svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #map{position:absolute;top:var(--top);right:var(--gap);bottom:auto;left:auto;width:148px;height:148px;border-radius:50%;border:3.5px solid #fffdf5e8;box-shadow:0 4px 16px #15191555;overflow:hidden;background:#576957;cursor:pointer;z-index:6}
 #mini{width:100%;height:100%;border-radius:50%}
-#status{position:absolute;bottom:var(--btm);right:var(--gap);display:flex;align-items:end;flex-direction:column;gap:9px}
-#motion{height:48px;padding:0 17px;gap:11px;display:flex;align-items:center;border-radius:30px}
-#motion svg{width:24px;height:24px;color:var(--gold)}
-#speed{font-weight:650;font-size:23px;font-variant-numeric:tabular-nums}
-#unit{font-size:10px;letter-spacing:.1em;color:#fffb}
+#status{position:absolute;bottom:calc(var(--btm) + 6px);right:var(--gap);display:flex;align-items:end;flex-direction:column;gap:6px;opacity:.76;pointer-events:none}
+#motion{height:26px;padding:0 10px;gap:5px;display:flex;align-items:center;border-radius:99px;background:rgba(12,26,28,0.52);box-shadow:none;border:1px solid rgba(255,255,255,0.12)}
+#motion svg{width:13px;height:13px;color:var(--gold);opacity:.85}
+#speed{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;color:#f3efe2}
+#unit{font-size:9px;letter-spacing:.08em;color:#ffffff88}
 #use{position:absolute;left:50%;bottom:calc(var(--btm) + 53px);translate:-50% 0;border-radius:30px;gap:9px;padding:12px 19px;font-weight:650;font-size:15px;background:var(--gold);color:#242d2b;box-shadow:0 4px 22px #10273044}
 #use:not([disabled]):hover{background:#ffe8a8}#use[disabled]{cursor:default;background:var(--glass);color:white}
 kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #fff5;background:#ffffff14;border-radius:5px;color:#fffce3}
@@ -156,9 +156,9 @@ body.touch .desk,#hud.clean>*:not(nav),#hud.clean nav>*:not(#eye){display:none!i
 body.touch #map{top:var(--top);right:var(--gap);left:auto;bottom:auto;width:96px;height:96px;border-width:3px}
 body.touch nav{top:calc(var(--top) + 106px);right:var(--gap);max-width:168px}
 body.touch #status{top:calc(var(--top) + 200px);bottom:auto}
-body.touch #motion{height:34px;padding:0 12px;gap:6px}
-body.touch #speed{font-size:17px}
-body.touch #motion svg{width:17px;height:17px}
+body.touch #motion{height:24px;padding:0 8px;gap:4px}
+body.touch #speed{font-size:12px}
+body.touch #motion svg{width:12px;height:12px}
 #joy{width:120px;height:120px;position:absolute;left:calc(var(--gap) + 8px);bottom:calc(var(--btm) + 5px);border:1px solid #fff9;background:#172e393f;box-shadow:inset 0 0 0 6px #ffffff18;border-radius:50%;align-items:center;justify-content:center}
 #joy span{position:absolute;top:5px;font-size:11px}#joy b{width:48px;height:48px;background:#fffce6df;border-radius:50%;box-shadow:0 4px 11px #13282c42}
 #act{position:absolute;right:var(--gap);bottom:var(--btm);flex-direction:column;align-items:end;gap:10px}
@@ -500,6 +500,20 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
  body.touch #curb{right:calc(var(--right7) + 118px);left:auto;translate:none;bottom:calc(var(--btm) + 68px);min-width:auto;padding:7px 13px}
  body.touch #colours{right:calc(var(--right7) + 4px);bottom:calc(var(--btm) + 114px)}
  body.touch #visit,body.touch #ink7{left:50%;right:auto;translate:-50% 0;bottom:calc(var(--btm) + 12px)}
+}
+/* Allow smooth touch scrolling inside all modals, settings, chat history, and horizontal quick bar */
+.modal-card,.modal-card *,.set-card,.set-card *,#letters,#letters *,.tb-list,.tb-list *{touch-action:pan-y!important}
+.modal-card,.set-card,#letters,.tb-list{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#quick.map-quick,#quick.map-quick *{touch-action:pan-x!important}
+/* Subtle compact speedometer placement on mobile */
+@media (orientation:portrait){
+ body.touch #status{top:calc(var(--top) + 170px);right:var(--gap);bottom:auto;opacity:.72}
+ body.touch #fly{top:calc(var(--top) + 200px)}
+ body.touch #view{top:calc(var(--top) + 234px)}
+ body.touch #locate{top:calc(var(--top) + 268px)}
+}
+@media (orientation:landscape) and (max-height:615px){
+ body.touch #status{top:calc(var(--top) + 70px);right:var(--right7);bottom:auto;opacity:.72}
 }
 </style></head>
 <body>
