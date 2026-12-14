@@ -35,16 +35,18 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 #pin{position:absolute;left:50%;top:50%;translate:-50% -100%;padding:5px 12px 6px;background:var(--glass);color:#ffe284;border-radius:24px;font-size:12px;box-shadow:0 2px 8px #0002}
 #pin:after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--glass)}
 #toast{position:absolute;top:18%;left:50%;translate:-50% 0;max-width:88%;background:var(--glass);padding:10px 20px;border-radius:50px;box-shadow:0 4px 22px #21323528;white-space:nowrap;transition:opacity .35s;opacity:0;font-size:13px}
-#splash{position:absolute;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:#ffefc7;background:radial-gradient(circle at 50% 38%,#2e575a 0%,#233a45 55%,#192832 100%);padding:24px;transition:opacity .38s ease}
-#splash b{font:600 36px/1.35 "Songti SC",serif;letter-spacing:.14em;text-shadow:0 6px 24px #0004}
-#splash span{font-size:13px;letter-spacing:.1em;max-width:360px;color:#ffefc7cc;min-height:20px}
-.sp-leaf{width:34px;height:34px;opacity:.92;filter:drop-shadow(0 4px 12px #e8c97a44)}
+#splash{position:absolute;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:#1e232b;background:radial-gradient(circle at 50% 34%,#fdfbf6 0%,#f3ede0 56%,#e7decc 100%);padding:24px;transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+#splash b{font:700 36px/1.35 "Songti SC",serif;letter-spacing:.14em;color:#1a1f28}
+#splash span{font-size:13px;letter-spacing:.08em;max-width:360px;color:#5a6472;min-height:20px}
+.sp-leaf{width:34px;height:34px;opacity:.92;filter:drop-shadow(0 4px 10px rgba(181,122,42,0.22))}
 .sp-wrap{width:min(320px,78vw);margin-top:4px;display:grid;gap:9px}
-.sp-track{position:relative;height:7px;border-radius:99px;background:#ffffff1c;overflow:hidden;box-shadow:inset 0 1px 3px #0005}
-.sp-fill{position:relative;height:100%;width:2%;border-radius:99px;background:linear-gradient(90deg,#6eb896,#d8bc76,#ffefc7);transition:width .24s cubic-bezier(.22,1,.36,1);box-shadow:0 0 10px #e8c97a66}
-.sp-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#fff8;letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.sp-pct{color:#ffefc7;font-weight:600}
-.sp-tip{margin-top:8px;font-size:11px;letter-spacing:.08em;color:#fff5;line-height:1.7}
+.sp-track{position:relative;height:7px;border-radius:99px;background:rgba(30,35,43,0.1);overflow:hidden}
+.sp-fill{position:relative;height:100%;width:2%;border-radius:99px;background:linear-gradient(90deg,#b57a2a,#d89c3d,#ecc26f);will-change:width;box-shadow:0 0 10px rgba(216,156,61,0.35)}
+.sp-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#687280;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.sp-pct{color:#b57a2a;font-weight:700}
+.sp-tip{margin-top:8px;font-size:11.5px;letter-spacing:.06em;color:#7b8492;line-height:1.7}
+@keyframes popIn{from{opacity:0;transform:scale(.975) translateY(6px)}to{opacity:1;transform:none}}
+#scene.sky-click{cursor:pointer}
 #hud{transition:opacity .18s ease}
 #hud[inert]{opacity:.28}#hud[inert] *{pointer-events:none!important}
 #sheet{position:fixed;inset:0;z-index:40;isolation:isolate;background:#ebe6da;overflow:hidden}
@@ -120,7 +122,7 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 /* Bright RPG Pause / Settings Menu */
 #settingsModal{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(20,24,32,0.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px}
 #settingsModal[hidden]{display:none!important}
-.set-card{width:min(720px,95vw);max-height:86dvh;display:grid;grid-template-columns:186px minmax(0,1fr);border-radius:18px;background:#faf8f4;border:1px solid rgba(30,35,43,0.14);color:#1e232b;box-shadow:0 24px 68px rgba(15,20,30,0.28);overflow:hidden}
+.set-card{width:min(720px,95vw);height:min(540px,84dvh);max-height:86dvh;display:grid;grid-template-columns:186px minmax(0,1fr);border-radius:18px;background:#faf8f4;border:1px solid rgba(30,35,43,0.14);color:#1e232b;box-shadow:0 24px 68px rgba(15,20,30,0.28);overflow:hidden;animation:popIn .18s cubic-bezier(.22,1,.36,1)}
 .set-nav{background:#f1ede4;border-right:1px solid #e4dfd4;padding:18px 14px;display:flex;flex-direction:column;gap:6px}
 .set-nav-title{padding:4px 8px 12px;border-bottom:1px solid #e0dad0;margin-bottom:6px}
 .set-nav-title small{display:block;font:700 10px/1 Georgia;letter-spacing:.16em;color:#b57a2a}
@@ -151,7 +153,7 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 .set-act-grid button{padding:11px 16px;border-radius:11px;background:#ffffff;border:1px solid #e4dfd4;color:#1e232b;font-weight:650;justify-content:space-between}
 .set-act-grid button:hover{border-color:#c58429;background:#fffaf0}
 @media(max-width:620px){
- .set-card{grid-template-columns:1fr;max-height:88dvh}
+ .set-card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:min(600px,86dvh);max-height:88dvh}
  .set-nav{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid #e4dfd4;padding:10px 12px;gap:5px}
  .set-nav-title,.set-nav-spacer{display:none}
  .set-nav button{width:auto;padding:6px 11px;font-size:12px}
@@ -581,7 +583,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <div id="survey" hidden><button class="zoom" id="zout" aria-label="缩小">−</button><button class="zoom" id="zin" aria-label="放大">+</button><button id="clay">白模</button><button id="return">回到地面</button></div>
 <div id="mapcredit">© OpenStreetMap contributors　·　ODbL 1.0</div>
 <div id="toast"></div></div>
-<div id="splash"><svg class="sp-leaf" viewBox="0 0 36 36" fill="none" stroke="#ffefc7" stroke-width="1.7" stroke-linejoin="round"><path d="M18 34Q17 26 9 19T4 4Q10 1 18 7Q24 1 32 4Q34 11 27 19T18 34Z M18 32V7m0 16L7 7m11 16L29 7M18 16l-5-9m5 9l5-9"/></svg><b>重回东师</b><span id="msg">推开雕塑门，风吹过星华公寓前的林荫道…</span><div class="sp-wrap"><div class="sp-track"><div class="sp-fill" id="spbar"></div></div><div class="sp-meta"><em id="spstage" style="font-style:normal">正在连接校园</em><strong class="sp-pct" id="sppct">0%</strong></div></div><div class="sp-tip">首次加载约 2.5 MB，之后再次进入秒开<br>WASD 漫步 · Shift 奔跑 · M 看地图 · K 换角色</div></div>
+<div id="splash"><svg class="sp-leaf" viewBox="0 0 36 36" fill="none" stroke="#b57a2a" stroke-width="1.7" stroke-linejoin="round"><path d="M18 34Q17 26 9 19T4 4Q10 1 18 7Q24 1 32 4Q34 11 27 19T18 34Z M18 32V7m0 16L7 7m11 16L29 7M18 16l-5-9m5 9l5-9"/></svg><b>重回东师</b><span id="msg">推开雕塑门，风吹过星华公寓前的林荫道…</span><div class="sp-wrap"><div class="sp-track"><div class="sp-fill" id="spbar"></div></div><div class="sp-meta"><em id="spstage" style="font-style:normal">正在连接校园</em><strong class="sp-pct" id="sppct">0%</strong></div></div><div class="sp-tip">首次加载约 2.9 MB，之后再次进入秒开<br>WASD 漫步 · Shift 奔跑 · M 看地图 · K 换角色</div></div>
 <div id="card5" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden><article>
 <small id="cardPlace"></small><h2 id="cardTitle"></h2><p id="cardStory"></p><div id="stamp5"></div>
 <button id="fold">收好，继续走</button></article></div>
@@ -594,7 +596,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 
 <div class="tab-pane" data-pane="map">
  <div class="map-bottom">
-  <div class="map-status-row"><div id="planHint">拖动平移 · 滚轮缩放 · 点击地标/同伴/空地即可传送</div><div id="planLegend"><span><i style="background:#3da9fc;box-shadow:0 0 6px #3da9fc"></i>我</span><span><i style="background:#ff8566;box-shadow:0 0 6px #ff8566"></i>同伴</span><span><i style="background:#ffd044"></i>单车</span><span><i style="background:#e8bb62"></i>挑战</span></div></div>
+  <div class="map-status-row"><div id="planLegend"><span><i style="background:#3da9fc;box-shadow:0 0 6px #3da9fc"></i>我</span><span><i style="background:#ff8566;box-shadow:0 0 6px #ff8566"></i>同伴</span><span><i style="background:#ffd044"></i>单车</span><span><i style="background:#e8bb62"></i>挑战</span></div></div>
   <div id="quick" class="map-quick"><button data-stop="41">进图书馆</button><button data-stop="42">去一食堂</button><button data-stop="55">去二食堂</button><button data-stop="56">去体育馆</button><button data-stop="6">紫光桥</button><button data-stop="51">星华</button><button data-stop="52">日华</button><button data-stop="53">月华</button><button data-stop="54">春华</button><button data-stop="43">书香小径</button><button data-stop="44">西场外沿</button><button data-stop="45">东区跑道</button><button data-stop="50">看台前排</button><button data-stop="57">足球门</button><button data-stop="58">篮球架</button></div>
  </div>
 </div>
@@ -610,10 +612,10 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <small>CHARACTER &amp; CONTROLS</small><h2>角色与操作指南</h2>
 <div id="castBar" role="group" aria-label="切换角色"><span>角色</span><button id="cast8" aria-pressed="true">男生</button><button id="cast9" aria-pressed="false">女生</button><small>K 切换</small></div>
 <div class="trip"><select id="dest" aria-label="选择传送地点"></select><button id="travel">到这里</button><button id="follow7">侧面跟拍</button><button id="invert7" type="button" aria-pressed="false">上下反转 · 关</button><button id="mouse7" class="desk" type="button">鼠标跟看 X</button></div>
-<p style="font-size:12.5px;margin:8px 0;color:#9fd8c6">图书馆、两座食堂和体育馆可入内；到门口按 E 进入，室内按 P 换视角，Q 出门。二食堂右边上楼，体育馆罚球线附近按 E 投篮。</p>
+<p style="font-size:12.5px;margin:8px 0;color:#3a4350;line-height:1.65">图书馆、两座食堂和体育馆可入内；到门口按 E 进入，室内按 P 换视角，Q 出门。二食堂右边上楼，体育馆罚球线附近按 E 投篮。</p>
 <p id="tip">WASD 移动 · Shift 奔跑 · Space 跳跃/刹车 · E 上下车/互动 · F 路旁放车 · Q 快速下车 · M 全屏地图 · 长按 Tab 看在线玩家 · Enter 聊天 · U 挑战 · T 日夜 · Y 下雨 · Z 全屏。</p>
 <p id="sub">底图：东北师大净月校区 2024 总平面图与 © OpenStreetMap contributors（ODbL 1.0）。仅供漫游，非导航或测绘成果。</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button id="go">继续逛逛</button> <button id="reset">回校门并重置车辆</button> <button id="shuffle">回校门换批车位</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button id="go">继续逛逛</button></div>
 </div></div>
 </article></div>
 <div id="tabBoard" hidden><div class="tb-card"><div class="tb-head"><b>净月同游 · 在线玩家</b><span id="tbCount">1 人在线</span></div><div class="tb-list" id="tbList"></div><div class="tb-foot">松开 Tab 键关闭 · 按 M 打开地图可点选同伴传送</div></div></div>
@@ -691,21 +693,31 @@ function grade(x,z){return h1(x,terrain.x)+h1(z,terrain.z)}
 
 let libraryGuide=true;
 const GLB_URL='__GLB_URL__',GLB_BYTES=__GLB_BYTES__;
+let _loadT=2,_loadS=2,_loadRaf=0;
+function _loadTick(){
+ _loadS+=(_loadT-_loadS)*.22;
+ if(Math.abs(_loadT-_loadS)<.15)_loadS=_loadT;
+ const bar=$('spbar'),pctEl=$('sppct');
+ if(bar)bar.style.width=Math.max(2,Math.min(100,_loadS)).toFixed(2)+'%';
+ if(pctEl)pctEl.textContent=Math.round(_loadS)+'%';
+ if(_loadS<_loadT&&_loadS<100)_loadRaf=requestAnimationFrame(_loadTick);
+ else _loadRaf=0;
+}
 function setLoadP(p,stage,line){
- const tip=$('msg'),bar=$('spbar'),pctEl=$('sppct'),stageEl=$('spstage');
- const v=Math.max(2,Math.min(100,p));
- if(bar)bar.style.width=v+'%';
- if(pctEl)pctEl.textContent=Math.round(p)+'%';
+ const tip=$('msg'),stageEl=$('spstage');
+ _loadT=Math.max(_loadT,Math.min(100,p));
+ if(p>=100){_loadS=100;const bar=$('spbar'),pctEl=$('sppct');if(bar)bar.style.width='100%';if(pctEl)pctEl.textContent='100%'}
+ else if(!_loadRaf)_loadRaf=requestAnimationFrame(_loadTick);
  if(stageEl&&stage)stageEl.textContent=stage;
  if(tip&&line)tip.textContent=line;
 }
 async function loadGLB(){
  const lines=[
-  [0,'正在下载校园模型','推开雕塑门，风吹过星华公寓前的林荫道…'],
-  [25,'正在下载校园模型','搬运图书馆、一食堂、体育馆与紫光桥…'],
-  [52,'正在下载校园模型','给净月湖蓄水、把单车停在梧桐树下…']
+  [0,'正在下载校园资源','推开雕塑门，风吹过星华公寓前的林荫道…'],
+  [25,'正在下载校园资源','搬运图书馆、一食堂、体育馆与紫光桥…'],
+  [50,'正在下载校园资源','给净月湖蓄水、把单车停在梧桐树下…']
  ];
- setLoadP(4,'正在连接校园',lines[0][2]);
+ setLoadP(14,'正在连接校园 0.4 / 2.9 MB',lines[0][2]);
  const r=await fetch(GLB_URL,{cache:'force-cache'});
  if(!r.ok)throw Error('GLB '+r.status);
  let d;
@@ -715,9 +727,9 @@ async function loadGLB(){
    const {done,value}=await rd.read();
    if(done)break;
    chunks.push(value);got+=value.byteLength;
-   const ratio=Math.min(1,got/GLB_BYTES),p=4+ratio*74;
+   const ratio=Math.min(1,got/GLB_BYTES),p=14+ratio*58;
    let cur=lines[0];for(const it of lines)if(p>=it[0])cur=it;
-   setLoadP(p,'下载模型 '+(ratio*2.5).toFixed(1)+' / 2.5 MB',cur[2]);
+   setLoadP(p,'下载资源 '+(0.4+ratio*2.5).toFixed(1)+' / 2.9 MB',cur[2]);
   }
   const buf=new Uint8Array(got);let pos=0;
   for(const c of chunks){buf.set(c,pos);pos+=c.byteLength}
@@ -725,8 +737,8 @@ async function loadGLB(){
  }else{
   d=await r.arrayBuffer();
  }
- setLoadP(84,'正在解析校园模型','正在读取教学楼与林荫道网格…');
- await new Promise(res=>setTimeout(res,24));
+ setLoadP(75,'正在解析校园模型','正在读取教学楼与林荫道网格…');
+ await new Promise(res=>requestAnimationFrame(res));
  const v=new DataView(d);
  if(v.getUint32(0,true)!==0x46546c67)throw Error("GLB");
  let size=v.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(d,20,size))),off=28+size;
@@ -779,8 +791,8 @@ function surface(name,c){
 
 async function run(){
 const {j,array,images}=await loadGLB();
-setLoadP(92,'正在布置校园灯光与树木','点亮阳光、树影与共享单车…');
-await new Promise(res=>setTimeout(res,24));
+setLoadP(78,'正在搭建教学楼与道路','摆放建筑、林荫道与紫光桥…');
+await new Promise(res=>requestAnimationFrame(res));
 const cv=$('scene'),renderer=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'}),scene=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.13,2700),unit=V(0,1,0);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
 let fog=scene.fog=new T.FogExp2(0xe6e0ce,.0077),skyLight=new T.HemisphereLight(0xe2efff,0xead3b8,1.7),key=new T.DirectionalLight(0xffdfaf,2.13);
@@ -858,7 +870,12 @@ for(let [name,r] of Object.entries({Silver:.8,Metal:.52,Gild:.21,PorticoGlass:.1
 }
 for(let m of shine){m.envMap=env;m.reflectivity=.144;m.combine=T.MixOperation}
 const vehicle={BikeFork:fork,BikeFrame:bike,BikeFront:front,BikeRear:rear};
-for(const n of j.nodes){
+for(let ni=0;ni<j.nodes.length;ni++){
+ const n=j.nodes[ni];
+ if(ni>0&&ni%140===0){
+  setLoadP(78+(ni/j.nodes.length)*15,'正在搭建校园建筑','摆放教学楼、林荫道与紫光桥…');
+  await new Promise(res=>requestAnimationFrame(res));
+ }
  if(n.name.startsWith('Vegetation'))continue;
  let q=j.meshes[n.mesh].primitives[0],name=n.name.split('|')[0],m=mats[j.materials[q.material].name],g=new T.BufferGeometry(),p=array(q.attributes.POSITION),nv=array(q.attributes.NORMAL);
  g.setIndex(array(q.indices));g.setAttribute('position',p);g.setAttribute('normal',nv);
@@ -1560,7 +1577,7 @@ for(let [i,x,z,X,Z,j,phase]of [[27,-505.1,-21.51,-470.5,-21.51,4,.12],[30,-466.6
  student({D,road:'dorm'+i,point:t=>[x+ux*t,z+uz*t,atan2(ux,-uz)]},j,phase)
 }
 let pushing=false;
-let fromWalk={x:0,z:0};let player={x:-73.624,z:-187.304,a:2.248},park={x:-64.67,z:-195.21,a:2.889},ride=false,paused=false,night=false,dusk=0,orbit=0,tilt=.097,zoom=1,clock=0,headA=2.158,changed=-8,dist=0,wasHere=0,active=false,current='',first=true;
+let fromWalk={x:0,z:0};let player={x:-73.624,z:-187.304,a:2.248},park={x:-64.67,z:-195.21,a:2.889},ride=false,paused=false,night=false,dusk=0,orbit=0,tilt=.097,zoom=1,zoomTarget=1,clock=0,headA=2.158,changed=-8,dist=0,wasHere=0,active=false,current='',first=true;
 let keyset={},drag=null,joyID=null,jx=0,jy=0,touchHold=false,toastEnd=0,linger=0;
 const p=player,space=(a,b)=>hypot(a.x-b.x,a.z-b.z),mode=$('mod');
 
@@ -2046,7 +2063,7 @@ function rearrange(){
  let id=0;for(let [m,b] of racks.entries())for(let i of randomSlots(b.n,m))cycles[id++].home=b.stalls[i].no;
  reset();page(false);tell('换了一批泊位 · 已回到校门')
 }
-$('shuffle').onclick=rearrange;
+if($('shuffle'))$('shuffle').onclick=rearrange;
 
 racks.forEach((b,m)=>{
  b.stalls=[];
@@ -2585,7 +2602,7 @@ function jumpXY(wx,wz,label){
  side7=false;$('follow7').textContent='侧面跟拍';
  invalidateRace7();chasingReset7();clearHop();let was=vehicleEnd();
  Object.assign(p,{x:tx,z:tz,a:p.a});headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=false;
- choose(nearest());updateMode();tilt=.038;zoom=1;update5();
+ choose(nearest());updateMode();tilt=.038;zoom=zoomTarget=1;update5();
  let nearName=label;
  if(!nearName){let best=1e9;for(const [lx,ly,nm] of planPins){const d=hypot(tx-lx,tz-ly);if(d<best){best=d;nearName=nm+'附近'}}}
  tell(was?'车已归还原位 · '+nearName:'已传送至 '+nearName,1.8);
@@ -2684,9 +2701,21 @@ function jumpXY(wx,wz,label){
   planView.scale=newS;
   mapping(true);
  },{passive:false});
- $('mapIn').onclick=()=>{if(mapIs3D){topZoom(1.35);return}planView.scale=clamp(planView.scale*1.35,planView.base*.65,planView.base*5);mapping(true)};
- $('mapOut').onclick=()=>{if(mapIs3D){topZoom(.74);return}planView.scale=clamp(planView.scale/1.35,planView.base*.65,planView.base*5);mapping(true)};
- $('mapMe').onclick=()=>{let m=inside5?anchor5:p;planView.x=m.x;planView.z=m.z;planView.scale=max(planView.scale,planView.base*1.8);mapping(true)};
+ let planAnim=0;
+ function easePlanTo(tx,tz,ts){
+  cancelAnimationFrame(planAnim);
+  const s0=planView.scale,x0=planView.x,z0=planView.z,t0=performance.now(),dur=200;
+  function step(now){
+   const k=min(1,(now-t0)/dur),e=1-(1-k)*(1-k)*(1-k);
+   planView.x=x0+(tx-x0)*e;planView.z=z0+(tz-z0)*e;planView.scale=s0+(ts-s0)*e;
+   mapping(true);
+   if(k<1&&!$('sheet').hidden&&!mapIs3D)planAnim=requestAnimationFrame(step);
+  }
+  planAnim=requestAnimationFrame(step);
+ }
+ $('mapIn').onclick=()=>{if(mapIs3D){topZoom(1.35);return}easePlanTo(planView.x,planView.z,clamp(planView.scale*1.35,planView.base*.65,planView.base*5))};
+ $('mapOut').onclick=()=>{if(mapIs3D){topZoom(.74);return}easePlanTo(planView.x,planView.z,clamp(planView.scale/1.35,planView.base*.65,planView.base*5))};
+ $('mapMe').onclick=()=>{let m=inside5?anchor5:p;easePlanTo(m.x,m.z,max(planView.scale,planView.base*1.8))};
  addEventListener('resize',()=>{if(!$('sheet').hidden)mapping(true)});
  if(touch&&hintEl)hintEl.textContent='单指拖动 · 双指缩放 · 点按地标或空地传送';
 }
@@ -2825,11 +2854,12 @@ if($('navQuest'))$('navQuest').onclick=()=>page(true,'quests');
 if($('navCenter'))$('navCenter').onclick=()=>recenter7();
 if($('navFull'))$('navFull').onclick=()=>wideScreen7();
 $('sheet').onclick=e=>{if(e.target===$('sheet'))page(false)};
-$('reset').onclick=()=>{reset();page(false)};
+if($('reset'))$('reset').onclick=()=>{reset();page(false)};
 $('use').onclick=mountBike;$('eye').onclick=clean;$('sun').onclick=dayToggle;$('bell').onclick=()=>sound();
 
 const ortho=new T.OrthographicCamera(-800,800,460,-460,1,4400);
-let oYaw=-.12,oPitch=1.01,oMag=1,oX=-275,oZ=160;
+const skyRay=new T.Raycaster(),skyPlane=new T.Plane(new T.Vector3(0,1,0),0),skyHit=new T.Vector3();
+let oYaw=-.12,oPitch=1.01,oMag=1,oMagTarget=1,oX=-275,oZ=160;
 var skyDirty=true;
 function orbitSky(){
  let a=innerWidth/innerHeight,H=max(830,1510/a)/oMag/2;
@@ -2850,7 +2880,7 @@ function bird(v){
  if(inside5||paused)return;
  if(framing)leaveFrame();if(v)$('hud').classList.remove('clean');for(let o of cycles)o.root.visible=false;rainRig.visible=false;drift6(clock,true);
  release();skyMode=v;whiteMode=false;
- $('hud').classList.toggle('flying',v);$('survey').hidden=!v;
+ $('hud').classList.toggle('flying',v);$('survey').hidden=!v;cv.classList.toggle('sky-click',v);
  scene.fog=v?null:fog;scene.background=v?color(0xe6e5d0):null;
  sky.visible=avatar.visible=bike.visible=cycleShade.visible=bodyShadow.visible=personShade.visible=!v;
  shX=shZ=-3e4;refreshVisibility(p.x,p.z);
@@ -2858,7 +2888,7 @@ function bird(v){
   for(let fn of students)fn(0);
   renderer.shadowMap.enabled=false;
   renderer.setPixelRatio(min(1.25,devicePixelRatio||1));
-  oX=-275;oZ=160;oYaw=-.157;oPitch=.922;oMag=1;paint();orbitSky();$('toast').style.opacity=0;skyDirty=true;
+  oX=-275;oZ=160;oYaw=-.157;oPitch=.922;oMag=oMagTarget=1;paint();orbitSky();$('toast').style.opacity=0;skyDirty=true;
  }else{
   renderer.shadowMap.enabled=true;renderer.shadowMap.needsUpdate=true;
   size();
@@ -2866,7 +2896,7 @@ function bird(v){
   paint();current='';for(let [o] of district)o.visible=true
  }
 }
-function topZoom(d){let c=clamp(oMag*d,.72,8.5);oMag=c;orbitSky()}
+function topZoom(d){oMagTarget=clamp(oMagTarget*d,.72,8.5);skyDirty=true}
 $('fly').onclick=()=>bird(true);$('return').onclick=()=>bird(false);
 $('clay').onclick=()=>{whiteMode=!whiteMode;paint()};
 $('zin').onclick=()=>topZoom(1.35);$('zout').onclick=()=>topZoom(.74);
@@ -2877,7 +2907,7 @@ function jump(i){
  const name=stops[i][0];
  if(inside5)leave5(true);
  side7=false;$('follow7').textContent='侧面跟拍';
- invalidateRace7();chasingReset7();clearHop();let was=vehicleEnd();Object.assign(p,spot);headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=i===0;choose(nearest());updateMode();tilt=i===18?-.159:i===20?-.061:i===2?-.24:i===3?-.087:i===5?-.16:i===1?-.069:.038;zoom=1;if(i===55||i===56)tilt=-.19;else if(i===41)tilt=-.15;else if(i===42)tilt=-.24;else if(i===46)tilt=.106;else if(i>=51&&i<=54)tilt=-.089;update5();tell(was?'车已归还原位 · '+name:name,1.8);return true
+ invalidateRace7();chasingReset7();clearHop();let was=vehicleEnd();Object.assign(p,spot);headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=i===0;choose(nearest());updateMode();tilt=i===18?-.159:i===20?-.061:i===2?-.24:i===3?-.087:i===5?-.16:i===1?-.069:.038;zoom=zoomTarget=1;if(i===55||i===56)tilt=-.19;else if(i===41)tilt=-.15;else if(i===42)tilt=-.24;else if(i===46)tilt=.106;else if(i>=51&&i<=54)tilt=-.089;update5();tell(was?'车已归还原位 · '+name:name,1.8);return true
 
 }
 $('travel').onclick=()=>jump($('dest').selectedIndex);
@@ -2941,9 +2971,10 @@ if(e.code==='KeyP')frameToggle();
 });
 addEventListener('keyup',e=>{keyset[e.code]=false;if(e.code==='Tab')$('tabBoard').hidden=true});
 addEventListener('blur',()=>{release();$('tabBoard').hidden=true});
-cv.addEventListener('pointerdown',e=>{if(!drag&&(e.pointerType!=='mouse'||e.button===0||e.button===2)){chase.center=false;drag={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointerdown',e=>{if(!drag&&(e.pointerType!=='mouse'||e.button===0||e.button===2)){chase.center=false;drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,btn:e.button,id:e.pointerId};cv.setPointerCapture(e.pointerId)}});
 cv.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId)return;
+ if(!drag.moved&&hypot(e.clientX-drag.sx,e.clientY-drag.sy)>(touch?9:5))drag.moved=true;
  if(framing){frameTurn+=(framing===4?1:-1)*(e.clientX-drag.x)*.0067;framePitch=clamp(framePitch+.006*(e.clientY-drag.y),-.62,1.08);drag.x=e.clientX;drag.y=e.clientY;return}
 
  if(skyMode){
@@ -2957,9 +2988,18 @@ cv.addEventListener('pointermove',e=>{
  }
  headA=angle(headA+(e.clientX-drag.x)*(touch?.0069:.0055));tilt=clamp(tilt+(chase.invertY?-1:1)*(e.clientY-drag.y)*.00445,-.429,.914);chase.manual=clock+(ride?2.1:1);drag.x=e.clientX;drag.y=e.clientY;active=true
 });
-for(const a of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(a,e=>{if(drag?.id===e.pointerId)drag=null});
+for(const a of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(a,e=>{
+ if(drag?.id!==e.pointerId)return;
+ const d=drag;drag=null;
+ if(a==='pointerup'&&skyMode&&!d.moved&&d.btn!==2){
+  const r=cv.getBoundingClientRect();
+  const nx=((e.clientX-r.left)/r.width)*2-1,ny=-((e.clientY-r.top)/r.height)*2+1;
+  skyRay.setFromCamera(new T.Vector2(nx,ny),ortho);
+  if(skyRay.ray.intersectPlane(skyPlane,skyHit))jumpXY(skyHit.x,skyHit.z);
+ }
+});
 
-cv.addEventListener('wheel',e=>{if(framing){frameRange=clamp(frameRange+e.deltaY*.0008,.54,2.4);return}if(skyMode){topZoom(Math.exp(-.0015*e.deltaY));return}zoom=clamp(zoom+e.deltaY*.0009,.63,1.79)},{passive:true});
+cv.addEventListener('wheel',e=>{if(framing){frameRange=clamp(frameRange+e.deltaY*.0008,.54,2.4);return}if(skyMode){topZoom(Math.exp(-.0015*e.deltaY));return}zoomTarget=clamp(zoomTarget+e.deltaY*.0009,.63,1.79)},{passive:true});
 cv.oncontextmenu=e=>e.preventDefault();
 for(const el of [cv,$('joy'),$('act'),$('plan')]){
  if(el)el.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
@@ -3422,7 +3462,7 @@ function update5(){
 }
 function resetKinematics(a){
  release();clearHop();chasingReset7();footX7=footZ7=0;ride=pushing=false;
- vel=mount=moving=lean=orbit=turn=0;active=true;headA=p.a=a;tilt=.068;zoom=1;
+ vel=mount=moving=lean=orbit=turn=0;active=true;headA=p.a=a;tilt=.068;zoom=zoomTarget=1;
  personShade.visible=avatar.visible=true;renderer.shadowMap.needsUpdate=true;shX=shZ=-3e4;current='';
  updateMode()
 }
@@ -3495,16 +3535,24 @@ function renderInside(dt){
  personShade.position.set(p.x,v.floor(p.x,p.z)+.049,p.z);personShade.rotation.z=-p.a;
  personShade.material.opacity=.925-.79*hop;
  pose();if(v.court)v.extra7.bind();projection5(dt);v.update(dt);update5();questFrame7();renderCompanions(dt);
- if(clock-lastMap>.061){miniRoom();lastMap=clock}
+ if(clock-lastMap>.033){miniRoom();lastMap=clock}
  renderer.render(v.s,cam)
 }
 
+setLoadP(96,'正在预热着色器与光影','点亮阳光、湖面与林荫道…');
+await new Promise(res=>requestAnimationFrame(res));
+try{renderer.compile(scene,cam)}catch{}
 
 function animate(time){
  let dt=last?clamp((time-last)/1000,0,.11):.017;last=time;
  if(document.hidden||paused){requestAnimationFrame(animate);return}
 
- if(skyMode){if(skyDirty){lighting(dt);if(whiteMode){skyLight.intensity=1.61;key.intensity=2.39}orbitSky();skyDirty=false;renderer.render(scene,ortho)}requestAnimationFrame(animate);return}
+ if(skyMode){
+  if(abs(oMag-oMagTarget)>.0015){oMag=smooth(oMag,oMagTarget,14,dt);skyDirty=true}else if(oMag!==oMagTarget){oMag=oMagTarget;skyDirty=true}
+  if(skyDirty){lighting(dt);if(whiteMode){skyLight.intensity=1.61;key.intensity=2.39}orbitSky();skyDirty=false;renderer.render(scene,ortho)}
+  requestAnimationFrame(animate);return
+ }
+ zoom=smooth(zoom,zoomTarget,12,dt);
  // Clip only missed frames: never advance an entire switch of legs after a long main-thread stall.
  if(!ride&&!framing&&(moving>.32||hop||beforeLift)&&dt>.05)dt=.05+.009*(1-Math.exp(-84*(dt-.05)));
  clock+=dt;
@@ -3513,9 +3561,9 @@ function animate(time){
  if(inside5){renderInside(dt);requestAnimationFrame(animate);return}
  if(!reduce||!loaded){water.offset.x=Math.sin(clock*.253)*.036;water.offset.y=.024*sin(clock*.318);skyMat.uniforms.tick.value=clock}
  refreshVisibility(watch?watch.g.position.x:p.x,watch?watch.g.position.z:p.z);
- arrangeBikes();renderActor(dt);if(framing)updateFrame();stormView();for(let fn of students)fn(reduce?0:clock);questFrame7();renderCompanions(dt);inform();if(clock-lastMap>.061){mapping();lastMap=clock}
+ arrangeBikes();renderActor(dt);if(framing)updateFrame();stormView();for(let fn of students)fn(reduce?0:clock);questFrame7();renderCompanions(dt);inform();if(clock-lastMap>.033){mapping();lastMap=clock}
  drift6(clock);renderer.render(scene,cam);
- if(!loaded){loaded=true;setLoadP(100,'准备就绪','欢迎回到净月校园');const sp=$('splash');sp.style.opacity='0';sp.style.pointerEvents='none';setTimeout(()=>{sp.hidden=true},380);if(!tipsAlways){tipsTimer=setTimeout(()=>{const kt=$('keytips');if(kt&&!tipsAlways)kt.classList.add('auto-hidden')},30000)}}
+ if(!loaded){loaded=true;setLoadP(100,'准备就绪','欢迎回到净月校园');setTimeout(()=>{const sp=$('splash');sp.style.opacity='0';sp.style.pointerEvents='none';setTimeout(()=>{sp.hidden=true},460)},110);if(!tipsAlways){tipsTimer=setTimeout(()=>{const kt=$('keytips');if(kt&&!tipsAlways)kt.classList.add('auto-hidden')},30000)}}
  requestAnimationFrame(animate)
 }
 requestAnimationFrame(animate);

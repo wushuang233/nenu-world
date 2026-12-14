@@ -1,10 +1,29 @@
 from pathlib import Path
 import gzip, hashlib, json, struct
 
+def _terrain_rise(terrain, x, z):
+    def h1(v, p):
+        if v <= p[0][0]:
+            return p[0][1]
+        for (a, b), (c, d) in zip(p, p[1:]):
+            if v < c:
+                return b + (d - b) * (v - a) / (c - a)
+        return p[-1][1]
+    return h1(x, terrain['x']) + h1(z, terrain['z'])
+
 def optimize_glb(raw: bytes) -> bytes:
     jlen, _ = struct.unpack_from('<II', raw, 12)
     gltf = json.loads(raw[20:20+jlen])
     bin_off = 28 + jlen
+    terrain = json.loads(Path('terrain.json').read_text(encoding='utf8'))
+
+    # Identify the Sculpture Gate crosswalk accessor (09 • 紫光桥 / Bridge|Coping)
+    crosswalk_pos_acc = None
+    for nd in gltf.get('nodes', []):
+        if nd.get('name') == '09 • 紫光桥 / Bridge|Coping' and 'mesh' in nd:
+            pr = gltf['meshes'][nd['mesh']]['primitives'][0]
+            crosswalk_pos_acc = pr['attributes'].get('POSITION')
+            break
 
     role = {}
     for m in gltf['meshes']:
@@ -43,7 +62,28 @@ def optimize_glb(raw: bytes) -> bytes:
             a2['componentType'] = 5120
             a2['d'] = 1
         elif acc['componentType'] == 5126 and r in ('POSITION', 'TEXCOORD_0'):
-            vals = struct.unpack_from(f'<{n}f', raw, start)
+            vals = list(struct.unpack_from(f'<{n}f', raw, start))
+            if i == crosswalk_pos_acc and dim == 3 and cnt >= 86 * 24:
+                # Realign the Sculpture Gate crosswalk stripes onto west & east carriageways
+                for bi in range(64, 86):
+                    pass_idx = 0 if bi < 75 else 1
+                    stripe_i = (bi - 64) if bi < 75 else (bi - 75)
+                    tx, tz = (-53.10, -152.75) if pass_idx == 0 else (-23.00, -160.55)
+                    u = (stripe_i - 5) * 0.86
+                    nx_c = tx + u * 0.968
+                    nz_c = tz - u * 0.251
+                    v0 = bi * 24
+                    ox_c = sum(vals[(v0 + k) * 3] for k in range(24)) / 24.0
+                    oz_c = sum(vals[(v0 + k) * 3 + 2] for k in range(24)) / 24.0
+                    for k in range(24):
+                        idx3 = (v0 + k) * 3
+                        ox, oy, oz = vals[idx3], vals[idx3 + 1], vals[idx3 + 2]
+                        nx = nx_c + (ox - ox_c)
+                        nz = nz_c + (oz - oz_c)
+                        ny = oy - _terrain_rise(terrain, ox, oz) + _terrain_rise(terrain, nx, nz)
+                        vals[idx3] = nx
+                        vals[idx3 + 1] = ny
+                        vals[idx3 + 2] = nz
             mins = [min(vals[k::dim]) for k in range(dim)]
             maxs = [max(vals[k::dim]) for k in range(dim)]
             spans = [maxs[k] - mins[k] for k in range(dim)]
