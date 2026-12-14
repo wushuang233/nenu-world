@@ -49,16 +49,39 @@ function mouseDelta7(dx,dy){
  tilt=clamp(tilt+(chase.invertY?-1:1)*dy*.00415,-.429,.914);
  chase.manual=clock+(ride?2.1:1);active=true
 }
+let mouseLookPref=false;
+try{mouseLookPref=localStorage.getItem('jingyue-mouselook')==='1'}catch{}
+function setMouseLookPref(on){
+ mouseLookPref=!!on;
+ try{localStorage.setItem('jingyue-mouselook',mouseLookPref?'1':'0')}catch{}
+ if(mouseLookPref){
+  if(!touch&&!skyMode&&!framing&&!paused&&document.pointerLockElement!==cv&&cv.requestPointerLock){
+   try{cv.requestPointerLock()?.catch(()=>{})}catch{}
+  }
+ }else if(document.pointerLockElement===cv){
+  document.exitPointerLock();
+ }
+ if(typeof syncSettingsUI==='function')syncSettingsUI();
+}
 function toggleMouse7(){
  if(touch||skyMode||framing)return;
- if(document.pointerLockElement===cv){document.exitPointerLock();return}
+ if(document.pointerLockElement===cv){setMouseLookPref(false);tell('已关闭鼠标控制镜头方向',1.8);return}
  if(paused)page(false);
  if(!cv.requestPointerLock){tell('本浏览器用拖动看四周。',2.24);return}
+ mouseLookPref=true;
+ try{localStorage.setItem('jingyue-mouselook','1')}catch{}
  try{cv.requestPointerLock()?.catch(()=>tell('鼠标跟看不可用，仍可拖动看四周。',2.45))}catch{tell('鼠标跟看不可用，仍可拖动看四周。',2.45)}
+ if(typeof syncSettingsUI==='function')syncSettingsUI();
 }
 $('mouse7').onclick=toggleMouse7;
 document.addEventListener('pointerlockchange',()=>{
- if(document.pointerLockElement===cv){drag=null;tell('鼠标跟看开启 · 按 X 或 Esc 退出',2.8)}
+ if(document.pointerLockElement===cv){drag=null;tell('鼠标控制镜头已开启 · 按 X 关闭 / Esc 释放鼠标',2.6)}
+ if(typeof syncSettingsUI==='function')syncSettingsUI();
+});
+cv.addEventListener('click',()=>{
+ if(mouseLookPref&&!touch&&!paused&&!skyMode&&!framing&&document.pointerLockElement!==cv&&cv.requestPointerLock){
+  try{cv.requestPointerLock()?.catch(()=>{})}catch{}
+ }
 });
 cv.addEventListener('mousemove',e=>{
  if(document.pointerLockElement===cv&&!paused&&!skyMode&&!framing)mouseDelta7(e.movementX,e.movementY)

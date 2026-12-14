@@ -172,9 +172,9 @@ body.touch #use{bottom:calc(var(--btm) + 149px);padding:12px 20px;font-size:14px
 @media(max-width:360px){#brand svg{display:none}nav button{width:32px;height:32px}#joy{width:104px;height:104px}}
 @media(max-height:510px){:root{--gap:12px}#joy{width:94px;height:94px}body.touch #map{width:80px;height:80px}#toast{top:14%}body.touch #use{bottom:var(--btm)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#use{left:50%;right:auto;translate:-50% 0;bottom:calc(var(--btm) + 64px);padding:10px 18px;border-radius:99px;background:rgba(16,42,44,0.88);border:1px solid rgba(232,201,122,0.48);color:#fff8e4;font-weight:650;box-shadow:0 8px 24px #0004}
-#use kbd{background:#e8c97a;color:#17332e;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:4px;font-size:12px}
-body.touch #use{bottom:calc(var(--btm) + 142px);right:var(--gap);left:auto;translate:none;padding:11px 15px}
+#use{left:50%;right:auto;translate:-50% 0;bottom:calc(var(--btm) + 64px);min-height:40px;min-width:156px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;border-radius:99px;background:rgba(16,42,44,0.88);border:1px solid rgba(232,201,122,0.48);color:#fff8e4;font-weight:650;box-shadow:0 8px 24px #0004}
+#use kbd,#curb kbd{background:#e8c97a;color:#17332e;font-weight:800;padding:2px 7px;border-radius:6px;font-size:12px;line-height:1.2}
+body.touch #use{min-width:auto;bottom:calc(var(--btm) + 142px);right:var(--gap);left:auto;translate:none;padding:10px 15px}
 @media(max-height:510px){body.touch #use{right:calc(80px + var(--gap));bottom:var(--btm)}}
 @media(max-width:840px){#keytips{display:none}}
 
@@ -220,16 +220,17 @@ body.touch #locate{top:calc(var(--top) + 322px)}#locate span{font-weight:bold}
 @media(max-height:460px){body.touch #locate{top:calc(var(--top) + 51px);right:calc(var(--gap) + 121px)}}
 #go,#reset{padding:8px 15px}
 
-#curb{position:absolute;left:50%;right:auto;translate:-50% 0;bottom:calc(var(--btm) + 112px);border-radius:99px;padding:9px 16px;font-size:13px;font-weight:650;background:rgba(16,42,44,0.88);border:1px solid rgba(255,244,214,0.3);color:#ffedc6;box-shadow:0 8px 22px #0004}#curb.ok{background:#f2d281;color:#1b332e;border-color:#fff4d2}
+#curb{position:absolute;left:50%;right:auto;translate:-50% 0;bottom:calc(var(--btm) + 112px);min-height:40px;min-width:156px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;font-size:13px;font-weight:650;background:rgba(16,42,44,0.88);border:1px solid rgba(255,244,214,0.34);color:#ffedc6;box-shadow:0 8px 22px #0004}#curb.ok{background:#f2d281;color:#1b332e;border-color:#fff4d2}
 #shuffle{background:#d7e7e2;color:#173832;border-radius:24px;padding:9px 13px;font-size:12px}
-body.touch #curb{left:auto;right:var(--gap);translate:none;bottom:calc(var(--btm) + 195px)}@media(max-height:510px){body.touch #curb{bottom:calc(var(--btm) + 48px);right:calc(80px + var(--gap))}}
+body.touch #curb{min-width:auto;left:auto;right:var(--gap);translate:none;bottom:calc(var(--btm) + 195px);padding:10px 15px}@media(max-height:510px){body.touch #curb{bottom:calc(var(--btm) + 48px);right:calc(80px + var(--gap))}}
 #hud.flying #curb{display:none!important}
 #meeting{position:absolute;left:var(--gap);bottom:calc(var(--btm) + 18px);top:auto;width:min(420px,82vw);pointer-events:none;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 #meeting>*{pointer-events:auto}
 #liveFeed{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;pointer-events:none!important}
 #liveFeed .chat-row{padding:2px 7px;border-radius:2px;background:rgba(0,0,0,0.46);font-size:13px;line-height:1.45;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,0.75);transition:opacity .45s ease;max-width:100%}
 #liveFeed .chat-row.fade{opacity:0}
-#meet{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,0.88);background:rgba(0,0,0,0.44);border:none;border-radius:3px;padding:4px 9px;font-size:12px;text-shadow:1px 1px 0 rgba(0,0,0,0.6)}
+#meet{display:none;align-items:center;gap:6px;color:rgba(255,255,255,0.88);background:rgba(0,0,0,0.44);border:none;border-radius:3px;padding:5px 10px;font-size:12px;text-shadow:1px 1px 0 rgba(0,0,0,0.6)}
+body.touch #meet{display:inline-flex}
 #meet:hover{background:rgba(0,0,0,0.62);color:#fff}
 #meet .dot-on{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55ff55;box-shadow:0 0 6px #55ff55}
 #meet .unread-badge{color:#ffdf6b;font-weight:700}
@@ -239,7 +240,7 @@ body.touch #curb{left:auto;right:var(--gap);translate:none;bottom:calc(var(--btm
 .roomhead-act button{color:rgba(255,255,255,0.7);font-size:11px;padding:1px 4px;border-radius:2px;background:transparent}
 .roomhead-act button:hover{color:#fff;background:rgba(255,255,255,0.14)}
 #collapse{width:18px;height:18px;padding:0;font-size:14px;line-height:1}
-#letters{overflow:auto;max-height:min(26vh,210px);padding:4px 7px;background:rgba(0,0,0,0.52);line-height:1.48;overflow-wrap:anywhere;user-select:text;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+#letters{overflow-y:auto;max-height:min(32vh,260px);padding:5px 8px;background:rgba(0,0,0,0.52);line-height:1.5;overflow-wrap:anywhere;user-select:text;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}
 #letters::-webkit-scrollbar{width:4px}#letters::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.28)}
 .chat-row{font-size:13px;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,0.8)}
 .chat-me b{color:#ffdd57;font-weight:600}
@@ -349,16 +350,21 @@ body.touch #hud.riding7 #act button{width:54px;height:54px}
 body.touch #hud.riding7 #act #bell{grid-column:2;width:43px;height:43px}
 body.touch #hud.riding7 #act #pedal7{grid-column:1;grid-row:2}
 body.touch #hud.riding7 #act #run{grid-column:2;grid-row:2}
-#tasks7{background:#e6eddf;padding:13px 16px 15px;border-radius:14px;margin:13px 0 10px;scroll-margin:10px}
-#tasks7 h2{margin:2px 0 9px;font:700 20px/1.28 "Noto Serif CJK SC","Songti SC",serif;color:#214e47}
-#tasks7 .cards7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-#tasks7 .cards7 section{background:#fff9e9;border:1px solid #b9c8b3;border-radius:12px;padding:11px 12px;min-width:0}
-#tasks7 .cards7 strong{display:block;color:#26453e}
-#tasks7 .cards7 p{font-size:12px;line-height:1.5;margin:6px 0 9px}
-#tasks7 button{min-height:38px;font-size:12px;padding:7px 12px}
-#tasks7 small{color:#52746a;font-size:10px}
-#tasks7 #punch7{letter-spacing:.12em;color:#31725b;font-size:14px;line-height:1.6}
-#tasks7 #best7{color:#976445;font-weight:700;font-size:12px}
+#tasks7{background:transparent;padding:0;margin:0;border:0}
+#tasks7 h2{margin:4px 0 14px;font:700 21px/1.28 "Songti SC",serif;letter-spacing:.08em;color:#ffefc7}
+#tasks7 small{color:#e8c97a;font-size:11px;letter-spacing:.16em}
+#tasks7 .cards7{display:flex;flex-direction:column;gap:10px}
+#tasks7 .cards7 section{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(232,201,122,0.2);border-left:3px solid #e8c97a;border-radius:12px;padding:13px 15px;min-width:0}
+#tasks7 .q-body{flex:1;min-width:0}
+#tasks7 .cards7 strong{display:block;font-size:15px;color:#ffefc7;letter-spacing:.04em}
+#tasks7 .cards7 p{font-size:12.5px;line-height:1.55;margin:5px 0 7px;color:#bdd3cb}
+#tasks7 button{flex:none;min-height:36px;font-size:12.5px;padding:0 15px;border-radius:99px;background:#e8c97a;color:#17332e;font-weight:700;white-space:nowrap}
+#tasks7 button:hover{background:#f5da94}
+#tasks7 #stop7{margin-top:12px;background:rgba(255,115,96,0.18);color:#ffb3a7;border:1px solid rgba(255,115,96,0.38)}
+#tasks7 #stop7:hover{background:rgba(255,115,96,0.3);color:#fff}
+#tasks7 #punch7{letter-spacing:.08em;color:#8ee8c8;font-size:12.5px;line-height:1.5}
+#tasks7 #best7{color:#f4c96b;font-weight:650;font-size:12px}
+@media(max-width:520px){#tasks7 .cards7 section{flex-direction:column;align-items:stretch}#tasks7 button{align-self:flex-start}}
 #taskHUD7{position:absolute;top:var(--top);left:50%;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:9px;padding:8px 11px;background:#14363aee;border:1px solid #fff3;border-radius:12px;color:#fff3d0;width:max-content;max-width:min(305px,54vw);font-variant-numeric:tabular-nums}
 #taskHUD7 strong,#taskHUD7 span{display:block}
 #taskHUD7 strong{font-size:12px}
@@ -501,10 +507,10 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 </div>
 
 <div class="tab-pane modal-pane" data-pane="quests" hidden><div class="modal-card">
-<section id="tasks7"><small>THREE WAYS TO WALK HOME / 校园挑战</small><h2>顺路玩一局</h2><div class="cards7">
-<section><strong>风线计时 · 紫光桥</strong><p>从一号门往西骑，依次过六道标记。第一道开始计时，最后一道出成绩。</p><div id="best7"></div><button type="button" id="race7">去一号门起点</button></section>
-<section><strong>净月邮戳 · 三处留念</strong><p>星华公寓门前、紫光桥边、图书馆借还台。走近印记，点盖章或按 E。</p><div id="punch7"></div><button type="button" id="post7">开始集章</button></section></div>
-<button type="button" id="stop7" hidden>退出当前挑战</button></section>
+<section id="tasks7"><small>CAMPUS QUESTS / 任务栏</small><h2>校园任务</h2><div class="cards7">
+<section><div class="q-body"><strong>风线计时 · 紫光桥</strong><p>从一号门往西骑，依次穿过六道标记，第一道开始计时，最后一道结算成绩。</p><div id="best7"></div></div><button type="button" id="race7">前往起点</button></section>
+<section><div class="q-body"><strong>净月邮戳 · 三处留念</strong><p>星华公寓门前、紫光桥边、图书馆借还台，走近印记按 E 盖章留念。</p><div id="punch7"></div></div><button type="button" id="post7">开始集章</button></section></div>
+<button type="button" id="stop7" hidden>放弃当前任务</button></section>
 </div></div>
 
 <div class="tab-pane modal-pane" data-pane="guide" hidden><div class="modal-card">
@@ -524,6 +530,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
   <div class="set-row"><span>车铃与交互音效<small>关闭后静音车铃与提示音</small></span><button type="button" class="set-toggle" id="setSfx" aria-pressed="true">开启</button></div>
   <div class="set-row"><span>轻量画质模式<small>降低渲染分辨率，提升帧率 [L]</small></span><button type="button" class="set-toggle" id="setLight" aria-pressed="false">关闭</button></div>
   <div class="set-row"><span>常驻底部按键提示<small>默认仅开局显示 30 秒，可在此切换常驻</small></span><button type="button" class="set-toggle" id="setTips" aria-pressed="false">30秒自动隐藏</button></div>
+  <div class="set-row"><span>鼠标控制镜头方向<small>开启后移动鼠标直接转视角，按 X 开关 / Esc 释放 [X]</small></span><button type="button" class="set-toggle" id="setMouse" aria-pressed="false">关闭</button></div>
   <div class="set-row"><span>镜头上下反转<small>拖动或鼠标跟看时反转垂直方向</small></span><button type="button" class="set-toggle" id="setInvert" aria-pressed="false">关闭</button></div>
   <div class="set-row"><span>全屏显示<small>快捷键 [Z]</small></span><button type="button" class="set-toggle" id="setFull" aria-pressed="false">切换</button></div>
  </div>
@@ -540,6 +547,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
    <div class="set-k"><span>切换角色（男/女）</span><kbd>K</kbd></div>
    <div class="set-k"><span>日夜时段 / 下雨</span><kbd>T / Y</kbd></div>
    <div class="set-k"><span>取景拍照 / 俯瞰全校</span><kbd>P / V</kbd></div>
+   <div class="set-k"><span>鼠标控制镜头</span><kbd>X</kbd></div>
    <div class="set-k"><span>全屏 / 隐藏界面 / 设置</span><kbd>Z / H / Esc</kbd></div>
   </div>
  </div>
@@ -2641,10 +2649,11 @@ function applyTipsPref(){
  else if(loaded){kt.classList.add('auto-hidden')}
 }
 function syncSettingsUI(){
- const sfx=$('setSfx'),lt=$('setLight'),tp=$('setTips'),inv=$('setInvert'),fl=$('setFull');
+ const sfx=$('setSfx'),lt=$('setLight'),tp=$('setTips'),ms=$('setMouse'),inv=$('setInvert'),fl=$('setFull');
  if(sfx){sfx.setAttribute('aria-pressed',String(sfxOn));sfx.textContent=sfxOn?'开启':'静音'}
  if(lt){lt.setAttribute('aria-pressed',String(lightMode));lt.textContent=lightMode?'开启':'关闭'}
  if(tp){tp.setAttribute('aria-pressed',String(tipsAlways));tp.textContent=tipsAlways?'常驻显示':'30秒自动隐藏'}
+ if(ms){ms.setAttribute('aria-pressed',String(mouseLookPref));ms.textContent=mouseLookPref?'已开启':'关闭'}
  if(inv){inv.setAttribute('aria-pressed',String(chase.invertY));inv.textContent=chase.invertY?'开启':'关闭'}
  if(fl){fl.setAttribute('aria-pressed',String(!!document.fullscreenElement));fl.textContent=document.fullscreenElement?'退出全屏':'进入全屏'}
 }
@@ -2664,6 +2673,7 @@ $('settingsModal').onclick=e=>{if(e.target===$('settingsModal'))openSettings(fal
 $('setSfx').onclick=()=>{sfxOn=!sfxOn;try{localStorage.setItem('jingyue-sfx',sfxOn?'1':'0')}catch{};syncSettingsUI();if(sfxOn)sound(1320)};
 $('setLight').onclick=()=>{lightMode=!lightMode;shX=shZ=-2e4;size();syncSettingsUI()};
 $('setTips').onclick=()=>{tipsAlways=!tipsAlways;try{localStorage.setItem('jingyue-keytips',tipsAlways?'1':'0')}catch{};applyTipsPref();syncSettingsUI()};
+$('setMouse').onclick=()=>{const next=!mouseLookPref;if(next){openSettings(false);setMouseLookPref(true)}else{setMouseLookPref(false)}};
 $('setInvert').onclick=()=>{$('invert7').click();syncSettingsUI()};
 $('setFull').onclick=()=>{wideScreen7();setTimeout(syncSettingsUI,120)};
 $('setGender').onclick=()=>{pick9(hero7.j===8?9:8);openSettings(false)};

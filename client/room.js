@@ -115,15 +115,15 @@ function renderCompanions(dt){
 }
 function roomCaption(){
  if(!room.online)return;
- $('meet').innerHTML='<i class="dot-on"></i>'+room.count+' 人在线'+(room.unread?' · <b class="unread-badge">+'+room.unread+'</b>':'')+(touch?' · 点此聊天':' · Enter 聊天');
- $('where').textContent=room.name+' · '+room.id+' ('+room.others.size+' 附近)';
+ $('meet').innerHTML='<i class="dot-on"></i>'+room.count+' 人在线'+(room.unread?' · <b class="unread-badge">'+room.unread+'</b>':'');
+ $('where').textContent=room.name+' · 在线 '+room.count+' 人 · 附近 '+room.others.size+' 人';
 }
 let openChatPanel7=null;
 function openCourtyard(){
  if(document.body.hasAttribute('data-offline')||!['http:','https:'].includes(location.protocol))return;
  const out=$('letters'),feed=$('liveFeed'),box=$('draft'),panel=$('talk'),button=$('meet'),mute=$('quiet');
  let alive=true,retry=0,job=0,ready=0,quiet=false,ended=false,ws=null;
- const historyCap=40;
+ const historyCap=60;
  function makeRow(kind,sender,text){
   const row=document.createElement('div');
   row.className='chat-row chat-'+kind;
@@ -141,10 +141,10 @@ function openCourtyard(){
   if(feed&&panel.hidden&&(kind!=='sys'||pending)){
    const f=makeRow(kind,sender,msg);
    feed.append(f);
-   while(feed.children.length>4)feed.firstChild.remove();
+   while(feed.children.length>5)feed.firstChild.remove();
    setTimeout(()=>{f.classList.add('fade');setTimeout(()=>f.remove(),450)},8500);
   }
-  if(pending&&panel.hidden)room.unread=min(historyCap,room.unread+1);
+  if(pending&&panel.hidden&&kind==='peer')room.unread=min(historyCap,room.unread+1);
   roomCaption();
  }
  function send(packet){
