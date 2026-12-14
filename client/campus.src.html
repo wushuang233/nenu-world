@@ -38,12 +38,10 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 #splash{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;color:#ffefc7;background:radial-gradient(circle at 50% 38%,#2e575a 0%,#233a45 55%,#192832 100%);padding:24px}
 #splash b{font:600 36px/1.35 "Songti SC",serif;letter-spacing:.14em;text-shadow:0 6px 24px #0004}
 #splash span{font-size:13px;letter-spacing:.1em;max-width:360px;color:#ffefc7cc;min-height:20px}
-.sp-leaf{width:34px;height:34px;opacity:.92;animation:sp-sway 2.8s ease-in-out infinite;filter:drop-shadow(0 4px 12px #e8c97a44)}
-@keyframes sp-sway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-4px)}}
+.sp-leaf{width:34px;height:34px;opacity:.92;filter:drop-shadow(0 4px 12px #e8c97a44)}
 .sp-wrap{width:min(320px,78vw);margin-top:4px;display:grid;gap:9px}
-.sp-track{position:relative;height:8px;border-radius:99px;background:#ffffff1c;overflow:visible;box-shadow:inset 0 1px 3px #0005}
-.sp-fill{position:relative;height:100%;width:4%;border-radius:99px;background:linear-gradient(90deg,#6eb896,#d8bc76,#ffefc7);transition:width .18s ease-out;box-shadow:0 0 14px #e8c97a88}
-.sp-fill::after{content:'';position:absolute;right:-5px;top:50%;width:12px;height:12px;border-radius:50%;background:#fff8dc;transform:translateY(-50%);box-shadow:0 0 0 4px #e8c97a38,0 0 12px #ffefc7}
+.sp-track{position:relative;height:7px;border-radius:99px;background:#ffffff1c;overflow:hidden;box-shadow:inset 0 1px 3px #0005}
+.sp-fill{position:relative;height:100%;width:2%;border-radius:99px;background:linear-gradient(90deg,#6eb896,#d8bc76,#ffefc7);transition:width .24s cubic-bezier(.22,1,.36,1);box-shadow:0 0 10px #e8c97a66}
 .sp-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#fff8;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .sp-pct{color:#ffefc7;font-weight:600}
 .sp-tip{margin-top:8px;font-size:11px;letter-spacing:.08em;color:#fff5;line-height:1.7}
@@ -55,7 +53,9 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 #sheet article::-webkit-scrollbar-thumb:hover{background:#1f483e68;border:2px solid transparent;background-clip:padding-box}
 #sheet article::-webkit-scrollbar-button{display:none}
 #sheet{position:fixed;inset:0;z-index:40;isolation:isolate;display:flex;align-items:center;justify-content:center;background:#18282566;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
-article{width:min(600px,93vw);max-height:91dvh;overflow:auto;background:#fff9e9;color:#1d3637;padding:clamp(20px,4vh,32px);border-radius:22px;position:relative;box-shadow:0 25px 80px #122a2677}
+article{width:min(760px,94vw);max-height:91dvh;overflow:auto;background:#fff9e9;color:#1d3637;padding:clamp(18px,3.2vh,28px);border-radius:22px;position:relative;box-shadow:0 25px 80px #122a2677}
+.sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-right:44px;margin-bottom:10px}
+.sheet-head h1{margin:2px 0 0;font-size:clamp(20px,2.5vw,25px)}
 article,article *{touch-action:pan-y}
 article small{letter-spacing:.19em;color:#996831;font:700 11px/1.1 Georgia;}
 h1{font:700 clamp(22px,3vw,27px)/1.28 "Songti SC",serif;letter-spacing:.08em;margin:6px 0 16px}
@@ -63,8 +63,8 @@ article p{font-size:14px;margin:12px 0;color:#536565}
 article button{display:inline-flex;gap:6px;padding:10px 16px;border-radius:40px;background:#234942;color:#fff9eb;font-weight:600}
 #reset{background:#ece5d3;color:#304744}
 #close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;font-size:24px;font-weight:400;padding:0;z-index:2}
-#planBox{position:relative;margin:14px 0 10px;border-radius:16px;overflow:hidden;border:2px solid #20453e42;background:#1d3331;box-shadow:0 10px 28px #152b2726,inset 0 0 0 1px #ffefc722}
-#plan{width:100%;max-height:46vh;display:block;object-fit:contain;cursor:pointer;touch-action:manipulation}
+#planBox{position:relative;width:min(100%,calc(52vh * 1560 / 960));margin:0 auto 12px;border-radius:16px;overflow:hidden;border:2px solid #20453e42;background:#1d3331;box-shadow:0 10px 28px #152b2726,inset 0 0 0 1px #ffefc722}
+#plan{width:100%;aspect-ratio:1560/960;height:auto;display:block;cursor:pointer;touch-action:manipulation}
 #planHint{position:absolute;top:10px;left:10px;padding:5px 11px;border-radius:99px;background:#142c28d9;color:#ffefc7;font-size:11px;letter-spacing:.05em;border:1px solid #e8c97a44;pointer-events:none;backdrop-filter:blur(4px);box-shadow:0 4px 12px #0003}
 #planLegend{position:absolute;bottom:8px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:10px;background:#142c28cc;color:#e6f0e8;font-size:11px;letter-spacing:.04em;border:1px solid #ffffff1a;pointer-events:none;backdrop-filter:blur(4px)}
 #planLegend span{display:inline-flex;align-items:center;gap:5px}
@@ -142,12 +142,36 @@ body.touch #locate{top:calc(var(--top) + 187px)}#locate span{font-weight:bold}
 #shuffle{background:#d7e7e2;color:#173832;border-radius:24px;padding:9px 13px;font-size:12px}
 body.touch #curb{bottom:calc(var(--btm) + 195px)}@media(max-height:510px){body.touch #curb{bottom:calc(var(--btm) + 48px);right:calc(80px + var(--gap))}}
 #hud.flying #curb{display:none!important}
-#meeting{position:absolute;left:var(--gap);top:calc(var(--top) + 131px);max-width:76vw;pointer-events:auto;z-index:8}
-#meet,#talk,.traveller{color:#fff8e1;background:#123639e8;border-radius:18px;padding:9px 14px;font-size:13px}
-#talk{width:min(282px,76vw);margin-top:8px}#letters{overflow:auto;max-height:min(20vh,180px);line-height:1.65;overflow-wrap:anywhere;user-select:text}
-.sayline{display:flex;gap:9px;margin-top:9px}#draft{min-width:0;flex:1;font-size:15px;border-radius:8px;border:none;padding:7px 9px}#send{color:#ffd686;font-weight:640}
-.traveller{padding:4px 9px;position:absolute;transform:translate(-50%,-100%);font-size:12px;color:#91fff0}
-body.touch #meeting{top:calc(var(--top) + 245px)}@media(max-height:510px){body.touch #meeting{top:calc(var(--top) + 76px);left:calc(var(--gap) + 102px)}}
+#meeting{position:absolute;left:var(--gap);bottom:calc(var(--btm) + 188px);top:auto;max-width:min(340px,78vw);pointer-events:none;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#meeting>*{pointer-events:auto}
+#liveFeed{display:flex;flex-direction:column;gap:4px;width:min(320px,74vw);pointer-events:none!important}
+#liveFeed .chat-row{padding:5px 10px;border-radius:10px;background:rgba(14,34,36,0.72);backdrop-filter:blur(6px);border:1px solid rgba(255,244,214,0.12);font-size:12.5px;line-height:1.45;color:#f5f2e6;text-shadow:0 1px 2px #0006;transition:opacity .4s ease}
+#liveFeed .chat-row.fade{opacity:0}
+#meet{display:inline-flex;align-items:center;gap:7px;color:#fff8e1;background:rgba(16,44,46,0.86);backdrop-filter:blur(8px);border:1px solid rgba(255,244,214,0.22);border-radius:99px;padding:7px 13px;font-size:12.5px;box-shadow:0 4px 14px #0003}
+#meet:hover{background:rgba(24,62,64,0.94)}
+#meet .dot-on{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7cf0b0;box-shadow:0 0 8px #7cf0b0}
+#meet .unread-badge{background:#ff7b5c;color:#fff;font-size:11px;padding:1px 6px;border-radius:99px;font-weight:700}
+#meet kbd{font:600 10px/1 system-ui;padding:2px 5px;border-radius:5px;background:rgba(255,255,255,0.14);color:#ffeab5;border:1px solid rgba(255,255,255,0.18)}
+#talk{width:min(336px,80vw);color:#fff8e1;background:rgba(14,34,36,0.92);backdrop-filter:blur(12px);border:1px solid rgba(232,201,122,0.28);border-radius:16px;padding:10px 12px;font-size:13px;box-shadow:0 12px 32px #0005}
+.roomhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.1);font-size:12px;color:#cce0d8}
+#collapse{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.1);color:#fff8e1;font-size:16px;line-height:1}
+#letters{overflow:auto;max-height:min(22vh,188px);line-height:1.55;overflow-wrap:anywhere;user-select:text;display:flex;flex-direction:column;gap:4px;padding-right:4px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+#letters::-webkit-scrollbar{width:5px}#letters::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:99px}
+.chat-row{font-size:12.5px;color:#f3f0e4}
+.chat-me b{color:#ffd97d;font-weight:650}
+.chat-peer b{color:#7ee8d8;font-weight:650}
+.chat-sys{color:#a8c3bc;font-size:11.5px}
+.sayline{display:flex;gap:7px;margin-top:8px}
+#draft{min-width:0;flex:1;font-size:13.5px;border-radius:10px;border:1px solid rgba(255,244,214,0.22);background:rgba(8,22,24,0.72);color:#fff8e4;padding:7px 10px;outline:none}
+#draft:focus{border-color:#e8c97a}
+#draft::placeholder{color:#9ab2ac}
+#send{padding:0 13px;border-radius:10px;background:#e8c97a;color:#17332e;font-weight:700;font-size:12.5px}
+#send:hover{background:#f5da94}
+.roomend{display:flex;gap:8px;margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.08);font-size:11.5px}
+.roomend button{color:#b9d1ca;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,0.06)}
+.roomend button:hover{color:#fff;background:rgba(255,255,255,0.14)}
+.traveller{color:#91fff0;background:#123639e8;border-radius:18px;padding:4px 9px;position:absolute;transform:translate(-50%,-100%);font-size:12px}
+body.touch #meeting{top:calc(var(--top) + 245px);bottom:auto}@media(max-height:510px){body.touch #meeting{top:calc(var(--top) + 76px);left:calc(var(--gap) + 102px);bottom:auto}}
 #hud.flying #friends,#hud.flying #meeting{display:none!important}
 
 #visit,#out5,#switch5{font-size:13px;border-radius:24px;position:absolute;border:1px solid #f9efd648;padding:10px 16px;background:#172d34dd}
@@ -172,7 +196,7 @@ body.touch #meeting{top:calc(var(--top) + 245px)}@media(max-height:510px){body.t
 #card5 article p{font:500 17px/2 'Noto Serif CJK SC',serif;white-space:pre-line;color:#575343}
 #card5 article small{color:#95694c}#card5 article button{margin:12px 10px 0 0}
 #stamp5{font-size:12px;letter-spacing:.06em;line-height:1.8;border-top:1px dashed #a69173;padding-top:18px}
-#hud.room5 #meeting{top:calc(var(--top) + 116px)}
+#hud.room5 #meeting{bottom:calc(var(--btm) + 188px);top:auto}
 #hud.room5 #toast{top:25%;white-space:normal;text-align:center;max-width:70%;width:max-content}
 body.touch #visit{bottom:calc(var(--btm) + 173px)}
 body.touch #out5{top:calc(var(--top) + 104px)}body.touch #switch5{top:calc(var(--top) + 148px)}
@@ -238,11 +262,14 @@ body.touch #talk{position:fixed;left:var(--gap);top:max(14px,env(safe-area-inset
 body.touch #hud:has(#talk:not([hidden])) #meeting{z-index:22}
 @media(max-height:450px){#talk{position:fixed;top:10px;left:12px}#letters{max-height:57px}}
 /* 晚风：同一套控件随方向重排。不会旋转页面或改坐标轴。 */
-#tools7{position:absolute;left:50%;top:var(--top);translate:-50% 0;display:flex;align-items:center;gap:6px;z-index:7}
-#tools7 button,#ink7{min-height:38px;min-width:44px;border-radius:22px;padding:0 13px;color:#fff6db;font-size:12px;font-weight:650;background:#183a40ed;box-shadow:inset 0 0 0 1px #fff2;text-wrap:nowrap}
-#tools7 #wide7{display:none}body.touch #tools7 #wide7{display:inline-flex}
-#tools7 #games7{color:#27504a;background:#efe7cb}
-body.touch #tools7{top:auto;bottom:calc(var(--btm) + 132px);gap:4px}
+#tools7{position:absolute;left:auto;right:var(--gap);top:calc(var(--top) + 52px);translate:none;display:flex;align-items:center;gap:6px;z-index:7}
+#hud.room5 #tools7{top:calc(var(--top) + 148px)}
+#tools7 button,#ink7{min-height:34px;min-width:44px;border-radius:20px;padding:0 12px;color:#fff6db;font-size:12px;font-weight:650;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2px 9px #20212822,inset 0 0 0 1px #fffffa36;text-wrap:nowrap}
+#tools7 button:hover{background:#214b50}
+#tools7 #wide7{display:inline-flex}
+#tools7 #games7{color:#1f433d;background:#efe7cb}
+#tools7 #games7:hover{background:#fff6d6}
+body.touch #tools7{left:50%;right:auto;translate:-50% 0;top:auto;bottom:calc(var(--btm) + 132px);gap:4px}
 body.touch #tools7 button{padding:0 8px;min-width:42px;min-height:42px}
 body.touch #hud.door5 #tools7,body.touch #hud.room5 #tools7{bottom:calc(var(--btm) + 112px)}
 #pedal7{display:none;background:#e6ce78dc!important;color:#202e2b!important}
@@ -263,7 +290,7 @@ body.touch #hud.riding7 #act #run{grid-column:2;grid-row:2}
 #tasks7 small{color:#52746a;font-size:10px}
 #tasks7 #punch7{letter-spacing:.12em;color:#31725b;font-size:14px;line-height:1.6}
 #tasks7 #best7{color:#976445;font-weight:700;font-size:12px}
-#taskHUD7{position:absolute;top:calc(var(--top) + 52px);left:50%;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:9px;padding:8px 11px;background:#14363aee;border:1px solid #fff3;border-radius:12px;color:#fff3d0;width:max-content;max-width:min(305px,54vw);font-variant-numeric:tabular-nums}
+#taskHUD7{position:absolute;top:var(--top);left:50%;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:9px;padding:8px 11px;background:#14363aee;border:1px solid #fff3;border-radius:12px;color:#fff3d0;width:max-content;max-width:min(305px,54vw);font-variant-numeric:tabular-nums}
 #taskHUD7 strong,#taskHUD7 span{display:block}
 #taskHUD7 strong{font-size:12px}
 #taskHUD7 span{font-size:11px;color:#c2e2da;line-height:1.25}
@@ -355,7 +382,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 </defs></svg>
 <canvas id="scene" aria-label="净月大街校区三维漫游"></canvas><div id="v"></div>
 <div id="hud">
-<div id="tools7"><button id="games7" type="button" title="校园挑战 [U]">挑战</button><button id="center7" type="button" title="把镜头回正 [C]">回正</button><button id="wide7" type="button" aria-label="横屏或全屏" aria-pressed="false">横屏</button></div>
+<div id="tools7"><button id="games7" type="button" title="校园挑战 [U]">挑战</button><button id="center7" type="button" title="把镜头回正 [C]">回正</button><button id="wide7" type="button" aria-label="全屏或横屏" aria-pressed="false">全屏</button></div>
 <div id="taskHUD7" hidden><svg id="arrow7" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-7 15 7-4 7 4Z"/></svg><div><strong id="taskA7"></strong><span id="taskB7"></span></div></div><button type="button" id="ink7" hidden>盖个章</button>
 
 <button id="visit" hidden></button><button id="out5">回门外　Q</button><button id="switch5"></button><div id="room5line"></div>
@@ -371,12 +398,12 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <button id="curb" hidden></button>
 <button id="locate" title="指向最近的固定车架，点击打开地图" hidden></button>
 <button id="peer" aria-label="跟拍附近行人" title="随行 [N]">看路人</button>
-<div id="friends"></div><aside id="meeting"><button id="meet" hidden>同游</button>
-<form id="talk" hidden><div class="roomhead"><span id="where">同游</span><button type="button" id="collapse" aria-label="收起聊天">×</button></div><div id="letters" aria-live="polite"></div><div class="sayline"><input maxlength="96" autocomplete="off" placeholder="发给房间里的同学" id="draft" aria-label="消息"><button id="send">发出</button></div><div class="roomend"><button id="quiet" type="button">静音</button><button id="retry" type="button" hidden>回入口</button><button id="exitRoom" type="button">退出登录</button></div></form></aside>
+<div id="friends"></div><aside id="meeting"><div id="liveFeed" aria-live="polite"></div><button id="meet" hidden>同游</button>
+<form id="talk" hidden><div class="roomhead"><span id="where">同游</span><button type="button" id="collapse" aria-label="收起聊天">×</button></div><div id="letters" aria-live="polite"></div><div class="sayline"><input maxlength="96" autocomplete="off" placeholder="输入消息，按 Enter 发送 · Esc 关闭" id="draft" aria-label="消息"><button id="send">发送</button></div><div class="roomend"><button id="quiet" type="button">静音</button><button id="retry" type="button" hidden>回入口</button><button id="exitRoom" type="button">退出登录</button></div></form></aside>
 <button id="guide" hidden>导览馆名 · 开</button><div id="notice" hidden></div>
 <button id="view" aria-label="切换地标取景与人物近景" title="切换取景 [P]">取景</button>
 <button id="use" hidden><svg><use href="#s-bike"/></svg><span id="label">骑车</span><kbd class="desk">E</kbd></button>
-<div id="keytips" class="desk"><span><kbd>WASD</kbd> 移动</span><span id="mod"><kbd>Shift</kbd> 奔跑</span><span><kbd>C</kbd> 回正 · 拖动看四周</span><span><kbd>M</kbd> 路线图</span></div>
+<div id="keytips" class="desk"><span><kbd>WASD</kbd> 移动</span><span id="mod"><kbd>Shift</kbd> 奔跑</span><span><kbd>E</kbd> 骑车/互动</span><span><kbd>F</kbd> 放车</span><span><kbd>M</kbd>/<kbd>Tab</kbd> 地图</span><span><kbd>Enter</kbd> 聊天</span><span><kbd>U</kbd> 挑战</span><span><kbd>T</kbd> 日夜</span></div>
 
 <button id="fly" aria-label="俯瞰全校">俯瞰全校</button>
 <div id="survey" hidden><button class="zoom" id="zout" aria-label="缩小">−</button><button class="zoom" id="zin" aria-label="放大">+</button><button id="clay">白模</button><button id="return">回到地面</button></div>
@@ -386,16 +413,14 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <div id="card5" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden><article>
 <small id="cardPlace"></small><h2 id="cardTitle"></h2><p id="cardStory"></p><div id="stamp5"></div>
 <button id="fold">收好，继续走</button></article></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-label="路线图和玩法" hidden><article><button id="close" aria-label="收起路线图">×</button><small>JINGYUE　/　CAMPUS RIDE</small><h1>净月微光 · 晚风</h1>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="路线图和玩法" hidden><article><button id="close" aria-label="收起路线图">×</button>
+<div class="sheet-head"><div><small>JINGYUE　/　CAMPUS MAP</small><h1>净月微光 · 晚风</h1></div><div id="castBar" role="group" aria-label="切换角色"><span>角色</span><button id="cast8" aria-pressed="true">男生</button><button id="cast9" aria-pressed="false">女生</button><small>K 切换</small></div></div>
+<div id="planBox"><canvas width="1560" height="960" id="plan" aria-label="交互式校园地图，点击任意地标或空地传送"></canvas><div id="planHint">点击任意地标、同伴或空地即可传送</div><div id="planLegend"><div><span><i style="background:#3da9fc;box-shadow:0 0 6px #3da9fc"></i>我</span>　<span><i style="background:#ff8566;box-shadow:0 0 6px #ff8566"></i>同伴</span>　<span><i style="background:#ffd044"></i>单车</span>　<span><i style="background:#e8bb62"></i>挑战</span></div><span>支持直接点击传送</span></div></div>
 <div id="quick"><button data-stop="41">进图书馆</button><button data-stop="42">去一食堂</button><button data-stop="43">书香小径</button><button data-stop="44">西场外沿</button><button data-stop="45">东区跑道</button><button data-stop="46">校墙边</button><button data-stop="50">看台前排</button><button data-stop="51">星华</button><button data-stop="52">日华</button><button data-stop="53">月华</button><button data-stop="54">春华</button><button data-stop="55">去二食堂</button><button data-stop="56">去体育馆</button><button data-stop="6">看紫光桥</button><button data-stop="57">看足球门</button><button data-stop="58">看篮球架</button><button data-stop="61">场间小路</button></div>
-
-<div id="castBar" role="group" aria-label="切换角色"><span>角色</span><button id="cast8" aria-pressed="true">男生</button><button id="cast9" aria-pressed="false">女生</button><small> K　切换</small></div>
 <section id="tasks7"><small>THREE WAYS TO WALK HOME / 校园挑战</small><h2>顺路玩一局</h2><div class="cards7">
 <section><strong>风线计时 · 紫光桥</strong><p>从一号门往西骑，依次过六道标记。第一道开始计时，最后一道出成绩。</p><div id="best7"></div><button type="button" id="race7">去一号门起点</button></section>
 <section><strong>净月邮戳 · 三处留念</strong><p>星华公寓门前、紫光桥边、图书馆借还台。走近印记，点盖章或按 E。</p><div id="punch7"></div><button type="button" id="post7">开始集章</button></section></div>
 <button type="button" id="stop7" hidden>退出当前挑战</button></section>
-
-<div id="planBox"><canvas width="1560" height="960" id="plan" aria-label="交互式校园地图，点击任意地标或空地传送"></canvas><div id="planHint">点击任意地标、同伴或空地即可传送</div><div id="planLegend"><div><span><i style="background:#3da9fc;box-shadow:0 0 6px #3da9fc"></i>我</span>　<span><i style="background:#ff8566;box-shadow:0 0 6px #ff8566"></i>同伴</span>　<span><i style="background:#ffd044"></i>单车</span>　<span><i style="background:#e8bb62"></i>挑战</span></div><span>支持直接点击传送</span></div></div>
 <div class="trip"><select id="dest" aria-label="选择传送地点"></select><button id="travel">到这里</button><button id="follow7">侧面跟拍</button><button id="invert7" type="button" aria-pressed="false">上下反转 · 关</button><button id="mouse7" class="desk" type="button">鼠标跟看 X</button></div>
 <p style="font-size:12px;margin:8px 0;color:#3b675b">球门和篮架可近看，公寓可在门外取景，点「取景」或按 P。选「看台前排」，按 E 坐下，再按 E 起身。图书馆、两座食堂和体育馆可入内。到门口按 E 或点金色按钮；室内按 P 换视角，Q 出门。二食堂右边上楼，体育馆走到罚球线附近按 E 投篮。</p>
 <p id="tip">步行 WASD 按镜头方向前后左右移动，Shift 跑，空格跳。拖动画面独立转镜头，C 回正，滚轮调整距离。骑车后 W/S 前后、A/D 转把，空格刹车，E 上下车，F 宽路旁放车。U 打开挑战，M 看路线图。</p>
@@ -435,7 +460,7 @@ const GLB_URL='__GLB_URL__',GLB_BYTES=__GLB_BYTES__;
 async function loadGLB(){
  const tip=$('msg'),bar=$('spbar'),pctEl=$('sppct'),stageEl=$('spstage');
  const setP=(p,stage,line)=>{
-  const v=Math.max(4,Math.min(100,p));
+  const v=Math.max(2,Math.min(100,p));
   if(bar)bar.style.width=v+'%';
   if(pctEl)pctEl.textContent=Math.round(p)+'%';
   if(stageEl&&stage)stageEl.textContent=stage;
@@ -444,10 +469,9 @@ async function loadGLB(){
  const lines=[
   [0,'正在下载校园模型','推开二号门，风吹过星华公寓前的林荫道…'],
   [25,'正在下载校园模型','搬运图书馆、一食堂、体育馆与紫光桥…'],
-  [55,'正在下载校园模型','给净月湖蓄水、把单车停在梧桐树下…'],
-  [82,'即将到达二号门','快到紫光桥了，准备和同学们碰头…']
+  [52,'正在下载校园模型','给净月湖蓄水、把单车停在梧桐树下…']
  ];
- setP(5,'正在下载校园模型',lines[0][2]);
+ setP(4,'正在连接校园',lines[0][2]);
  const r=await fetch(GLB_URL,{cache:'force-cache'});
  if(!r.ok)throw Error('GLB '+r.status);
  let d;
@@ -457,9 +481,9 @@ async function loadGLB(){
    const {done,value}=await rd.read();
    if(done)break;
    chunks.push(value);got+=value.byteLength;
-   const p=Math.min(95,got*95/GLB_BYTES);
+   const ratio=Math.min(1,got/GLB_BYTES),p=4+ratio*74;
    let cur=lines[0];for(const it of lines)if(p>=it[0])cur=it;
-   setP(p,cur[1],cur[2]);
+   setP(p,'下载模型 '+(ratio*2.5).toFixed(1)+' / 2.5 MB',cur[2]);
   }
   const buf=new Uint8Array(got);let pos=0;
   for(const c of chunks){buf.set(c,pos);pos+=c.byteLength}
@@ -467,7 +491,8 @@ async function loadGLB(){
  }else{
   d=await r.arrayBuffer();
  }
- setP(98,'正在构建三维场景','点亮校园阳光与树影，马上就能进校…');
+ setP(84,'正在搭建三维校园','正在构建教学楼与林荫道，马上进校…');
+ await new Promise(res=>setTimeout(res,24));
  const v=new DataView(d);
  if(v.getUint32(0,true)!==0x46546c67)throw Error("GLB");
  let size=v.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(d,20,size))),off=28+size;
@@ -2462,12 +2487,16 @@ addEventListener('keydown',e=>{
  if(e.code==='KeyV'&&!e.repeat){bird(!skyMode);return}
  if(skyMode){if(e.code==='Escape')bird(false);if(e.code==='KeyC'&&!e.repeat)$('clay').click();if(e.code==='KeyT'&&!e.repeat)dayToggle();if(e.code==='KeyY'&&!e.repeat)rainToggle();return}
  if(e.code==='Escape'){if(paused)page(false);else if($('hud').classList.contains('clean'))clean();else page(true);return}
- if(e.code==='KeyM'&&!e.repeat){page(!paused);return}
+ if((e.code==='KeyM'||e.code==='Tab')&&!e.repeat){e.preventDefault();page(!paused);return}
  if(paused)return;
+ if((e.code==='Enter'||e.code==='Slash')&&!e.repeat&&typeof openChatPanel7==='function'&&!$('meet').hidden){
+  e.preventDefault();openChatPanel7(true);return
+ }
  if(['Space','ArrowUp','ArrowDown','ArrowRight','ArrowLeft'].includes(e.code))e.preventDefault();
  if(e.repeat)return;
  if(e.code==='KeyX'&&!touch){toggleMouse7();return}if(e.code==='KeyC'){recenter7();return}if(e.code==='KeyU'){gamesOpen7();return}
  keyset[e.code]=true;
+ if(e.code==='KeyQ'&&!inside5&&(ride||pushing)){dropBike();if(ride||pushing)mountBike();return}
  if(e.code==='KeyF')dropBike();if(e.code==='KeyE')mountBike();if(e.code==='KeyJ'||e.code==='Space')launch();
  if(e.code==='KeyB'&&ride)sound();
  if(e.code==='KeyT')dayToggle();

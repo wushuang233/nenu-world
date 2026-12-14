@@ -115,18 +115,35 @@ function renderCompanions(dt){
 }
 function roomCaption(){
  if(!room.online)return;
- $('meet').textContent='同游 '+room.count+(room.unread?' · '+room.unread+' 条':'');
+ $('meet').innerHTML='<i class="dot-on"></i>同游 '+room.count+(room.unread?' <b class="unread-badge">'+room.unread+'</b>':'')+(touch?'':' <kbd>Enter</kbd>');
  $('where').textContent=room.name+' · '+room.id+'　附近 '+room.others.size+' 人';
 }
+let openChatPanel7=null;
 function openCourtyard(){
  if(document.body.hasAttribute('data-offline')||!['http:','https:'].includes(location.protocol))return;
- const out=$('letters'),box=$('draft'),panel=$('talk'),button=$('meet'),mute=$('quiet');
+ const out=$('letters'),feed=$('liveFeed'),box=$('draft'),panel=$('talk'),button=$('meet'),mute=$('quiet');
  let alive=true,retry=0,job=0,ready=0,quiet=false,ended=false,ws=null;
  const historyCap=30;
- function line(msg,pending=false){
-  const row=document.createElement('div');row.textContent=msg;out.append(row);
+ function makeRow(kind,sender,text){
+  const row=document.createElement('div');
+  row.className='chat-row chat-'+kind;
+  if(sender){
+   const b=document.createElement('b');b.textContent=sender;row.append(b,document.createTextNode('：'+text));
+  }else{
+   row.textContent=text;
+  }
+  return row;
+ }
+ function line(msg,pending=false,kind='sys',sender=''){
+  out.append(makeRow(kind,sender,msg));
   while(out.children.length>historyCap)out.firstChild.remove();
   out.scrollTop=out.scrollHeight;
+  if(feed&&panel.hidden&&(kind!=='sys'||pending)){
+   const f=makeRow(kind,sender,msg);
+   feed.append(f);
+   while(feed.children.length>4)feed.firstChild.remove();
+   setTimeout(()=>{f.classList.add('fade');setTimeout(()=>f.remove(),450)},8500);
+  }
   if(pending&&panel.hidden)room.unread=min(historyCap,room.unread+1);
   roomCaption();
  }
@@ -137,12 +154,14 @@ function openCourtyard(){
  function status(text){button.hidden=false;button.textContent=text;box.disabled=$('send').disabled=!room.online}
  function visible(open){
   release();panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+  if(feed)feed.hidden=open;
   if(open){room.unread=0;roomCaption();if(!box.disabled)box.focus();out.scrollTop=out.scrollHeight}
   else box.blur()
  }
+ openChatPanel7=visible;
  function end(msg){
   ended=true;alive=false;clearTimeout(job);clearInterval(ready);room.online=false;
-  syncCompanions([]);status('同游 · 查看提示');line(msg);$('where').textContent='同游暂停';$('retry').hidden=false
+  syncCompanions([]);status('同游 · 查看提示');line(msg,true,'sys');$('where').textContent='同游暂停';$('retry').hidden=false
  }
  function update(){
   let on=ride||pushing;
@@ -160,11 +179,14 @@ function openCourtyard(){
    if(t==='hello'){
     if(!room.id)arriveTogether(extra);
     room.id=i;room.name=msg;room.online=true;status('同游');roomCaption();
-    line(retry?'已重新连接。':'这里的文字全房间可见，关掉页面不保留聊天记录。');
+    line(retry?'已重新连接。':'已进入净月同游，按 Enter 快速发言（不保存聊天记录）。',false,'sys');
     retry=0;update();ready=setInterval(update,100);
    }else if(t==='near'){room.count=msg;syncCompanions(i)}
-   else if(t==='say'&&(!quiet||i===room.id))line((i===room.id?'我':extra+' · '+i)+'：'+msg,true);
-   else if(t==='note')line(i)
+   else if(t==='say'&&(!quiet||i===room.id)){
+    const mine=i===room.id;
+    line(msg,true,mine?'me':'peer',mine?'我':extra);
+   }
+   else if(t==='note')line(i,true,'sys')
   };
   socket.onclose=async e=>{
    if(socket!==ws)return;
@@ -173,7 +195,7 @@ function openCourtyard(){
    if(e.code===4001){end('本次登录已结束，请回到入口重新加入。');return}
    if(e.code===4002){end('这份登录已在另一个标签页中使用。请关掉旧标签再重试，或换一个浏览器。');return}
    if(e.code===4003){end('房间已满，请稍后回到入口重试。');return}
-   status('同游 · 重连中');if(!retry)line('信号断了，正在重连。');
+   status('同游 · 重连中');if(!retry)line('信号断了，正在重连。',true,'sys');
    try{
     let r=await fetch('/session',{cache:'no-store',signal:AbortSignal.timeout(4500)});
     if(r.ok&&!(await r.json()).name){end('登录已过期，请回到入口。');return}
@@ -186,14 +208,15 @@ function openCourtyard(){
  box.onfocus=release;
  panel.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'&&!e.isComposing){e.preventDefault();visible(false)}};
  panel.onsubmit=e=>{e.preventDefault();const v=box.value.trim();
-  if(v){if(send(['say',v]))box.value='';else line('暂时未发出，连上之后再试。')}
-  if(!box.disabled)box.focus()
+  if(!v){if(!touch)visible(false);return}
+  if(send(['say',v])){box.value='';if(!touch)visible(false)}
+  else line('暂时未发出，连上之后再试。',false,'sys');
  };
- mute.onclick=()=>{quiet=!quiet;mute.textContent=quiet?'接收消息':'静音';mute.setAttribute('aria-pressed',String(quiet));line(quiet?'已暂停接收其他人的文字。':'已恢复接收消息。')};
+ mute.onclick=()=>{quiet=!quiet;mute.textContent=quiet?'接收消息':'静音';mute.setAttribute('aria-pressed',String(quiet));line(quiet?'已暂停接收其他人的文字。':'已恢复接收消息。',false,'sys')};
  $('collapse').onclick=()=>visible(false);
  $('exitRoom').onclick=async()=>{
   try{const r=await fetch('/leave',{method:'POST'});if(r.ok){alive=false;location.replace('/');return}}catch{}
-  line('退出未成功，请在网络恢复后再试。')
+  line('退出未成功，请在网络恢复后再试。',false,'sys')
  };
  $('retry').onclick=()=>location.assign('/');
  window.addEventListener('pagehide',()=>{alive=false;clearTimeout(job);clearInterval(ready);ws?.close(1000)});
