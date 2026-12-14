@@ -14,12 +14,12 @@ button{display:inline-flex;align-items:center;justify-content:center;color:inher
 #brand b{display:block;font:700 clamp(21px,2.15vw,32px)/1.36 "Songti SC", "Noto Serif CJK SC",serif;letter-spacing:.14em}
 #brand span{display:block;font-size:10px;letter-spacing:.24em;margin-top:3px;font-family:Georgia,serif}
 #brand svg{width:46px;height:57px}
-nav{display:flex;position:absolute;right:var(--gap);top:var(--top);gap:8px}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;position:absolute;right:var(--gap);top:calc(var(--top) + 160px);max-width:176px;gap:6px}
 nav button,#motion,.shade,#use,#keytips{background:var(--glass);box-shadow:0 2px 9px #20212822,inset 0 0 0 1px #fffffa36;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-nav button{width:43px;height:43px;border-radius:50%}
+nav button{width:38px;height:38px;border-radius:50%}
 nav button:hover,.shade:hover{background:#214b50}
-nav svg,#motion svg,#use svg,.touch svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#map{position:absolute;bottom:var(--btm);left:var(--gap);width:174px;height:174px;border-radius:50%;border:4px solid #fffdf5e8;box-shadow:0 4px 14px #15191550;overflow:hidden;background:#576957}
+nav svg,#motion svg,#use svg,.touch svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#map{position:absolute;top:var(--top);right:var(--gap);bottom:auto;left:auto;width:148px;height:148px;border-radius:50%;border:3.5px solid #fffdf5e8;box-shadow:0 4px 16px #15191555;overflow:hidden;background:#576957;cursor:pointer;z-index:6}
 #mini{width:100%;height:100%;border-radius:50%}
 #status{position:absolute;bottom:var(--btm);right:var(--gap);display:flex;align-items:end;flex-direction:column;gap:9px}
 #motion{height:48px;padding:0 17px;gap:11px;display:flex;align-items:center;border-radius:30px}
@@ -63,7 +63,7 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 #close{position:static;font-size:22px;font-weight:400}
 #planBox{position:fixed;inset:0;width:100vw;height:100dvh;margin:0;border:0;border-radius:0;background:#1a2d2b;z-index:1;transition:filter .25s ease}
 #sheet.sub-open #planBox{filter:blur(6px) brightness(.45);pointer-events:none}
-#plan{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#plan{width:100%!important;height:100%!important;max-height:none!important;display:block;cursor:grab;touch-action:none}
 #plan.dragging{cursor:grabbing}
 #plan.hover-hit{cursor:pointer}
 .map-bottom{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
@@ -112,6 +112,28 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
  .map-quick{padding:4px 8px}.map-quick button{padding:4px 10px;font-size:11px}
  .map-status-row{display:none}
 }
+#keytips{transition:opacity .5s ease}
+#keytips.auto-hidden{opacity:0!important;pointer-events:none!important}
+#settingsModal{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(10,20,22,0.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px}
+#settingsModal[hidden]{display:none!important}
+.set-card{width:min(580px,94vw);max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:22px 24px;border-radius:18px;background:rgba(14,32,33,0.94);border:1px solid rgba(232,201,122,0.3);color:#f3efe2;box-shadow:0 24px 64px #0008;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+.set-card::-webkit-scrollbar{width:6px}.set-card::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:99px}
+.set-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.12)}
+.set-head b{font:700 19px/1.2 "Songti SC",serif;letter-spacing:.1em;color:#ffefc7}
+.set-head button{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);color:#ffefc7;font-size:20px;line-height:1}
+.set-sec{margin-bottom:16px}
+.set-sec h3{margin:0 0 8px;font-size:12px;letter-spacing:.14em;color:#e8c97a;text-transform:uppercase}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,0.05);margin-bottom:6px;font-size:13px}
+.set-row span small{display:block;font-size:11px;color:#9bb8b0;margin-top:2px}
+.set-toggle{padding:5px 13px;border-radius:99px;font-size:12px;font-weight:650;background:rgba(255,255,255,0.12);color:#c8dcd5;min-width:64px;text-align:center}
+.set-toggle[aria-pressed=true]{background:#e8c97a;color:#17332e}
+.set-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media(max-width:480px){.set-keys{grid-template-columns:1fr}}
+.set-k{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.05);font-size:12px;color:#d6e5df}
+.set-k kbd{font:600 11px/1.1 system-ui;padding:3px 7px;border-radius:5px;background:rgba(232,201,122,0.18);color:#ffefc7;border:1px solid rgba(232,201,122,0.32)}
+.set-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1)}
+.set-foot button{padding:8px 15px;border-radius:99px;font-size:12.5px;font-weight:650;background:rgba(255,255,255,0.1);color:#eef4f1}
+.set-foot button.primary{background:#e8c97a;color:#17332e}
 #tabBoard{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #tabBoard[hidden]{display:none!important}
 .tb-card{width:min(420px,90vw);padding:16px 18px;border-radius:18px;background:rgba(12,28,30,0.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(232,201,122,0.3);color:#fff8e6;box-shadow:0 20px 54px #0007}
@@ -128,8 +150,9 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 .touchOnly{display:none}
 body.touch .touchOnly{display:flex}
 body.touch .desk,#hud.clean>*:not(nav),#hud.clean nav>*:not(#eye){display:none!important}
-body.touch #map{top:calc(var(--top) + 73px);left:var(--gap);width:113px;height:113px;border-width:3px}
-body.touch #status{top:calc(var(--top) + 57px);bottom:auto}
+body.touch #map{top:var(--top);right:var(--gap);left:auto;bottom:auto;width:96px;height:96px;border-width:3px}
+body.touch nav{top:calc(var(--top) + 106px);right:var(--gap);max-width:168px}
+body.touch #status{top:calc(var(--top) + 200px);bottom:auto}
 body.touch #motion{height:34px;padding:0 12px;gap:6px}
 body.touch #speed{font-size:17px}
 body.touch #motion svg{width:17px;height:17px}
@@ -140,7 +163,7 @@ body.touch #motion svg{width:17px;height:17px}
 #act #bell{height:48px;width:48px}
 body.touch #use{bottom:calc(var(--btm) + 149px);padding:12px 20px;font-size:14px}
 @media(max-width:680px),(max-height:470px){#brand{gap:6px}#brand b{font-size:18px}#brand svg{width:29px;height:42px}#brand span{font-size:8px;letter-spacing:.14em}nav button{width:37px;height:37px}nav{gap:6px}nav svg{width:19px;height:19px}
-#map,body.touch #map{width:98px;height:98px;top:calc(var(--top) + 54px)}body.touch #status{top:calc(var(--top) + 48px)}
+#map,body.touch #map{width:92px;height:92px;top:var(--top);right:var(--gap);left:auto}body.touch #status{top:calc(var(--top) + 194px)}
 #toast{top:26%;font-size:12px;padding:9px 14px;max-width:94vw}
 #keytips{display:none}#motion{font-size:12px}}
 @media(max-width:360px){#brand svg{display:none}nav button{width:32px;height:32px}#joy{width:104px;height:104px}}
@@ -155,18 +178,18 @@ body.touch #use{bottom:calc(var(--btm) + 142px);right:var(--gap);left:auto;trans
 #survey{position:absolute;left:50%;bottom:var(--btm);transform:translateX(-50%);display:flex;gap:7px;min-width:max-content;pointer-events:auto}
 #survey button,#fly{pointer-events:auto;display:flex;justify-content:center;background:#244b4b;color:white;border:1px solid #fcf2d88a;box-shadow:0 3px 12px #18241336;padding:10px 16px;border-radius:35px;letter-spacing:.02em;font-size:13px}
 #survey #clay{background:#f4edd9;color:#244546}#survey .zoom{padding:9px 12px;font:600 17px/1 Georgia}
-#fly{position:absolute;right:var(--gap);top:calc(var(--top) + 54px);font-size:12px;background:var(--glass);padding:8px 15px}
-body.touch #fly{top:calc(var(--top) + 101px)}
+#fly{position:absolute;right:var(--gap);top:calc(var(--top) + 252px);font-size:12px;background:var(--glass);padding:8px 15px}
+body.touch #fly{top:calc(var(--top) + 242px)}
 #hud.flying>*:not(#brand,#survey,nav,#mapcredit,#toast),#hud.flying nav button:not(#sun){display:none!important}
 #hud.flying #brand span,#hud.flying #brand b{color:#244a44}#hud.flying #brand{filter:none;background:#faf5e9e0;border-radius:11px;padding:9px 14px;color:#33463f}
 #hud.flying #brand svg{display:none}#hud.flying #toast{top:16%}
 #mapcredit{position:absolute;left:calc(var(--gap) - 6px);bottom:calc(env(safe-area-inset-bottom) + 3px);color:#fff;font:9px Arial;opacity:.93;text-shadow:0 1px 3px #152624,0 0 4px #152624;letter-spacing:.02em}
 #hud.flying #mapcredit{color:#29443e;text-shadow:none;background:#faf5e999}
-article{width:min(760px,94vw)}#plan{max-height:45vh}article small{font-size:10px}
+article small{font-size:10px}
 article .trip{display:flex;gap:7px;margin-top:11px;align-items:center;flex-wrap:wrap}#dest{border:0;border-radius:38px;background:#e4e9d9;color:#1a403e;font-size:14px;padding:9px;max-width:52vw}#travel{background:#b45635}
 article #tip{font-size:12px}
 @media(max-width:530px),(max-height:535px){body.touch #fly{top:calc(var(--top) + 98px)}#survey button{padding:10px 12px;font-size:12px}#mapcredit{font-size:8px}#survey{bottom:max(calc(var(--btm) + 6px),23px)}#loc{max-width:150px}}
-#sun{width:auto;min-width:79px;padding:0 14px;gap:8px;border-radius:22px}#timeText{font-size:13px;letter-spacing:.05em}
+#sun{width:38px;min-width:38px;padding:0;border-radius:50%}#timeText{display:none}
 #rain[aria-pressed=true]{color:#123950;background:#c2e4f6}
 #colours{position:absolute;right:var(--gap);bottom:calc(var(--btm) + 118px);background:var(--glass);padding:5px 6px;border-radius:24px;display:flex;gap:3px;box-shadow:inset 0 0 0 1px #fffae82e;backdrop-filter:blur(10px);pointer-events:auto}
 #colours button{width:37px;height:37px;border-radius:50%;color:#13242e;background:var(--chip);font-weight:700;font-size:13px;border:2px solid transparent}
@@ -175,22 +198,22 @@ article #tip{font-size:12px}
 body.touch #colours{bottom:calc(var(--btm) + 198px)}#motion svg{color:var(--bike,var(--gold))}
 #use{background:var(--bike,#ffdb73);color:#122631}#pin{white-space:nowrap}
 #loc{letter-spacing:.065em!important;white-space:nowrap}#hud.flying nav #rain{display:inline-flex!important}
-#view{position:absolute;right:var(--gap);top:calc(var(--top) + 97px);border-radius:30px;padding:8px 15px;font-size:12px;background:var(--glass);box-shadow:inset 0 0 0 1px #ffffff2b}
-body.touch #view{top:calc(var(--top) + 144px)}
+#view{position:absolute;right:var(--gap);top:calc(var(--top) + 292px);border-radius:30px;padding:8px 15px;font-size:12px;background:var(--glass);box-shadow:inset 0 0 0 1px #ffffff2b}
+body.touch #view{top:calc(var(--top) + 282px)}
 #view[aria-pressed=true]{background:#f6eddb;color:#244447}
-#peer{display:none;position:absolute;right:var(--gap);top:calc(var(--top) + 143px);border-radius:30px;padding:8px 15px;font-size:12px;background:var(--glass);box-shadow:inset 0 0 0 1px #ffffff2b}body.touch #peer{top:calc(var(--top) + 191px)}#hud.postcard #peer{display:block}
+#peer{display:none;position:absolute;right:var(--gap);top:calc(var(--top) + 332px);border-radius:30px;padding:8px 15px;font-size:12px;background:var(--glass);box-shadow:inset 0 0 0 1px #ffffff2b}body.touch #peer{top:calc(var(--top) + 322px)}#hud.postcard #peer{display:block}
 #guide{position:absolute;left:var(--gap);top:calc(var(--top) + 83px);padding:9px 16px;font-size:12px;background:#1a3035dc;border-radius:21px}body.touch #guide{top:calc(var(--top) + 146px)}
 #jump{background:#375752eb!important;font-size:14px}#hud.flying #guide,#hud.flying #jump{display:none!important}
 #notice{position:absolute;left:var(--gap);top:calc(var(--top) + 82px);border-radius:14px;background:#183039dd;padding:12px 15px;width:min(26em,75vw);line-height:1.6;font-size:13px;pointer-events:none}body.touch #notice{top:calc(var(--top) + 167px);width:50vw}
 #hud.postcard>*:not(nav,#view,#peer,#guide,#notice,#brand,#mapcredit,#toast){display:none!important}
 #hud.postcard #brand b{font-size:21px}
-@media(max-width:600px){nav{flex-wrap:wrap;justify-content:flex-end;max-width:56vw}#sun{width:37px;min-width:37px;padding:0}#timeText{display:none}#loc{font-size:16px!important;max-width:40vw;white-space:normal;line-height:1.25!important}#brand span{letter-spacing:.06em}#brand svg{display:none}#view{font-size:12px}body.touch #status{top:calc(var(--top) + 86px)}body.touch #fly{top:calc(var(--top) + 128px)}body.touch #view{top:calc(var(--top) + 168px)}body.touch #locate{top:calc(var(--top) + 210px)}body.touch #meeting{top:calc(var(--top) + 170px)}}
+@media(max-width:600px){nav{flex-wrap:wrap;justify-content:flex-end;max-width:162px}#sun{width:35px;min-width:35px;padding:0}#timeText{display:none}#loc{font-size:16px!important;max-width:52vw;white-space:normal;line-height:1.25!important}#brand span{letter-spacing:.06em}#brand svg{display:none}#view{font-size:12px}body.touch #status{top:calc(var(--top) + 192px)}body.touch #fly{top:calc(var(--top) + 234px)}body.touch #view{top:calc(var(--top) + 274px)}body.touch #locate{top:calc(var(--top) + 314px)}body.touch #meeting{top:calc(var(--top) + 74px)}}
 @media(max-height:510px){body.touch #colours{bottom:var(--btm);right:calc(193px + var(--gap))}body.touch #view{top:calc(var(--top) + 135px)}}
 @media(max-width:370px){nav{gap:4px}#sun{min-width:32px;width:32px}#loc{font-size:15px!important}#brand span{font-size:8px}#colours button{width:33px;height:33px}}
 @media(max-width:358px) and (max-height:510px){body.touch #colours{bottom:calc(var(--btm) + 65px);right:calc(77px + var(--gap))}}
 
-#locate{position:absolute;right:var(--gap);top:calc(var(--top) + 141px);padding:7px 13px;border-radius:17px;letter-spacing:.04em;color:#fff2bd;font-size:12px;background:#162f3fcb;box-shadow:inset 0 0 0 1px #ffffff2a;pointer-events:auto}
-body.touch #locate{top:calc(var(--top) + 187px)}#locate span{font-weight:bold}
+#locate{position:absolute;right:var(--gap);top:calc(var(--top) + 332px);padding:7px 13px;border-radius:17px;letter-spacing:.04em;color:#fff2bd;font-size:12px;background:#162f3fcb;box-shadow:inset 0 0 0 1px #ffffff2a;pointer-events:auto}
+body.touch #locate{top:calc(var(--top) + 322px)}#locate span{font-weight:bold}
 @media(max-height:460px){body.touch #locate{top:calc(var(--top) + 51px);right:calc(var(--gap) + 121px)}}
 #go,#reset{padding:8px 15px}
 
@@ -198,7 +221,7 @@ body.touch #locate{top:calc(var(--top) + 187px)}#locate span{font-weight:bold}
 #shuffle{background:#d7e7e2;color:#173832;border-radius:24px;padding:9px 13px;font-size:12px}
 body.touch #curb{left:auto;right:var(--gap);translate:none;bottom:calc(var(--btm) + 195px)}@media(max-height:510px){body.touch #curb{bottom:calc(var(--btm) + 48px);right:calc(80px + var(--gap))}}
 #hud.flying #curb{display:none!important}
-#meeting{position:absolute;left:var(--gap);bottom:calc(var(--btm) + 188px);top:auto;width:min(420px,82vw);pointer-events:none;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#meeting{position:absolute;left:var(--gap);bottom:calc(var(--btm) + 18px);top:auto;width:min(420px,82vw);pointer-events:none;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 #meeting>*{pointer-events:auto}
 #liveFeed{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;pointer-events:none!important}
 #liveFeed .chat-row{padding:2px 7px;border-radius:2px;background:rgba(0,0,0,0.46);font-size:13px;line-height:1.45;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,0.75);transition:opacity .45s ease;max-width:100%}
@@ -233,8 +256,8 @@ body.touch #meeting{top:calc(var(--top) + 245px);bottom:auto}@media(max-height:5
 
 #visit,#out5,#switch5{font-size:13px;border-radius:24px;position:absolute;border:1px solid #f9efd648;padding:10px 16px;background:#172d34dd}
 #visit{bottom:calc(var(--btm) + 59px);left:50%;translate:-50%;font-weight:650;color:#21392c;background:#ffde94;white-space:nowrap;box-shadow:0 4px 14px #1621293a;z-index:5;min-height:42px}
-#out5,#switch5{right:var(--gap);top:calc(var(--top) + 57px);display:none}
-#switch5{top:calc(var(--top) + 101px)}
+#out5,#switch5{right:var(--gap);top:calc(var(--top) + 252px);display:none}
+#switch5{top:calc(var(--top) + 296px)}
 #hud.room5 #out5,#hud.room5 #switch5{display:inline-flex}
 #hud.room5 :is(#view,#guide,#peer,#locate,#fly,#curb,#use,#pin,#colours,#notice),#hud.door5 :is(#use,#pin){display:none!important}
 #room5line{position:absolute;top:calc(var(--top) + 74px);left:var(--gap);font-size:12px;border-radius:20px;padding:7px 13px;color:#ffedbf;background:#243437cd;display:none}
@@ -253,7 +276,7 @@ body.touch #meeting{top:calc(var(--top) + 245px);bottom:auto}@media(max-height:5
 #card5 article p{font:500 17px/2 'Noto Serif CJK SC',serif;white-space:pre-line;color:#575343}
 #card5 article small{color:#95694c}#card5 article button{margin:12px 10px 0 0}
 #stamp5{font-size:12px;letter-spacing:.06em;line-height:1.8;border-top:1px dashed #a69173;padding-top:18px}
-#hud.room5 #meeting{bottom:calc(var(--btm) + 188px);top:auto}
+#hud.room5 #meeting{bottom:calc(var(--btm) + 18px);top:auto}
 #hud.room5 #toast{top:25%;white-space:normal;text-align:center;max-width:70%;width:max-content}
 body.touch #visit{bottom:calc(var(--btm) + 173px)}
 body.touch #out5{top:calc(var(--top) + 104px)}body.touch #switch5{top:calc(var(--top) + 148px)}
@@ -352,9 +375,9 @@ body.touch #hud:has(#talk:not([hidden])) #taskHUD7{display:none}
  body.touch #hud{--gap:14px;--top:calc(12px + env(safe-area-inset-top));--btm:calc(16px + env(safe-area-inset-bottom));
    --left7:max(34px,calc(env(safe-area-inset-left) + 22px));--right7:max(34px,calc(env(safe-area-inset-right) + 22px))}
  body.touch #brand{left:var(--left7);max-width:30%;gap:7px}body.touch #brand svg{width:25px;height:34px}body.touch #brand #loc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px!important}
- body.touch nav{right:var(--right7);gap:5px}body.touch nav button{height:40px;width:40px}body.touch #sun{min-width:40px;width:40px;padding:0}body.touch nav #timeText{display:none}
- body.touch #map{left:var(--left7);top:calc(var(--top) + 44px);width:76px;height:76px}
- body.touch #status{right:var(--right7);top:calc(var(--top) + 104px)}
+ body.touch nav{top:var(--top);right:calc(var(--right7) + 88px);max-width:none;flex-wrap:nowrap;gap:5px}body.touch nav button{height:38px;width:38px}body.touch #sun{min-width:38px;width:38px;padding:0}body.touch nav #timeText{display:none}
+ body.touch #map{right:var(--right7);left:auto;top:var(--top);width:78px;height:78px}
+ body.touch #status{right:var(--right7);top:calc(var(--top) + 86px)}
  body.touch #joy{left:calc(var(--left7) + 8px);bottom:calc(var(--btm) + 10px);width:108px;height:108px;touch-action:none}body.touch #joy b{width:42px;height:42px}
  body.touch #act{right:calc(var(--right7) + 4px);bottom:calc(var(--btm) + 8px);flex-direction:row;gap:7px}
  body.touch #act button{width:58px;height:58px}
@@ -425,6 +448,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <symbol id="s-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2.5 4.5L16 13H5"/></symbol>
 <symbol id="s-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
 <symbol id="s-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="s-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M2 12h3m14 0h3M4.9 19.1 7 17m10-10 2.1-2.1"/></symbol>
 </defs></svg>
 <canvas id="scene" aria-label="净月大街校区三维漫游"></canvas><div id="v"></div>
 <div id="hud">
@@ -433,7 +457,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 
 <button id="visit" hidden></button><button id="out5">回门外　Q</button><button id="switch5"></button><div id="room5line"></div>
 <div id="brand"><svg viewBox="0 0 48 62" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 51h42M7 56h34M14 51V21h20v30M12 21h24l-4-4H16zM20 51V35m8 16V35M19 17V9h10v8m-5-15v7"/><circle cx="24" cy="28" r="4.1" fill="#ffe090" stroke="#ffe090"/><path d="M24 25v3l2 1" stroke="#334547" stroke-width="1.4"/></svg><div><b id="loc">博硕路 · 二号门</b><span>东北师范大学　 /　净月</span></div></div>
-<nav><button id="atlas" title="校园地图 [M]" aria-label="校园地图"><svg><use href="#s-map"/></svg></button><button id="navQuest" title="校园挑战 [U]" aria-label="校园挑战"><svg><use href="#s-flag"/></svg></button><button id="navCenter" title="镜头回正 [C]" aria-label="镜头回正"><svg><use href="#s-aim"/></svg></button><button id="sun" title="切换时段 [T]" aria-label="时段"><svg><use id="skyicon" href="#s-sun"/></svg><span id="timeText">晴昼</span></button><button id="rain" title="下雨开关 [Y]" aria-label="下雨"><svg><use href="#s-rain"/></svg></button><button id="navFull" title="全屏 / 横屏 [Z]" aria-label="全屏或横屏"><svg><use href="#s-full"/></svg></button><button id="eye" aria-label="显隐界面" title="显隐界面 [H]"><svg><use href="#s-eye"/></svg></button></nav>
+<nav><button id="atlas" title="校园地图 [M]" aria-label="校园地图"><svg><use href="#s-map"/></svg></button><button id="navQuest" title="校园挑战 [U]" aria-label="校园挑战"><svg><use href="#s-flag"/></svg></button><button id="navCenter" title="镜头回正 [C]" aria-label="镜头回正"><svg><use href="#s-aim"/></svg></button><button id="sun" title="切换时段 [T]" aria-label="时段"><svg><use id="skyicon" href="#s-sun"/></svg><span id="timeText">晴昼</span></button><button id="rain" title="下雨开关 [Y]" aria-label="下雨"><svg><use href="#s-rain"/></svg></button><button id="navFull" title="全屏 / 横屏 [Z]" aria-label="全屏或横屏"><svg><use href="#s-full"/></svg></button><button id="navSet" title="游戏设置 [Esc]" aria-label="游戏设置"><svg><use href="#s-gear"/></svg></button><button id="eye" aria-label="显隐界面" title="显隐界面 [H]"><svg><use href="#s-eye"/></svg></button></nav>
 <button id="map" aria-label="放大路线图"><canvas id="mini" width="370" height="370"></canvas></button>
 <div id="status"><div id="motion"><svg><use id="vehicle" href="#s-walk"/></svg><span id="speed">0</span><span id="unit">KM / H</span></div></div>
 <div id="pin" hidden>单车</div>
@@ -451,6 +475,37 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <button id="use" hidden><svg><use href="#s-bike"/></svg><span id="label">骑车</span><kbd class="desk">E</kbd></button>
 <div id="keytips" class="desk"><span><kbd>WASD</kbd> 移动</span><span id="mod"><kbd>Shift</kbd> 奔跑</span><span><kbd>E</kbd> 骑车/互动</span><span><kbd>F</kbd> 放车</span><span><kbd>M</kbd> 地图</span><span><kbd>Tab</kbd> 在线玩家</span><span><kbd>Enter</kbd> 聊天</span><span><kbd>Z</kbd> 全屏</span></div>
 <div id="tabBoard" hidden><div class="tb-card"><div class="tb-head"><b>净月同游 · 在线玩家</b><span id="tbCount">1 人在线</span></div><div class="tb-list" id="tbList"></div><div class="tb-foot">松开 Tab 键关闭 · 按 M 打开地图可点选同伴传送</div></div></div>
+<div id="settingsModal" role="dialog" aria-modal="true" aria-label="游戏设置" hidden><div class="set-card">
+ <div class="set-head"><b>游戏设置</b><button type="button" id="setClose" aria-label="关闭设置 [Esc]">×</button></div>
+ <div class="set-sec"><h3>声音与画质</h3>
+  <div class="set-row"><span>车铃与交互音效<small>关闭后静音车铃与提示音</small></span><button type="button" class="set-toggle" id="setSfx" aria-pressed="true">开启</button></div>
+  <div class="set-row"><span>轻量画质模式<small>降低渲染分辨率，提升帧率 [L]</small></span><button type="button" class="set-toggle" id="setLight" aria-pressed="false">关闭</button></div>
+  <div class="set-row"><span>常驻底部按键提示<small>默认仅开局显示 30 秒，可在此切换常驻</small></span><button type="button" class="set-toggle" id="setTips" aria-pressed="false">30秒自动隐藏</button></div>
+  <div class="set-row"><span>镜头上下反转<small>拖动或鼠标跟看时反转垂直方向</small></span><button type="button" class="set-toggle" id="setInvert" aria-pressed="false">关闭</button></div>
+  <div class="set-row"><span>全屏显示<small>快捷键 [Z]</small></span><button type="button" class="set-toggle" id="setFull" aria-pressed="false">切换</button></div>
+ </div>
+ <div class="set-sec"><h3>按键映射一览</h3>
+  <div class="set-keys">
+   <div class="set-k"><span>移动 / 奔跑</span><kbd>WASD / Shift</kbd></div>
+   <div class="set-k"><span>跳跃 / 刹车</span><kbd>Space</kbd></div>
+   <div class="set-k"><span>骑车 / 进门 / 互动</span><kbd>E</kbd></div>
+   <div class="set-k"><span>路旁放车 / 快速下车</span><kbd>F / Q</kbd></div>
+   <div class="set-k"><span>全屏校园地图</span><kbd>M</kbd></div>
+   <div class="set-k"><span>在线玩家（长按）</span><kbd>Tab</kbd></div>
+   <div class="set-k"><span>快捷聊天（回车发送）</span><kbd>Enter / /</kbd></div>
+   <div class="set-k"><span>校园挑战 / 镜头回正</span><kbd>U / C</kbd></div>
+   <div class="set-k"><span>切换角色（男/女）</span><kbd>K</kbd></div>
+   <div class="set-k"><span>日夜时段 / 下雨</span><kbd>T / Y</kbd></div>
+   <div class="set-k"><span>取景拍照 / 俯瞰全校</span><kbd>P / V</kbd></div>
+   <div class="set-k"><span>全屏 / 隐藏界面 / 设置</span><kbd>Z / H / Esc</kbd></div>
+  </div>
+ </div>
+ <div class="set-foot">
+  <button type="button" class="primary" id="setResume">继续游戏 [Esc]</button>
+  <button type="button" id="setGender">切换男女角色 [K]</button>
+  <button type="button" id="setReset">回校门重置车辆</button>
+ </div>
+</div></div>
 
 <button id="fly" aria-label="俯瞰全校">俯瞰全校</button>
 <div id="survey" hidden><button class="zoom" id="zout" aria-label="缩小">−</button><button class="zoom" id="zin" aria-label="放大">+</button><button id="clay">白模</button><button id="return">回到地面</button></div>
@@ -1524,7 +1579,8 @@ function tell(msg,t=2.8){
 }
 function icon(el,id){$(el).setAttribute('href','#s-'+id)}
 let ctx;
-function sound(n=1200){try{
+let sfxOn=true;try{sfxOn=localStorage.getItem('jingyue-sfx')!=='0'}catch{}
+function sound(n=1200){if(!sfxOn)return;try{
  let AC=window.AudioContext||window.webkitAudioContext;ctx=ctx||new AC();if(ctx.state!=='running')ctx.resume();
  for(let [f,d] of [[n,0],[n*1.51,.091],[n*2.009,.022],[n*1.01,.132]]){
  let q=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+d;q.frequency.value=f;q.type="sine";g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+1.25);q.connect(g);g.connect(ctx.destination);q.start(t);q.stop(t+1.35)
@@ -2569,6 +2625,39 @@ if(touch)$('sheet').addEventListener('focusout',e=>{
 });
 function clean(){let h=$('hud').classList.toggle('clean');$('eye').title=h?'恢复界面':'显隐界面';release()}
 $('atlas').onclick=$('map').onclick=()=>page(true,'map');$('close').onclick=$('go').onclick=()=>page(false);
+let tipsAlways=false,tipsTimer=0;
+try{tipsAlways=localStorage.getItem('jingyue-keytips')==='1'}catch{}
+function applyTipsPref(){
+ const kt=$('keytips');if(!kt)return;
+ clearTimeout(tipsTimer);
+ if(tipsAlways){kt.classList.remove('auto-hidden')}
+ else if(loaded){kt.classList.add('auto-hidden')}
+}
+function syncSettingsUI(){
+ const sfx=$('setSfx'),lt=$('setLight'),tp=$('setTips'),inv=$('setInvert'),fl=$('setFull');
+ if(sfx){sfx.setAttribute('aria-pressed',String(sfxOn));sfx.textContent=sfxOn?'开启':'静音'}
+ if(lt){lt.setAttribute('aria-pressed',String(lightMode));lt.textContent=lightMode?'开启':'关闭'}
+ if(tp){tp.setAttribute('aria-pressed',String(tipsAlways));tp.textContent=tipsAlways?'常驻显示':'30秒自动隐藏'}
+ if(inv){inv.setAttribute('aria-pressed',String(chase.invertY));inv.textContent=chase.invertY?'开启':'关闭'}
+ if(fl){fl.setAttribute('aria-pressed',String(!!document.fullscreenElement));fl.textContent=document.fullscreenElement?'退出全屏':'进入全屏'}
+}
+function openSettings(b){
+ const m=$('settingsModal');if(!m)return;
+ if(b&&!$('sheet').hidden)page(false);
+ $('tabBoard').hidden=true;
+ pauseUI(b);m.hidden=!b;
+ if(b){syncSettingsUI();$('setClose').focus({preventScroll:true})}
+}
+if($('navSet'))$('navSet').onclick=()=>openSettings($('settingsModal').hidden);
+$('setClose').onclick=$('setResume').onclick=()=>openSettings(false);
+$('settingsModal').onclick=e=>{if(e.target===$('settingsModal'))openSettings(false)};
+$('setSfx').onclick=()=>{sfxOn=!sfxOn;try{localStorage.setItem('jingyue-sfx',sfxOn?'1':'0')}catch{};syncSettingsUI();if(sfxOn)sound(1320)};
+$('setLight').onclick=()=>{lightMode=!lightMode;shX=shZ=-2e4;size();syncSettingsUI()};
+$('setTips').onclick=()=>{tipsAlways=!tipsAlways;try{localStorage.setItem('jingyue-keytips',tipsAlways?'1':'0')}catch{};applyTipsPref();syncSettingsUI()};
+$('setInvert').onclick=()=>{$('invert7').click();syncSettingsUI()};
+$('setFull').onclick=()=>{wideScreen7();setTimeout(syncSettingsUI,120)};
+$('setGender').onclick=()=>{pick9(hero7.j===8?9:8);openSettings(false)};
+$('setReset').onclick=()=>{reset();openSettings(false)};
 if($('navQuest'))$('navQuest').onclick=()=>page(true,'quests');
 if($('navCenter'))$('navCenter').onclick=()=>recenter7();
 if($('navFull'))$('navFull').onclick=()=>wideScreen7();
@@ -2578,17 +2667,20 @@ $('use').onclick=mountBike;$('eye').onclick=clean;$('sun').onclick=dayToggle;$('
 
 const ortho=new T.OrthographicCamera(-800,800,460,-460,1,4400);
 let oYaw=-.12,oPitch=1.01,oMag=1,oX=-275,oZ=160;
+let skyDirty=true;
 function orbitSky(){
  let a=innerWidth/innerHeight,H=max(830,1510/a)/oMag/2;
  Object.assign(ortho,{left:-a*H,right:a*H,top:H,bottom:-H});
  ortho.position.set(oX+1530*sin(oYaw)*cos(oPitch),1530*sin(oPitch),oZ+1530*cos(oYaw)*cos(oPitch));ortho.lookAt(oX,0,oZ);ortho.updateProjectionMatrix();ortho.updateMatrixWorld();
+ skyDirty=true;
 }
 function paint(){
  renderer.shadowMap.needsUpdate=true;
  for(let [m,old,base] of geo)m.material=whiteMode?base&&old!==mats.Offsite?old===mats.Road||old===mats.Grass||old===mats.Turf||old===mats.Pool||old===mats.Tarmac?mSand:mWhite:mWhite:old;
  for(let [o,k] of district)o.visible=!whiteMode&&k!==1&&k!==4;
  for(let o of marks)o.visible=!whiteMode;
- $('clay').textContent=whiteMode?'彩色':'白模';$('loc').textContent=whiteMode?'净月 · 空间白模':'净月 · 全校俯瞰'
+ $('clay').textContent=whiteMode?'彩色':'白模';$('loc').textContent=whiteMode?'净月 · 空间白模':'净月 · 全校俯瞰';
+ skyDirty=true;
 }
 function bird(v){
  if(v)for(const m of room.others.values())ghostVisible7(m);
@@ -2601,10 +2693,12 @@ function bird(v){
  shX=shZ=-3e4;refreshVisibility(p.x,p.z);
  if(v){
   for(let fn of students)fn(0);
-  renderer.shadowMap.enabled=true;renderer.shadowMap.needsUpdate=true;
-  oX=-275;oZ=160;oYaw=-.157;oPitch=.922;oMag=1;paint();orbitSky();$('toast').style.opacity=0
+  renderer.shadowMap.enabled=false;
+  renderer.setPixelRatio(min(1.25,devicePixelRatio||1));
+  oX=-275;oZ=160;oYaw=-.157;oPitch=.922;oMag=1;paint();orbitSky();$('toast').style.opacity=0;skyDirty=true;
  }else{
   renderer.shadowMap.enabled=true;renderer.shadowMap.needsUpdate=true;
+  size();
   for(let [o] of district)o.visible=true;
   paint();current='';for(let [o] of district)o.visible=true
  }
@@ -2631,6 +2725,10 @@ addEventListener('keydown',e=>{
  if(!$('card5').hidden){
   if(!e.repeat&&['KeyE','Escape','Enter','Space'].includes(e.code)){e.preventDefault();closeCard()}return
  }
+ if(!$('settingsModal').hidden){
+  if(e.code==='Escape'&&!e.repeat){e.preventDefault();openSettings(false)}
+  return
+ }
  if(!$('sheet').hidden){
   if(e.code==='KeyM'||e.code==='Escape'){e.preventDefault();if(!e.repeat)page(false)}
   if(e.code==='Tab'){
@@ -2652,8 +2750,8 @@ addEventListener('keydown',e=>{
  if(framing&&!(e.code==='KeyK'&&framing<3&&!watch)&&!['KeyG','KeyL','KeyN','KeyP','KeyT','KeyY','KeyH'].includes(e.code))leaveFrame();
 
  if(e.code==='KeyV'&&!e.repeat){bird(!skyMode);return}
- if(skyMode){if(e.code==='Escape')bird(false);if(e.code==='KeyC'&&!e.repeat)$('clay').click();if(e.code==='KeyT'&&!e.repeat)dayToggle();if(e.code==='KeyY'&&!e.repeat)rainToggle();return}
- if(e.code==='Escape'){if(paused)page(false);else if($('hud').classList.contains('clean'))clean();else page(true);return}
+ if(skyMode){if(e.code==='Escape')bird(false);if(e.code==='KeyC'&&!e.repeat)$('clay').click();if(e.code==='KeyT'&&!e.repeat){dayToggle();skyDirty=true}if(e.code==='KeyY'&&!e.repeat){rainToggle();skyDirty=true}return}
+ if(e.code==='Escape'){if($('hud').classList.contains('clean'))clean();else openSettings(true);return}
  if(e.code==='KeyM'&&!e.repeat){page(!paused,'map');return}
  if(paused)return;
  if(e.code==='Tab'){e.preventDefault();if(!e.repeat){renderTabBoard();$('tabBoard').hidden=false}return}
@@ -3239,7 +3337,7 @@ function animate(time){
  let dt=last?clamp((time-last)/1000,0,.11):.017;last=time;
  if(document.hidden||paused){requestAnimationFrame(animate);return}
 
- if(skyMode){lighting(dt);if(whiteMode){skyLight.intensity=1.61;key.intensity=2.39}orbitSky();renderer.render(scene,ortho);requestAnimationFrame(animate);return}
+ if(skyMode){if(skyDirty){lighting(dt);if(whiteMode){skyLight.intensity=1.61;key.intensity=2.39}orbitSky();skyDirty=false;renderer.render(scene,ortho)}requestAnimationFrame(animate);return}
  // Clip only missed frames: never advance an entire switch of legs after a long main-thread stall.
  if(!ride&&!framing&&(moving>.32||hop||beforeLift)&&dt>.05)dt=.05+.009*(1-Math.exp(-84*(dt-.05)));
  clock+=dt;
@@ -3250,7 +3348,7 @@ function animate(time){
  refreshVisibility(watch?watch.g.position.x:p.x,watch?watch.g.position.z:p.z);
  arrangeBikes();renderActor(dt);if(framing)updateFrame();stormView();for(let fn of students)fn(reduce?0:clock);questFrame7();renderCompanions(dt);inform();if(clock-lastMap>.061){mapping();lastMap=clock}
  drift6(clock);renderer.render(scene,cam);
- if(!loaded){loaded=true;setLoadP(100,'准备就绪','欢迎回到净月校园');const sp=$('splash');sp.style.opacity='0';sp.style.pointerEvents='none';setTimeout(()=>{sp.hidden=true},380)}
+ if(!loaded){loaded=true;setLoadP(100,'准备就绪','欢迎回到净月校园');const sp=$('splash');sp.style.opacity='0';sp.style.pointerEvents='none';setTimeout(()=>{sp.hidden=true},380);if(!tipsAlways){tipsTimer=setTimeout(()=>{const kt=$('keytips');if(kt&&!tipsAlways)kt.classList.add('auto-hidden')},30000)}}
  requestAnimationFrame(animate)
 }
 requestAnimationFrame(animate);
