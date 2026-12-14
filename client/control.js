@@ -180,13 +180,54 @@ function drive(dt){
  // Keep angle numbers small before publishing the exact same transform.
  p.a=angle(p.a);
  let r=ride?.51:pushing?.64:.309,x=p.x,z=p.z;
- // Diagonal against a wall can still slide; don't build up velocity into it.
- if(free(x+dx,z,r))p.x+=dx;else if(!ride)footX7=0;
- if(free(p.x,z+dz,r))p.z+=dz;else if(!ride)footZ7=0;
+ let hitX=false,hitZ=false;
+ // Elastic collision along each axis: slide on glancing hits, softly rebound on head-on impacts.
+ if(free(x+dx,z,r))p.x+=dx;
+ else{
+  hitX=true;
+  const bx=-Math.sign(dx||footX7)*min(.055,abs(dx)*.45+.015);
+  if(free(p.x+bx,z,r))p.x+=bx;
+  if(!ride)footX7=-footX7*.38;
+ }
+ if(free(p.x,z+dz,r))p.z+=dz;
+ else{
+  hitZ=true;
+  const bz=-Math.sign(dz||footZ7)*min(.055,abs(dz)*.45+.015);
+  if(free(p.x,p.z+bz,r))p.z+=bz;
+  if(!ride)footZ7=-footZ7*.38;
+ }
+ // Character-to-character capsule collision (online companions + campus NPCs).
+ const charR=ride?.82:.62;
+ const bumpChar=(ox,oz)=>{
+  const ex=p.x-ox,ez=p.z-oz,d2=ex*ex+ez*ez;
+  if(d2>=charR*charR||d2<1e-6)return;
+  const d=sqrt(d2),nx=ex/d,nz=ez/d,pen=(charR-d)*.58;
+  if(free(p.x+nx*pen,p.z,r))p.x+=nx*pen;
+  if(free(p.x,p.z+nz*pen,r))p.z+=nz*pen;
+  if(ride){
+   const vn=(sin(p.a)*nx-cos(p.a)*nz)*vel;
+   if(vn<-.35)vel=-clamp(vel*.26,-2.2,2.2);
+   else vel*=.88;
+  }else{
+   const vn=footX7*nx+footZ7*nz;
+   if(vn<0){footX7-=1.35*vn*nx;footZ7-=1.35*vn*nz}
+  }
+ };
+ if(typeof room!=='undefined'&&room.others){for(const m of room.others.values())bumpChar(m.x,m.z)}
+ if(typeof walkers!=='undefined'){for(const w of walkers)if(w.g?.visible)bumpChar(w.g.position.x,w.g.position.z)}
  let dl=hypot(x-p.x,z-p.z);
  spring(dt);
- if(abs(ds)>.0001&&dl<.18*abs(ds)){
-  vel=0;if(clock>linger){tell(ride?'已刹停，转把绕行或下车':'前面过不去，换条路',1.42);linger=clock+2.6}
+ if(hitX||hitZ){
+  if(ride){
+   if((hitX&&hitZ)||dl<.28*abs(ds)){
+    if(abs(vel)>.45)vel=-clamp(vel*.34,-3.1,3.1);
+    else vel*=.5;
+   }else{
+    vel*=.82;
+   }
+  }else{
+   vel=hypot(footX7,footZ7);
+  }
  }
  dist+=dl;
  if(ride){

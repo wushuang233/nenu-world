@@ -47,97 +47,117 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 .sp-tip{margin-top:8px;font-size:11px;letter-spacing:.08em;color:#fff5;line-height:1.7}
 #hud{transition:opacity .18s ease}
 #hud[inert]{opacity:.28}#hud[inert] *{pointer-events:none!important}
-#sheet{position:fixed;inset:0;z-index:40;isolation:isolate;background:#1a2d2b;overflow:hidden}
-#sheet article{position:relative;width:100%;height:100%;max-height:none;padding:0;margin:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;color:#fff8e6}
+#sheet{position:fixed;inset:0;z-index:40;isolation:isolate;background:#ebe6da;overflow:hidden}
+#sheet.mode-3d{background:transparent;pointer-events:none}
+#sheet.mode-3d #planBox{display:none}
+#sheet.mode-3d .map-topbar,#sheet.mode-3d .map-topbar *,#sheet.mode-3d .map-bottom,#sheet.mode-3d .map-bottom *{pointer-events:auto}
+#sheet article{position:relative;width:100%;height:100%;max-height:none;padding:0;margin:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;color:#1e232b}
 .map-topbar{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
 .map-topbar>*{pointer-events:auto}
-.map-brand{display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:99px;background:rgba(13,30,31,0.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(232,201,122,0.28);box-shadow:0 8px 24px #0004;max-width:calc(100vw - 72px)}
-.map-brand b{font:700 15px/1 "Songti SC",serif;letter-spacing:.1em;color:#ffefc7;white-space:nowrap}
-.sheet-tabs{display:inline-flex;gap:3px;padding:3px;border-radius:99px;background:rgba(255,255,255,0.08)}
-.sheet-tabs button{padding:6px 12px;border-radius:99px;background:transparent;color:#bfd5ce;font-size:12px;font-weight:650;white-space:nowrap}
-.sheet-tabs button:hover{color:#fff}
-.sheet-tabs button[aria-selected=true]{background:#e8c97a;color:#17332e;box-shadow:0 2px 8px #0004}
+.map-brand{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:99px;background:rgba(252,250,246,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(30,35,43,0.12);box-shadow:0 6px 20px rgba(24,28,36,0.12);max-width:calc(100vw - 72px)}
+.map-brand b{font:700 15px/1 "Songti SC",serif;letter-spacing:.08em;color:#1e232b;white-space:nowrap;padding-left:4px}
+.sheet-tabs,.map-dim-sw{display:inline-flex;gap:3px;padding:3px;border-radius:99px;background:#ece8df}
+.sheet-tabs button,.map-dim-sw button{padding:5px 12px;border-radius:99px;background:transparent;color:#555d6b;font-size:12px;font-weight:650;white-space:nowrap;transition:background .15s,color .15s}
+.sheet-tabs button:hover,.map-dim-sw button:hover{color:#1e232b}
+.sheet-tabs button[aria-selected=true],.map-dim-sw button[aria-pressed=true]{background:#232a36;color:#fff;box-shadow:0 2px 6px rgba(24,28,36,0.18)}
 .map-ctrls{display:flex;align-items:center;gap:7px}
 .map-zooms{display:flex;align-items:center;gap:7px}
-.map-ctrls button,#close{width:38px;height:38px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(13,30,31,0.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(232,201,122,0.28);color:#ffefc7;font-size:18px;font-weight:600;box-shadow:0 6px 18px #0004}
-.map-ctrls button:hover,#close:hover{background:#24524a;border-color:#ffe8a3}
+.map-ctrls button,#close{width:38px;height:38px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(252,250,246,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(30,35,43,0.14);color:#1e232b;font-size:18px;font-weight:600;box-shadow:0 4px 14px rgba(24,28,36,0.12)}
+.map-ctrls button:hover,#close:hover{background:#232a36;color:#fff;border-color:#232a36}
+.map-ctrls #mapClay{width:auto;padding:0 13px;border-radius:99px;font-size:12px;font-weight:650}
+.map-ctrls #mapClay[aria-pressed=true]{background:#c58429;color:#fff;border-color:#c58429}
 #close{position:static;font-size:22px;font-weight:400}
-#planBox{position:fixed;inset:0;width:100vw;height:100dvh;margin:0;border:0;border-radius:0;background:#1a2d2b;z-index:1;transition:filter .25s ease}
-#sheet.sub-open #planBox{filter:blur(6px) brightness(.45);pointer-events:none}
+#planBox{position:fixed;inset:0;width:100vw;height:100dvh;margin:0;border:0;border-radius:0;background:#ebe6da;z-index:1;transition:filter .2s ease}
+#sheet.sub-open #planBox{filter:blur(6px) brightness(.88);pointer-events:none}
 #plan{width:100%!important;height:100%!important;max-height:none!important;display:block;cursor:grab;touch-action:none}
 #plan.dragging{cursor:grabbing}
 #plan.hover-hit{cursor:pointer}
 .map-bottom{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
 .map-bottom>*{pointer-events:auto}
 .map-status-row{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;pointer-events:none}
-#planHint,#planLegend{position:static;padding:5px 12px;border-radius:99px;background:rgba(13,30,31,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(232,201,122,0.26);color:#ffefc7;font-size:11.5px;letter-spacing:.04em;box-shadow:0 6px 18px #0004}
-#planLegend{display:inline-flex;align-items:center;gap:10px;color:#dcebe4}
+#planHint,#planLegend{position:static;padding:5px 12px;border-radius:99px;background:rgba(252,250,246,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(30,35,43,0.12);color:#2b323d;font-size:11.5px;letter-spacing:.03em;box-shadow:0 4px 14px rgba(24,28,36,0.1)}
+#planLegend{display:inline-flex;align-items:center;gap:10px;color:#4a5260}
 #planLegend span{display:inline-flex;align-items:center;gap:4px}
 #planLegend i{display:inline-block;width:7px;height:7px;border-radius:50%}
 .tab-pane{position:relative;z-index:4}
 .tab-pane[hidden]{display:none!important}
 .tab-pane.modal-pane{position:fixed;inset:calc(62px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:center;pointer-events:none}
-.modal-card{pointer-events:auto;width:min(640px,100%);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:clamp(16px,3vh,24px) clamp(16px,3vw,26px);border-radius:18px;background:rgba(15,34,35,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(232,201,122,0.28);color:#f3efe2;box-shadow:0 24px 64px #0008;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
-.modal-card::-webkit-scrollbar{width:6px}.modal-card::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:99px}
-.modal-card small{letter-spacing:.16em;color:#e8c97a;font:700 11px/1.1 Georgia}
-.modal-card h2{margin:6px 0 12px;font:700 20px/1.3 "Songti SC",serif;color:#ffefc7}
-.modal-card p{font-size:13px;margin:10px 0;color:#c3d7d0;line-height:1.65}
-.modal-card button{display:inline-flex;gap:6px;padding:9px 15px;border-radius:40px;background:#e8c97a;color:#17332e;font-weight:700;font-size:12.5px}
-.modal-card button:hover{background:#f5da94}
-.modal-card #reset,.modal-card #shuffle{background:rgba(255,255,255,0.1);color:#eef4f1}
-.modal-card #tasks7{background:transparent;padding:0;margin:0;border:0}
-.modal-card #tasks7 .cards7 section{background:rgba(255,255,255,0.06);border:1px solid rgba(255,244,214,0.14);color:#eef4f1}
-.modal-card #tasks7 .cards7 strong{color:#ffefc7}
-.modal-card #tasks7 .cards7 p{color:#bfd4cd}
-.modal-card #tasks7 #best7{color:#f0c47a}
-.modal-card #castBar{color:#dcebe4}
-.modal-card #castBar button{background:rgba(255,255,255,0.08);color:#dcebe4;border-color:rgba(255,255,255,0.2)}
-.modal-card #castBar button[aria-pressed=true]{background:#e8c97a;color:#17332e;border-color:#e8c97a}
-.modal-card select{background:rgba(255,255,255,0.1);color:#fff8e6;border:1px solid rgba(255,244,214,0.24);border-radius:10px;padding:7px 10px}
-.modal-card select option{background:#15302f;color:#fff8e6}
-#quick.map-quick{max-width:min(920px,100%);display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0;overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;padding:7px 10px;border-radius:14px;background:rgba(11,25,27,0.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(232,201,122,0.26);scrollbar-width:none;box-shadow:0 10px 28px #0005}
+.modal-card{pointer-events:auto;width:min(640px,100%);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:clamp(18px,3vh,26px) clamp(18px,3vw,28px);border-radius:18px;background:#faf8f4;border:1px solid rgba(30,35,43,0.12);color:#1e232b;box-shadow:0 20px 56px rgba(20,25,35,0.2);scrollbar-width:thin;scrollbar-color:#c8c2b6 transparent}
+.modal-card::-webkit-scrollbar{width:6px}.modal-card::-webkit-scrollbar-thumb{background:#c8c2b6;border-radius:99px}
+.modal-card small{letter-spacing:.14em;color:#b57a2a;font:700 11px/1.1 Georgia}
+.modal-card h2{margin:6px 0 12px;font:700 20px/1.3 "Songti SC",serif;color:#1a1f28}
+.modal-card p{font-size:13px;margin:10px 0;color:#5a6270;line-height:1.65}
+.modal-card button{display:inline-flex;gap:6px;padding:9px 15px;border-radius:10px;background:#232a36;color:#fff;font-weight:650;font-size:12.5px}
+.modal-card button:hover{background:#343e4f}
+.modal-card #reset,.modal-card #shuffle{background:#ece8df;color:#2b323d}
+.modal-card #reset:hover,.modal-card #shuffle:hover{background:#e0dbd0}
+.modal-card #castBar{color:#3c4350}
+.modal-card #castBar button{background:#ece8df;color:#2b323d;border:1px solid #d8d2c6}
+.modal-card #castBar button[aria-pressed=true]{background:#232a36;color:#fff;border-color:#232a36}
+.modal-card select{background:#fff;color:#1e232b;border:1px solid #d8d2c6;border-radius:9px;padding:7px 10px}
+#quick.map-quick{max-width:min(920px,100%);display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0;overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;padding:6px 9px;border-radius:14px;background:rgba(252,250,246,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(30,35,43,0.12);scrollbar-width:none;box-shadow:0 6px 20px rgba(24,28,36,0.12)}
 #quick.map-quick::-webkit-scrollbar{display:none}
-#quick.map-quick button{flex:none;padding:6px 13px;border-radius:99px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,244,214,0.14);color:#f3efe2;font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-#quick.map-quick button:hover,#quick.map-quick button:active{background:#e8c97a;border-color:#fff2c6;color:#17332e}
+#quick.map-quick button{flex:none;padding:6px 12px;border-radius:99px;background:#f0ece3;border:1px solid #e0dad0;color:#252c38;font-size:12px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+#quick.map-quick button:hover,#quick.map-quick button:active{background:#232a36;border-color:#232a36;color:#fff}
 #navFull[aria-pressed=true],nav button[aria-pressed=true]{background:#e8c97a;color:#17332e;box-shadow:0 0 0 2px #ffefc755,0 4px 14px #0004}
 #sun[data-phase="1"]{background:rgba(196,112,62,0.84);color:#fff2d6}
 #sun[data-phase="2"]{background:rgba(36,52,88,0.88);color:#c8dcff}
-#clay[aria-pressed=true]{background:#e8c97a;color:#17332e;border-color:#fff4d2}
 @media(max-width:680px){
  .map-brand b{display:none}
- .map-brand{padding:4px 6px}
- .sheet-tabs button{padding:6px 10px;font-size:11.5px}
+ .map-brand{padding:4px 6px;gap:5px}
+ .sheet-tabs button,.map-dim-sw button{padding:5px 9px;font-size:11px}
  .map-zooms{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(64px + env(safe-area-inset-top));flex-direction:column;gap:8px;z-index:5}
  #sheet.sub-open .map-zooms{display:none}
- #planHint{font-size:11px;padding:5px 10px}
+ #planHint{font-size:11px;padding:4px 10px}
  #planLegend{display:none}
 }
 @media(max-height:460px){
- .map-quick{padding:4px 8px}.map-quick button{padding:4px 10px;font-size:11px}
+ #quick.map-quick{padding:4px 8px}#quick.map-quick button{padding:4px 10px;font-size:11px}
  .map-status-row{display:none}
 }
 #keytips{transition:opacity .5s ease}
 #keytips.auto-hidden{opacity:0!important;pointer-events:none!important}
-#settingsModal{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(10,20,22,0.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px}
+/* Bright RPG Pause / Settings Menu */
+#settingsModal{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(20,24,32,0.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px}
 #settingsModal[hidden]{display:none!important}
-.set-card{width:min(580px,94vw);max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:22px 24px;border-radius:18px;background:rgba(14,32,33,0.94);border:1px solid rgba(232,201,122,0.3);color:#f3efe2;box-shadow:0 24px 64px #0008;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
-.set-card::-webkit-scrollbar{width:6px}.set-card::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:99px}
-.set-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.12)}
-.set-head b{font:700 19px/1.2 "Songti SC",serif;letter-spacing:.1em;color:#ffefc7}
-.set-head button{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);color:#ffefc7;font-size:20px;line-height:1}
-.set-sec{margin-bottom:16px}
-.set-sec h3{margin:0 0 8px;font-size:12px;letter-spacing:.14em;color:#e8c97a;text-transform:uppercase}
-.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,0.05);margin-bottom:6px;font-size:13px}
-.set-row span small{display:block;font-size:11px;color:#9bb8b0;margin-top:2px}
-.set-toggle{padding:5px 13px;border-radius:99px;font-size:12px;font-weight:650;background:rgba(255,255,255,0.12);color:#c8dcd5;min-width:64px;text-align:center}
-.set-toggle[aria-pressed=true]{background:#e8c97a;color:#17332e}
-.set-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-@media(max-width:480px){.set-keys{grid-template-columns:1fr}}
-.set-k{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,0.05);font-size:12px;color:#d6e5df}
-.set-k kbd{font:600 11px/1.1 system-ui;padding:3px 7px;border-radius:5px;background:rgba(232,201,122,0.18);color:#ffefc7;border:1px solid rgba(232,201,122,0.32)}
-.set-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1)}
-.set-foot button{padding:8px 15px;border-radius:99px;font-size:12.5px;font-weight:650;background:rgba(255,255,255,0.1);color:#eef4f1}
-.set-foot button.primary{background:#e8c97a;color:#17332e}
+.set-card{width:min(720px,95vw);max-height:86dvh;display:grid;grid-template-columns:186px minmax(0,1fr);border-radius:18px;background:#faf8f4;border:1px solid rgba(30,35,43,0.14);color:#1e232b;box-shadow:0 24px 68px rgba(15,20,30,0.28);overflow:hidden}
+.set-nav{background:#f1ede4;border-right:1px solid #e4dfd4;padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+.set-nav-title{padding:4px 8px 12px;border-bottom:1px solid #e0dad0;margin-bottom:6px}
+.set-nav-title small{display:block;font:700 10px/1 Georgia;letter-spacing:.16em;color:#b57a2a}
+.set-nav-title b{display:block;margin-top:4px;font:700 19px/1.2 "Songti SC",serif;letter-spacing:.08em;color:#1a1f28}
+.set-nav button{width:100%;justify-content:flex-start;padding:9px 12px;border-radius:10px;background:transparent;color:#4a5260;font-size:13px;font-weight:600;transition:background .15s,color .15s}
+.set-nav button:hover{background:#e6e1d6;color:#1e232b}
+.set-nav button[aria-selected=true]{background:#232a36;color:#fff}
+.set-nav-spacer{flex:1}
+.set-nav #setResume{background:#ece8df;color:#1e232b;justify-content:center;font-weight:650}
+.set-nav #setResume:hover{background:#e0dbd0}
+.set-nav #setExit{background:rgba(194,59,43,0.1);color:#b83224;border:1px solid rgba(194,59,43,0.26);justify-content:center;font-weight:650;margin-top:4px}
+.set-nav #setExit:hover{background:#c23b2b;color:#fff;border-color:#c23b2b}
+.set-body{padding:20px 24px;overflow-y:auto;-webkit-overflow-scrolling:touch;position:relative;scrollbar-width:thin;scrollbar-color:#c8c2b6 transparent}
+.set-body::-webkit-scrollbar{width:6px}.set-body::-webkit-scrollbar-thumb{background:#c8c2b6;border-radius:99px}
+.set-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #e7e2d8}
+.set-head b{font:700 17px/1.2 "Songti SC",serif;letter-spacing:.06em;color:#1a1f28}
+.set-head button{width:32px;height:32px;border-radius:50%;background:#ece8df;color:#2b323d;font-size:20px;line-height:1}
+.set-head button:hover{background:#232a36;color:#fff}
+.set-pane[hidden]{display:none!important}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border-radius:11px;background:#ffffff;border:1px solid #eae5dc;margin-bottom:8px;font-size:13.5px;color:#1e232b}
+.set-row span small{display:block;font-size:11.5px;color:#78808e;margin-top:2px}
+.set-toggle{padding:6px 14px;border-radius:99px;font-size:12px;font-weight:650;background:#ece8df;color:#4a5260;min-width:74px;text-align:center;transition:background .15s,color .15s}
+.set-toggle[aria-pressed=true]{background:#c58429;color:#fff}
+.set-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.set-k{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-radius:9px;background:#ffffff;border:1px solid #eae5dc;font-size:12.5px;color:#2c323d}
+.set-k kbd{font:600 11px/1.1 system-ui;padding:3px 7px;border-radius:6px;background:#f1ede4;color:#8c5c19;border:1px solid #dfd7c7}
+.set-act-grid{display:grid;gap:8px}
+.set-act-grid button{padding:11px 16px;border-radius:11px;background:#ffffff;border:1px solid #e4dfd4;color:#1e232b;font-weight:650;justify-content:space-between}
+.set-act-grid button:hover{border-color:#c58429;background:#fffaf0}
+@media(max-width:620px){
+ .set-card{grid-template-columns:1fr;max-height:88dvh}
+ .set-nav{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid #e4dfd4;padding:10px 12px;gap:5px}
+ .set-nav-title,.set-nav-spacer{display:none}
+ .set-nav button{width:auto;padding:6px 11px;font-size:12px}
+ .set-body{padding:14px 16px}
+ .set-keys{grid-template-columns:1fr}
+}
 #tabBoard{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #tabBoard[hidden]{display:none!important}
 .tb-card{width:min(420px,90vw);padding:16px 18px;border-radius:18px;background:rgba(12,28,30,0.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(232,201,122,0.3);color:#fff8e6;box-shadow:0 20px 54px #0007}
@@ -153,7 +173,7 @@ kbd{font:600 12px/1.5 ui-monospace,monospace;padding:1px 6px;border:1px solid #f
 #sub{font-size:11px;color:#716b5c}
 .touchOnly{display:none}
 body.touch .touchOnly{display:flex}
-body.touch .desk,#hud.clean>*:not(nav),#hud.clean nav>*:not(#eye){display:none!important}
+body.touch .desk,#hud.clean>*:not(nav){display:none!important}#hud.clean nav>*:not(#eye){visibility:hidden!important;pointer-events:none!important}
 body.touch #map{top:var(--top);right:var(--gap);left:auto;bottom:auto;width:96px;height:96px;border-width:3px}
 body.touch nav{top:calc(var(--top) + 106px);right:var(--gap);max-width:168px}
 body.touch #status{top:calc(var(--top) + 200px);bottom:auto}
@@ -182,8 +202,8 @@ body.touch #use{min-width:auto;bottom:calc(var(--btm) + 142px);right:var(--gap);
 #survey{position:absolute;left:50%;bottom:var(--btm);transform:translateX(-50%);display:flex;gap:7px;min-width:max-content;pointer-events:auto}
 #survey button,#fly{pointer-events:auto;display:flex;justify-content:center;background:#244b4b;color:white;border:1px solid #fcf2d88a;box-shadow:0 3px 12px #18241336;padding:10px 16px;border-radius:35px;letter-spacing:.02em;font-size:13px}
 #survey #clay{background:#f4edd9;color:#244546}#survey .zoom{padding:9px 12px;font:600 17px/1 Georgia}
-#fly{position:absolute;right:var(--gap);top:calc(var(--top) + 252px);font-size:12px;background:var(--glass);padding:8px 15px}
-body.touch #fly{top:calc(var(--top) + 242px)}
+#fly{display:none!important}
+body.touch #fly{display:none!important}
 #hud.flying>*:not(#brand,#survey,nav,#mapcredit,#toast),#hud.flying nav button:not(#sun){display:none!important}
 #hud.flying #brand span,#hud.flying #brand b{color:#244a44}#hud.flying #brand{filter:none;background:#faf5e9e0;border-radius:11px;padding:9px 14px;color:#33463f}
 #hud.flying #brand svg{display:none}#hud.flying #toast{top:16%}
@@ -351,19 +371,19 @@ body.touch #hud.riding7 #act #bell{grid-column:2;width:43px;height:43px}
 body.touch #hud.riding7 #act #pedal7{grid-column:1;grid-row:2}
 body.touch #hud.riding7 #act #run{grid-column:2;grid-row:2}
 #tasks7{background:transparent;padding:0;margin:0;border:0}
-#tasks7 h2{margin:4px 0 14px;font:700 21px/1.28 "Songti SC",serif;letter-spacing:.08em;color:#ffefc7}
-#tasks7 small{color:#e8c97a;font-size:11px;letter-spacing:.16em}
+#tasks7 h2{margin:4px 0 14px;font:700 21px/1.28 "Songti SC",serif;letter-spacing:.08em;color:#1a1f28}
+#tasks7 small{color:#b57a2a;font-size:11px;letter-spacing:.14em;font-weight:700}
 #tasks7 .cards7{display:flex;flex-direction:column;gap:10px}
-#tasks7 .cards7 section{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(232,201,122,0.2);border-left:3px solid #e8c97a;border-radius:12px;padding:13px 15px;min-width:0}
+#tasks7 .cards7 section{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#ffffff;border:1px solid #e5e0d6;border-left:4px solid #c58429;border-radius:12px;padding:14px 16px;min-width:0;box-shadow:0 3px 12px rgba(24,28,36,0.05)}
 #tasks7 .q-body{flex:1;min-width:0}
-#tasks7 .cards7 strong{display:block;font-size:15px;color:#ffefc7;letter-spacing:.04em}
-#tasks7 .cards7 p{font-size:12.5px;line-height:1.55;margin:5px 0 7px;color:#bdd3cb}
-#tasks7 button{flex:none;min-height:36px;font-size:12.5px;padding:0 15px;border-radius:99px;background:#e8c97a;color:#17332e;font-weight:700;white-space:nowrap}
-#tasks7 button:hover{background:#f5da94}
-#tasks7 #stop7{margin-top:12px;background:rgba(255,115,96,0.18);color:#ffb3a7;border:1px solid rgba(255,115,96,0.38)}
-#tasks7 #stop7:hover{background:rgba(255,115,96,0.3);color:#fff}
-#tasks7 #punch7{letter-spacing:.08em;color:#8ee8c8;font-size:12.5px;line-height:1.5}
-#tasks7 #best7{color:#f4c96b;font-weight:650;font-size:12px}
+#tasks7 .cards7 strong{display:block;font-size:15px;color:#1e232b;letter-spacing:.03em}
+#tasks7 .cards7 p{font-size:12.5px;line-height:1.55;margin:5px 0 7px;color:#626a78}
+#tasks7 button{flex:none;min-height:36px;font-size:12.5px;padding:0 16px;border-radius:99px;background:#232a36;color:#fff;font-weight:650;white-space:nowrap}
+#tasks7 button:hover{background:#c58429}
+#tasks7 #stop7{margin-top:12px;background:rgba(194,59,43,0.1);color:#b83224;border:1px solid rgba(194,59,43,0.28)}
+#tasks7 #stop7:hover{background:#c23b2b;color:#fff}
+#tasks7 #punch7{letter-spacing:.06em;color:#2b6c8f;font-size:12.5px;line-height:1.5;font-weight:600}
+#tasks7 #best7{color:#b57a2a;font-weight:700;font-size:12px}
 @media(max-width:520px){#tasks7 .cards7 section{flex-direction:column;align-items:stretch}#tasks7 button{align-self:flex-start}}
 #taskHUD7{position:absolute;top:var(--top);left:50%;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:9px;padding:8px 11px;background:#14363aee;border:1px solid #fff3;border-radius:12px;color:#fff3d0;width:max-content;max-width:min(305px,54vw);font-variant-numeric:tabular-nums}
 #taskHUD7 strong,#taskHUD7 span{display:block}
@@ -538,7 +558,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <div id="taskHUD7" hidden><svg id="arrow7" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-7 15 7-4 7 4Z"/></svg><div><strong id="taskA7"></strong><span id="taskB7"></span></div></div><button type="button" id="ink7" hidden>盖个章</button>
 
 <button id="visit" hidden></button><button id="out5">回门外　Q</button><button id="switch5"></button><div id="room5line"></div>
-<div id="brand"><svg viewBox="0 0 48 62" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 51h42M7 56h34M14 51V21h20v30M12 21h24l-4-4H16zM20 51V35m8 16V35M19 17V9h10v8m-5-15v7"/><circle cx="24" cy="28" r="4.1" fill="#ffe090" stroke="#ffe090"/><path d="M24 25v3l2 1" stroke="#334547" stroke-width="1.4"/></svg><div><b id="loc">博硕路 · 二号门</b><span>东北师范大学　 /　净月</span></div></div>
+<div id="brand"><svg viewBox="0 0 48 62" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 51h42M7 56h34M14 51V21h20v30M12 21h24l-4-4H16zM20 51V35m8 16V35M19 17V9h10v8m-5-15v7"/><circle cx="24" cy="28" r="4.1" fill="#ffe090" stroke="#ffe090"/><path d="M24 25v3l2 1" stroke="#334547" stroke-width="1.4"/></svg><div><b id="loc">博硕路 · 雕塑门</b><span>东北师范大学　 /　净月</span></div></div>
 <nav><button id="atlas" title="校园地图 [M]" aria-label="校园地图"><svg><use href="#s-map"/></svg></button><button id="navQuest" title="校园挑战 [U]" aria-label="校园挑战"><svg><use href="#s-flag"/></svg></button><button id="navCenter" title="镜头回正 [C]" aria-label="镜头回正"><svg><use href="#s-aim"/></svg></button><button id="sun" title="切换时段 [T]" aria-label="时段"><svg><use id="skyicon" href="#s-sun"/></svg><span id="timeText">晴昼</span></button><button id="rain" title="下雨开关 [Y]" aria-label="下雨"><svg><use href="#s-rain"/></svg></button><button id="navFull" title="全屏 / 横屏 [Z]" aria-label="全屏或横屏"><svg><use href="#s-full"/></svg></button><button id="navSet" title="游戏设置 [Esc]" aria-label="游戏设置"><svg><use href="#s-gear"/></svg></button><button id="eye" aria-label="显隐界面" title="显隐界面 [H]"><svg><use href="#s-eye"/></svg></button></nav>
 <button id="map" aria-label="放大路线图"><canvas id="mini" width="370" height="370"></canvas></button>
 <div id="status"><div id="motion"><svg><use id="vehicle" href="#s-walk"/></svg><span id="speed">0</span><span id="unit">KM / H</span></div></div>
@@ -561,15 +581,15 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <div id="survey" hidden><button class="zoom" id="zout" aria-label="缩小">−</button><button class="zoom" id="zin" aria-label="放大">+</button><button id="clay">白模</button><button id="return">回到地面</button></div>
 <div id="mapcredit">© OpenStreetMap contributors　·　ODbL 1.0</div>
 <div id="toast"></div></div>
-<div id="splash"><svg class="sp-leaf" viewBox="0 0 36 36" fill="none" stroke="#ffefc7" stroke-width="1.7" stroke-linejoin="round"><path d="M18 34Q17 26 9 19T4 4Q10 1 18 7Q24 1 32 4Q34 11 27 19T18 34Z M18 32V7m0 16L7 7m11 16L29 7M18 16l-5-9m5 9l5-9"/></svg><b>重回东师</b><span id="msg">推开二号门，风吹过星华公寓前的林荫道…</span><div class="sp-wrap"><div class="sp-track"><div class="sp-fill" id="spbar"></div></div><div class="sp-meta"><em id="spstage" style="font-style:normal">正在连接校园</em><strong class="sp-pct" id="sppct">0%</strong></div></div><div class="sp-tip">首次加载约 2.5 MB，之后再次进入秒开<br>WASD 漫步 · Shift 奔跑 · M 看地图 · K 换角色</div></div>
+<div id="splash"><svg class="sp-leaf" viewBox="0 0 36 36" fill="none" stroke="#ffefc7" stroke-width="1.7" stroke-linejoin="round"><path d="M18 34Q17 26 9 19T4 4Q10 1 18 7Q24 1 32 4Q34 11 27 19T18 34Z M18 32V7m0 16L7 7m11 16L29 7M18 16l-5-9m5 9l5-9"/></svg><b>重回东师</b><span id="msg">推开雕塑门，风吹过星华公寓前的林荫道…</span><div class="sp-wrap"><div class="sp-track"><div class="sp-fill" id="spbar"></div></div><div class="sp-meta"><em id="spstage" style="font-style:normal">正在连接校园</em><strong class="sp-pct" id="sppct">0%</strong></div></div><div class="sp-tip">首次加载约 2.5 MB，之后再次进入秒开<br>WASD 漫步 · Shift 奔跑 · M 看地图 · K 换角色</div></div>
 <div id="card5" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden><article>
 <small id="cardPlace"></small><h2 id="cardTitle"></h2><p id="cardStory"></p><div id="stamp5"></div>
 <button id="fold">收好，继续走</button></article></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-label="校园地图与玩法" hidden><article>
 <div id="planBox"><canvas width="1560" height="960" id="plan" aria-label="全屏交互式校园地图，拖动平移、滚轮缩放、点击传送"></canvas></div>
 <div class="map-topbar">
- <div class="map-brand"><b>净月校园地图</b><div class="sheet-tabs" role="tablist"><button type="button" role="tab" data-tab="map" aria-selected="true">校园地图</button><button type="button" role="tab" data-tab="quests" aria-selected="false">校园挑战</button><button type="button" role="tab" data-tab="guide" aria-selected="false">角色与指南</button></div></div>
- <div class="map-ctrls"><div class="map-zooms"><button type="button" id="mapIn" title="放大地图">+</button><button type="button" id="mapOut" title="缩小地图">−</button><button type="button" id="mapMe" title="定位到我">◎</button></div><button id="close" aria-label="关闭地图 [M / Esc]" title="关闭 [M / Esc]">×</button></div>
+ <div class="map-brand"><b>净月地图</b><div class="sheet-tabs" role="tablist"><button type="button" role="tab" data-tab="map" aria-selected="true">地图</button><button type="button" role="tab" data-tab="quests" aria-selected="false">任务栏</button><button type="button" role="tab" data-tab="guide" aria-selected="false">指南</button></div><div class="map-dim-sw" id="mapDimSw" role="group" aria-label="地图视角"><button type="button" id="mapMode2D" aria-pressed="true">2D</button><button type="button" id="mapMode3D" aria-pressed="false">3D 俯瞰</button></div></div>
+ <div class="map-ctrls"><button type="button" id="mapClay" hidden title="切换白模/彩色 [C]">白模</button><div class="map-zooms"><button type="button" id="mapIn" title="放大">+</button><button type="button" id="mapOut" title="缩小">−</button><button type="button" id="mapMe" title="定位到我">◎</button></div><button id="close" aria-label="关闭地图 [M / Esc]" title="关闭 [M / Esc]">×</button></div>
 </div>
 
 <div class="tab-pane" data-pane="map">
@@ -598,36 +618,48 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 </article></div>
 <div id="tabBoard" hidden><div class="tb-card"><div class="tb-head"><b>净月同游 · 在线玩家</b><span id="tbCount">1 人在线</span></div><div class="tb-list" id="tbList"></div><div class="tb-foot">松开 Tab 键关闭 · 按 M 打开地图可点选同伴传送</div></div></div>
 <div id="settingsModal" role="dialog" aria-modal="true" aria-label="游戏设置" hidden><div class="set-card">
- <div class="set-head"><b>游戏设置</b><button type="button" id="setClose" aria-label="关闭设置 [Esc]">×</button></div>
- <div class="set-sec"><h3>声音与画质</h3>
-  <div class="set-row"><span>车铃与交互音效<small>关闭后静音车铃与提示音</small></span><button type="button" class="set-toggle" id="setSfx" aria-pressed="true">开启</button></div>
-  <div class="set-row"><span>轻量画质模式<small>降低渲染分辨率，提升帧率 [L]</small></span><button type="button" class="set-toggle" id="setLight" aria-pressed="false">关闭</button></div>
-  <div class="set-row"><span>常驻底部按键提示<small>默认仅开局显示 30 秒，可在此切换常驻</small></span><button type="button" class="set-toggle" id="setTips" aria-pressed="false">30秒自动隐藏</button></div>
-  <div class="set-row"><span>鼠标控制镜头方向<small>桌面端默认开启，移动鼠标转视角与转向，按 X 开关 / Esc 释放 [X]</small></span><button type="button" class="set-toggle" id="setMouse" aria-pressed="true">已开启</button></div>
-  <div class="set-row"><span>镜头上下反转<small>拖动或鼠标跟看时反转垂直方向</small></span><button type="button" class="set-toggle" id="setInvert" aria-pressed="false">关闭</button></div>
-  <div class="set-row"><span>全屏显示<small>快捷键 [Z]</small></span><button type="button" class="set-toggle" id="setFull" aria-pressed="false">切换</button></div>
- </div>
- <div class="set-sec"><h3>按键映射一览</h3>
-  <div class="set-keys">
-   <div class="set-k"><span>移动 / 奔跑</span><kbd>WASD / Shift</kbd></div>
-   <div class="set-k"><span>跳跃 / 刹车</span><kbd>Space</kbd></div>
-   <div class="set-k"><span>骑车 / 进门 / 互动</span><kbd>E</kbd></div>
-   <div class="set-k"><span>路旁放车 / 快速下车</span><kbd>F / Q</kbd></div>
-   <div class="set-k"><span>全屏校园地图</span><kbd>M</kbd></div>
-   <div class="set-k"><span>在线玩家（长按）</span><kbd>Tab</kbd></div>
-   <div class="set-k"><span>快捷聊天（回车发送）</span><kbd>Enter / /</kbd></div>
-   <div class="set-k"><span>校园挑战 / 镜头回正</span><kbd>U / C</kbd></div>
-   <div class="set-k"><span>切换角色（男/女）</span><kbd>K</kbd></div>
-   <div class="set-k"><span>日夜时段 / 下雨</span><kbd>T / Y</kbd></div>
-   <div class="set-k"><span>取景拍照 / 俯瞰全校</span><kbd>P / V</kbd></div>
-   <div class="set-k"><span>鼠标控制镜头</span><kbd>X</kbd></div>
-   <div class="set-k"><span>全屏 / 隐藏界面 / 设置</span><kbd>Z / H / Esc</kbd></div>
+ <aside class="set-nav" role="tablist">
+  <div class="set-nav-title"><small>SYSTEM MENU</small><b>游戏设置</b></div>
+  <button type="button" role="tab" data-stab="general" aria-selected="true">画面与声音</button>
+  <button type="button" role="tab" data-stab="keys" aria-selected="false">按键映射</button>
+  <button type="button" role="tab" data-stab="actions" aria-selected="false">角色与操作</button>
+  <div class="set-nav-spacer"></div>
+  <button type="button" id="setResume">继续游戏</button>
+  <button type="button" id="setExit">退出游戏</button>
+ </aside>
+ <div class="set-body">
+  <div class="set-head"><b id="setTitle">画面与声音</b><button type="button" id="setClose" aria-label="关闭设置 [Esc]">×</button></div>
+  <div class="set-pane" data-spane="general">
+   <div class="set-row"><span>车铃与交互音效<small>关闭后静音车铃与提示音</small></span><button type="button" class="set-toggle" id="setSfx" aria-pressed="true">开启</button></div>
+   <div class="set-row"><span>鼠标控制镜头方向<small>桌面端默认开启，按 X 开关 / Esc 释放</small></span><button type="button" class="set-toggle" id="setMouse" aria-pressed="true">已开启</button></div>
+   <div class="set-row"><span>镜头上下反转<small>拖动或鼠标控制时反转垂直方向</small></span><button type="button" class="set-toggle" id="setInvert" aria-pressed="false">关闭</button></div>
+   <div class="set-row"><span>轻量画质模式<small>降低渲染分辨率以提升帧率 [L]</small></span><button type="button" class="set-toggle" id="setLight" aria-pressed="false">关闭</button></div>
+   <div class="set-row"><span>常驻底部按键提示<small>默认仅开局显示 30 秒，可在此切换常驻</small></span><button type="button" class="set-toggle" id="setTips" aria-pressed="false">30秒隐藏</button></div>
+   <div class="set-row"><span>全屏显示<small>快捷键 [Z]</small></span><button type="button" class="set-toggle" id="setFull" aria-pressed="false">切换</button></div>
   </div>
- </div>
- <div class="set-foot">
-  <button type="button" class="primary" id="setResume">继续游戏 [Esc]</button>
-  <button type="button" id="setGender">切换男女角色 [K]</button>
-  <button type="button" id="setReset">回校门重置车辆</button>
+  <div class="set-pane" data-spane="keys" hidden>
+   <div class="set-keys">
+    <div class="set-k"><span>移动 / 奔跑</span><kbd>WASD / Shift</kbd></div>
+    <div class="set-k"><span>跳跃 / 刹车</span><kbd>Space</kbd></div>
+    <div class="set-k"><span>骑车 / 进门 / 互动</span><kbd>E</kbd></div>
+    <div class="set-k"><span>路旁放车 / 快速下车</span><kbd>F / Q</kbd></div>
+    <div class="set-k"><span>2D / 3D 全屏地图</span><kbd>M / V</kbd></div>
+    <div class="set-k"><span>在线玩家（长按）</span><kbd>Tab</kbd></div>
+    <div class="set-k"><span>快捷聊天（回车发送）</span><kbd>Enter / /</kbd></div>
+    <div class="set-k"><span>任务栏 / 镜头回正</span><kbd>U / C</kbd></div>
+    <div class="set-k"><span>切换男女角色</span><kbd>K</kbd></div>
+    <div class="set-k"><span>日夜时段 / 下雨</span><kbd>T / Y</kbd></div>
+    <div class="set-k"><span>取景拍照 / 鼠标控制</span><kbd>P / X</kbd></div>
+    <div class="set-k"><span>全屏 / 显隐 / 设置</span><kbd>Z / H / Esc</kbd></div>
+   </div>
+  </div>
+  <div class="set-pane" data-spane="actions" hidden>
+   <div class="set-act-grid">
+    <button type="button" id="setGender"><span>切换男女角色</span><kbd>K</kbd></button>
+    <button type="button" id="setReset"><span>回到雕塑门并重置车辆</span><span>→</span></button>
+    <button type="button" id="setToMap"><span>打开 2D / 3D 校园地图</span><kbd>M</kbd></button>
+   </div>
+  </div>
  </div>
 </div></div>
 <script>__THREE__</script><script>
@@ -669,7 +701,7 @@ function setLoadP(p,stage,line){
 }
 async function loadGLB(){
  const lines=[
-  [0,'正在下载校园模型','推开二号门，风吹过星华公寓前的林荫道…'],
+  [0,'正在下载校园模型','推开雕塑门，风吹过星华公寓前的林荫道…'],
   [25,'正在下载校园模型','搬运图书馆、一食堂、体育馆与紫光桥…'],
   [52,'正在下载校园模型','给净月湖蓄水、把单车停在梧桐树下…']
  ];
@@ -1715,7 +1747,7 @@ function mountBike(explicit=false){
 }
 function reset(){invalidateRace7();chasingReset7();side7=false;$('follow7').textContent='侧面跟拍';if(inside5)leave5(true);clearHop();moving=0;
  Object.assign(p,{x:-73.624,z:-187.304,a:2.248});pushing=false;cycles.forEach((o,id)=>dockAt(id,o.home));choose(nearest());previousRide=-1;release();zoom=1;
- vel=step=turn=lean=orbit=mount=0;tilt=.097;headA=2.158;active=false;ride=false;first=true;updateMode();update5();tell('回到博硕路 · 二号门')
+ vel=step=turn=lean=orbit=mount=0;tilt=.097;headA=2.158;active=false;ride=false;first=true;updateMode();update5();tell('回到博硕路 · 雕塑门')
 }
 let period=0, rainOn=false,wet=0;
 const names=['晴昼','黄昏','夜晚'], weatherIcons=['sun','set','moon'];
@@ -1867,7 +1899,7 @@ let lit=clamp(n*1.48-.169+q*.288,0,1);
 }
 
 const stops=[
- ['博硕路 · 二号门（雕塑门）',-65.27,-197.68,2.889],
+ ['博硕路 · 雕塑门',-65.27,-197.68,2.889],
  ['旭日广场 · 大菜花',24,.12,-1.57],
  ['经管钟楼',-56,-10.37,-.88],
  ['净月图书馆',-336,.45,-1.566],
@@ -1986,7 +2018,7 @@ function bay(x,z,a,k,m){
 }
 // Slots are immutable pavement coordinates exported to the Blender build as bays.json.
 // Player map destinations and parking never share a source of truth.
-const racks=[{"name":"二号门外沿","road":104,"start":1,"x":-71.668,"z":-184.619,"dx":0.972224,"dz":-0.234054,"a":-0.236245,"n":5,"gap":1.47},{"name":"经管钟楼外","road":40,"start":0,"x":-106.988,"z":-19.524,"dx":-0.999997,"dz":-0.002616,"a":-3.138977,"n":5,"gap":1.47},{"name":"传媒门外","road":100,"start":0,"x":-85.412,"z":28.195,"dx":0.796162,"dz":-0.605083,"a":2.491722,"n":5,"gap":3.11},{"name":"图书馆东","road":21,"start":0,"x":-365.436,"z":16.974,"dx":-0.005805,"dz":0.999983,"a":1.576601,"n":4,"gap":1.47},{"name":"信息学院外","road":3,"start":6,"x":-242.252,"z":150.538,"dx":0.999987,"dz":-0.005016,"a":3.136576,"n":5,"gap":1.47},{"name":"综合楼前","road":3,"start":6,"x":-292.965,"z":164.033,"dx":0.999987,"dz":-0.005016,"a":-0.005017,"n":3,"gap":1.47},{"name":"一号门内","road":24,"start":2,"x":211.028,"z":-10.489,"dx":-0.987829,"dz":0.155543,"a":2.985415,"n":3,"gap":1.95},{"name":"音乐楼前","road":32,"start":0,"x":-8.295,"z":118.039,"dx":-0.99934,"dz":0.036323,"a":-0.036331,"n":3,"gap":1.47},{"name":"教学西路","road":41,"start":0,"x":-262.524,"z":-13.019,"dx":-0.99978,"dz":-0.020958,"a":0.020959,"n":3,"gap":1.47},{"name":"冬华公寓路旁","road":73,"start":0,"x":-439.965,"z":192.398,"dx":-0.010752,"dz":0.999942,"a":1.581549,"n":3,"gap":1.47},{"name":"体育馆北路","road":18,"start":1,"x":-265.407,"z":297.15,"dx":-0.999977,"dz":-0.006743,"a":-3.13485,"n":3,"gap":1.47},{"name":"东区南路","road":14,"start":0,"x":136.031,"z":299.758,"dx":-0.999954,"dz":-0.009558,"a":-3.132035,"n":3,"gap":1.47},{"name":"西区学生一舍","road":49,"start":0,"x":-741.981,"z":-155.997,"dx":-0.99998,"dz":0.006369,"a":-0.006369,"n":3,"gap":1.47},{"name":"南环路","road":75,"start":0,"x":-335.982,"z":251.926,"dx":-0.014924,"dz":0.999889,"a":1.585721,"n":3,"gap":1.47},{"name":"二食堂东侧","road":36,"start":0,"x":-356.658,"z":114.031,"dx":-0.005772,"dz":0.999983,"a":-1.565025,"n":3,"gap":1.47}],slots=[];
+const racks=[{"name":"雕塑门外沿","road":104,"start":1,"x":-71.668,"z":-184.619,"dx":0.972224,"dz":-0.234054,"a":-0.236245,"n":5,"gap":1.47},{"name":"经管钟楼外","road":40,"start":0,"x":-106.988,"z":-19.524,"dx":-0.999997,"dz":-0.002616,"a":-3.138977,"n":5,"gap":1.47},{"name":"传媒门外","road":100,"start":0,"x":-85.412,"z":28.195,"dx":0.796162,"dz":-0.605083,"a":2.491722,"n":5,"gap":3.11},{"name":"图书馆东","road":21,"start":0,"x":-365.436,"z":16.974,"dx":-0.005805,"dz":0.999983,"a":1.576601,"n":4,"gap":1.47},{"name":"信息学院外","road":3,"start":6,"x":-242.252,"z":150.538,"dx":0.999987,"dz":-0.005016,"a":3.136576,"n":5,"gap":1.47},{"name":"综合楼前","road":3,"start":6,"x":-292.965,"z":164.033,"dx":0.999987,"dz":-0.005016,"a":-0.005017,"n":3,"gap":1.47},{"name":"一号门内","road":24,"start":2,"x":211.028,"z":-10.489,"dx":-0.987829,"dz":0.155543,"a":2.985415,"n":3,"gap":1.95},{"name":"音乐楼前","road":32,"start":0,"x":-8.295,"z":118.039,"dx":-0.99934,"dz":0.036323,"a":-0.036331,"n":3,"gap":1.47},{"name":"教学西路","road":41,"start":0,"x":-262.524,"z":-13.019,"dx":-0.99978,"dz":-0.020958,"a":0.020959,"n":3,"gap":1.47},{"name":"冬华公寓路旁","road":73,"start":0,"x":-439.965,"z":192.398,"dx":-0.010752,"dz":0.999942,"a":1.581549,"n":3,"gap":1.47},{"name":"体育馆北路","road":18,"start":1,"x":-265.407,"z":297.15,"dx":-0.999977,"dz":-0.006743,"a":-3.13485,"n":3,"gap":1.47},{"name":"东区南路","road":14,"start":0,"x":136.031,"z":299.758,"dx":-0.999954,"dz":-0.009558,"a":-3.132035,"n":3,"gap":1.47},{"name":"西区学生一舍","road":49,"start":0,"x":-741.981,"z":-155.997,"dx":-0.99998,"dz":0.006369,"a":-0.006369,"n":3,"gap":1.47},{"name":"南环路","road":75,"start":0,"x":-335.982,"z":251.926,"dx":-0.014924,"dz":0.999889,"a":1.585721,"n":3,"gap":1.47},{"name":"二食堂东侧","road":36,"start":0,"x":-356.658,"z":114.031,"dx":-0.005772,"dz":0.999983,"a":-1.565025,"n":3,"gap":1.47}],slots=[];
 
 const touristCount=stops.length;
 function standPoint(i){
@@ -2196,7 +2228,7 @@ function originMap(){
  let x=p.x,z=p.z,h=hypot(x,z);
  if(x< -53&&x> -136&&z< -9&&z> -83)return '经管钟楼';
  if(h<67)return '旭日广场';
- if(z< -157&&abs(x+45)<45)return '博硕路 · 二号门';
+ if(z< -157&&abs(x+45)<45)return '博硕路 · 雕塑门';
  if(x>-72&&x<6&&z< -57)return '雕塑门 · 林荫路';
  if(x>65&&x<135&&abs(z)<25)return '紫光桥';
  if(x>195&&abs(z)<55)return '净月大街 · 一号门';
@@ -2259,7 +2291,7 @@ function watchWalk(){if(framing===4){leaveFrame();return}
  if(paused||skyMode)return;for(let w of walkers)w.update(reduce?0:clock);
  if(watch){leaveFrame();return}
  let nearestWalker=walkers.slice().sort((a,b)=>hypot(a.g.position.x-p.x,a.g.position.z-p.z)-hypot(b.g.position.x-p.x,b.g.position.z-p.z))[0];
- if(!nearestWalker||hypot(nearestWalker.g.position.x-p.x,nearestWalker.g.position.z-p.z)>48){tell('附近还没有同学 · 去二号门或旭日广场看看');return}
+ if(!nearestWalker||hypot(nearestWalker.g.position.x-p.x,nearestWalker.g.position.z-p.z)>48){tell('附近还没有同学 · 去雕塑门或旭日广场看看');return}
  watch=nearestWalker;frameTurn=framePitch=0;frameRange=1;framing=3;vel=turn=lean=moving=0;mount=+ride;release();
  $('hud').classList.add('postcard');$('view').setAttribute('aria-pressed','true');$('view').textContent='继续逛';tell(touch?'随行 · 拖动环绕，点继续逛退出':'随行 · 拖动环绕，滚轮拉近  N  退出',1.45)
 }
@@ -2367,7 +2399,7 @@ function renderActor(dt){
  pose(floor9);projected();
  chase7(x,z,view9,dt,m)
 }
-const gateName='博硕路 · 二号门';
+const gateName='博硕路 · 雕塑门';
 let guideMesh=scene.children.find(o=>o.name.includes('GuideLibrary'));
 function guideSwitch(){libraryGuide=!libraryGuide;setGuide();tell(libraryGuide?'导览名 · 字样与位置非实测':'按 17、18 正侧照片隐藏文字')}
 function setGuide(){if(guideMesh)guideMesh.visible=libraryGuide&&!skyMode&&hypot(p.x+410,p.z-2)<397;$('guide').hidden=!!inCourt(p.x,p.z)||hypot(p.x+410,p.z-2)>92||skyMode;$('guide').textContent=libraryGuide?'导览馆名 · 开　G':'照片视角 · 无字　G'}
@@ -2425,20 +2457,20 @@ function mapping(big=false){
  function pill(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 
  // Cozy twilight-sage RPG map base
- g.fillStyle=big?'#1c302e':'#2a413e';g.fillRect(0,0,W,H);
+ g.fillStyle=big?'#ebe6da':'#e6e1d5';g.fillRect(0,0,W,H);
  if(big){
-  g.strokeStyle='rgba(255,244,214,0.055)';g.lineWidth=1*dpr;
+  g.strokeStyle='rgba(120,112,96,0.14)';g.lineWidth=1*dpr;
   for(let gx=-1400;gx<=900;gx+=100){let sx=X(gx);if(sx>=0&&sx<=W){g.beginPath();g.moveTo(sx,0);g.lineTo(sx,H);g.stroke()}}
   for(let gz=-600;gz<=900;gz+=100){let sz=Z(gz);if(sz>=0&&sz<=H){g.beginPath();g.moveTo(0,sz);g.lineTo(W,sz);g.stroke()}}
  }
- poly(site.osp,big?'#4a705e':'#567e6a','rgba(195,224,196,0.28)',(big?2:1.6)*dpr);
- for(let a of site.wet){poly(a,'#2d7a92','rgba(148,225,242,0.35)',(big?1.8:1.4)*dpr)}
+ poly(site.osp,big?'#dce5d2':'#d7e2cc','rgba(148,166,136,0.55)',(big?2:1.6)*dpr);
+ for(let a of site.wet){poly(a,'#7bbad6','rgba(196,232,248,0.75)',(big?2:1.4)*dpr)}
  // Road casing + sandstone surface
- for(let t of site.roads)line(t.q,t.w+(big?4.4:4.6),'rgba(20,36,34,0.45)');
- for(let t of site.roads)line(t.q,t.w+(big?1.6:2.6),t.kind=='walk'?'#d8ceb2':'#efe5cb');
+ for(let t of site.roads)line(t.q,t.w+(big?4.4:4.6),'rgba(165,156,140,0.65)');
+ for(let t of site.roads)line(t.q,t.w+(big?1.6:2.6),t.kind=='walk'?'#f3eee2':'#ffffff');
  for(let [x,z,r,h,a] of site.tracks){
   let l=[[x-.5*sin(a)*h,z-.5*cos(a)*h],[x+.5*sin(a)*h,z+.5*cos(a)*h]];
-  line(l,r*2+3,'rgba(24,42,39,0.35)');line(l,r*2,'#c76b4c');line(l,r*2-18,'#458a68');
+  line(l,r*2+3,'rgba(120,104,88,0.28)');line(l,r*2,'#d47a5b');line(l,r*2-18,'#79b38c');
  }
  for(let [x,z,w,d,a] of site.courts)poly([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([u,v])=>[x+u*cos(a)+v*sin(a),z+v*cos(a)-u*sin(a)]),'#c9916d','rgba(255,244,214,0.3)',1.1*dpr);
  disk(0,0,58,'#5d8d59');disk(0,0,24,'#ebd9b6');disk(0,0,6,'#9b8e7c');
@@ -2447,11 +2479,11 @@ function mapping(big=false){
 
  // 3D drop-shadowed building footprints
  g.save();g.translate((big?3.5:2)*dpr,(big?5.5:3)*dpr);
- for(let a of site.buildings)if(a.id!==81)poly(a.p,'rgba(12,24,22,0.44)');
- for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'rgba(12,24,22,0.44)');
+ for(let a of site.buildings)if(a.id!==81)poly(a.p,'rgba(90,78,66,0.22)');
+ for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'rgba(90,78,66,0.22)');
  g.restore();
- for(let a of site.buildings)if(a.id!==81)poly(a.p,'#c87252','rgba(255,236,204,0.22)',(big?1:.7)*dpr);
- for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'#b55b40','rgba(255,236,204,0.26)',(big?1:.7)*dpr);
+ for(let a of site.buildings)if(a.id!==81)poly(a.p,'#d68366','rgba(255,250,242,0.55)',(big?1.1:.7)*dpr);
+ for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'#c46a4e','rgba(255,250,242,0.55)',(big?1.1:.7)*dpr);
  for(let a of site.hard)poly(a,'#8c553b');
  for(let d of ways.doors){disk(d.x,d.z,big?6.2:4.3,'#fff7d6');disk(d.x,d.z,big?4:3.0,'#179886')}
 
@@ -2511,13 +2543,13 @@ function mapping(big=false){
    const tw=g.measureText(t).width,bw=tw+24*dpr,bh=(hov?28:25)*dpr,bx=sx-bw/2,by=sy-bh/2;
    planPinBoxes.push({x:bx,y:by,w:bw,h:bh,idx,name:t,stop:si,lx,ly});
    g.save();
-   g.shadowColor='rgba(10,22,20,0.45)';g.shadowBlur=(hov?14:7)*dpr;g.shadowOffsetY=2*dpr;
+   g.shadowColor='rgba(30,35,45,0.16)';g.shadowBlur=(hov?14:6)*dpr;g.shadowOffsetY=2*dpr;
    pill(bx,by,bw,bh,bh/2);
-   g.fillStyle=hov?'#24594c':'rgba(17,39,36,0.9)';g.fill();
+   g.fillStyle=hov?'#232a36':'rgba(255,254,250,0.94)';g.fill();
    g.shadowColor='transparent';
-   g.strokeStyle=hov?'#ffe8a3':'rgba(232,201,122,0.55)';g.lineWidth=(hov?2.2:1.3)*dpr;g.stroke();
-   g.beginPath();g.arc(bx+10*dpr,sy,(hov?3.3:2.6)*dpr,0,tau);g.fillStyle=hov?'#ffe8a3':'#d8bc76';g.fill();
-   g.fillStyle=hov?'#ffffff':'#fff6dc';g.fillText(t,sx+4*dpr,sy+.5*dpr);
+   g.strokeStyle=hov?'#c58429':'rgba(181,122,42,0.5)';g.lineWidth=(hov?2.2:1.2)*dpr;g.stroke();
+   g.beginPath();g.arc(bx+10*dpr,sy,(hov?3.3:2.6)*dpr,0,tau);g.fillStyle=hov?'#f4c96b':'#c58429';g.fill();
+   g.fillStyle=hov?'#ffffff':'#1e232b';g.fillText(t,sx+4*dpr,sy+.5*dpr);
    g.restore();
   }
   if(planCursor&&!planHover&&!planView.drag){
@@ -2528,13 +2560,13 @@ function mapping(big=false){
   }
   // Soft edge vignette
   const vig=g.createRadialGradient(W/2,H/2,min(W,H)*.36,W/2,H/2,max(W,H)*.66);
-  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(10,20,19,0.42)');
+  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(72,66,54,0.12)');
   g.fillStyle=vig;g.fillRect(0,0,W,H);
   // Compass rose (top-right below controls)
   const cr=28*dpr;
-  g.save();g.translate(W-44*dpr,98*dpr);g.beginPath();g.arc(0,0,cr,0,tau);g.fillStyle='rgba(15,34,33,0.8)';g.fill();g.strokeStyle='rgba(232,201,122,0.45)';g.lineWidth=1.5*dpr;g.stroke();
-  g.rotate(.4653);g.fillStyle='#e8c97a';g.beginPath();g.moveTo(0,-17*dpr);g.lineTo(6*dpr,8*dpr);g.lineTo(0,3*dpr);g.lineTo(-6*dpr,8*dpr);g.closePath();g.fill();
-  g.fillStyle='#ffefc7';g.font='700 '+Math.round(11*dpr)+'px Georgia,serif';g.fillText('N',0,-21*dpr);g.restore();
+  g.save();g.translate(W-44*dpr,98*dpr);g.beginPath();g.arc(0,0,cr,0,tau);g.fillStyle='rgba(252,250,246,0.92)';g.fill();g.strokeStyle='rgba(30,35,43,0.16)';g.lineWidth=1.5*dpr;g.stroke();
+  g.rotate(.4653);g.fillStyle='#c58429';g.beginPath();g.moveTo(0,-16*dpr);g.lineTo(5.5*dpr,8*dpr);g.lineTo(0,3*dpr);g.lineTo(-5.5*dpr,8*dpr);g.closePath();g.fill();
+  g.fillStyle='#1e232b';g.font='700 '+Math.round(11*dpr)+'px Georgia,serif';g.fillText('N',0,-20*dpr);g.restore();
  }
 }
 function jumpXY(wx,wz,label){
@@ -2652,8 +2684,8 @@ function jumpXY(wx,wz,label){
   planView.scale=newS;
   mapping(true);
  },{passive:false});
- $('mapIn').onclick=()=>{planView.scale=clamp(planView.scale*1.35,planView.base*.65,planView.base*5);mapping(true)};
- $('mapOut').onclick=()=>{planView.scale=clamp(planView.scale/1.35,planView.base*.65,planView.base*5);mapping(true)};
+ $('mapIn').onclick=()=>{if(mapIs3D){topZoom(1.35);return}planView.scale=clamp(planView.scale*1.35,planView.base*.65,planView.base*5);mapping(true)};
+ $('mapOut').onclick=()=>{if(mapIs3D){topZoom(.74);return}planView.scale=clamp(planView.scale/1.35,planView.base*.65,planView.base*5);mapping(true)};
  $('mapMe').onclick=()=>{let m=inside5?anchor5:p;planView.x=m.x;planView.z=m.z;planView.scale=max(planView.scale,planView.base*1.8);mapping(true)};
  addEventListener('resize',()=>{if(!$('sheet').hidden)mapping(true)});
  if(touch&&hintEl)hintEl.textContent='单指拖动 · 双指缩放 · 点按地标或空地传送';
@@ -2670,12 +2702,37 @@ function pauseUI(b){
  release();paused=b;
  for(const id of ['hud','scene'])$(id).toggleAttribute('inert',b)
 }
+let mapIs3D=false;
+function setMapDim(is3d){
+ mapIs3D=!!is3d&&!inside5;
+ $('mapMode2D').setAttribute('aria-pressed',String(!mapIs3D));
+ $('mapMode3D').setAttribute('aria-pressed',String(mapIs3D));
+ $('sheet').classList.toggle('mode-3d',mapIs3D);
+ $('mapClay').hidden=!mapIs3D;
+ $('mapMe').hidden=mapIs3D;
+ if($('planHint'))$('planHint').textContent=mapIs3D?'3D 俯瞰 · 拖动旋转 · 滚轮缩放 · 点顶部 2D 返回平面地图':(touch?'单指拖动 · 双指缩放 · 点按地标或空地传送':'拖动平移 · 滚轮缩放 · 点击地标/同伴/空地即可传送');
+ if(mapIs3D){
+  $('scene').removeAttribute('inert');
+  paused=false;
+  if(!skyMode)bird(true);
+  $('survey').hidden=true;
+ }else{
+  if(skyMode)bird(false);
+  if(!$('sheet').hidden){paused=true;$('scene').setAttribute('inert','');fitPlanCanvas(true);mapping(true)}
+ }
+}
+$('mapMode2D').onclick=()=>setMapDim(false);
+$('mapMode3D').onclick=()=>{if(inside5){tell('室外才可切换 3D 俯瞰');return}setMapDim(true)};
+$('mapClay').onclick=()=>{if(skyMode){whiteMode=!whiteMode;paint();$('mapClay').textContent=whiteMode?'彩色':'白模';$('mapClay').setAttribute('aria-pressed',String(whiteMode))}};
 function setSheetTab(tab='map'){
+ if(tab!=='map'&&mapIs3D)setMapDim(false);
  for(const btn of document.querySelectorAll('.sheet-tabs button'))btn.setAttribute('aria-selected',String(btn.dataset.tab===tab));
  for(const pane of document.querySelectorAll('.tab-pane'))pane.hidden=pane.dataset.pane!==tab;
  $('sheet').classList.toggle('sub-open',tab!=='map');
- for(const id of ['mapIn','mapOut','mapMe'])if($(id))$(id).hidden=tab!=='map';
- if(tab==='map'){fitPlanCanvas(true);mapping(true)}
+ if($('mapDimSw'))$('mapDimSw').hidden=tab!=='map';
+ for(const id of ['mapIn','mapOut','mapMe'])if($(id))$(id).hidden=tab!=='map'||(id==='mapMe'&&mapIs3D);
+ if($('mapClay'))$('mapClay').hidden=tab!=='map'||!mapIs3D;
+ if(tab==='map'&&!mapIs3D){fitPlanCanvas(true);mapping(true)}
 }
 for(const btn of document.querySelectorAll('.sheet-tabs button'))btn.onclick=()=>setSheetTab(btn.dataset.tab);
 function renderTabBoard(){
@@ -2689,13 +2746,14 @@ function renderTabBoard(){
   const st=m.mode===2?'骑行中':m.mode===3?'推车中':'步行';
   html+='<div class="tb-row"><div><b>'+nm.replace(/[<>&]/g,'')+'</b><small>'+id+' · '+dist+'m</small></div><span class="tb-tag">'+st+'</span></div>';
  }
- if(!room.others.size)html+='<div class="tb-row" style="justify-content:center;color:#9ab8b0">附近暂无其他同游同学，发邀请码约在二号门见吧</div>';
+ if(!room.others.size)html+='<div class="tb-row" style="justify-content:center;color:#9ab8b0">附近暂无其他同游同学，发邀请码约在雕塑门见吧</div>';
  list.innerHTML=html;
 }
 function page(b,tab='map'){
  if(!$('card5').hidden)return;
  if(framing)leaveFrame();
  $('tabBoard').hidden=true;
+ if(!b&&mapIs3D)setMapDim(false);
  if(b&&!$('settingsModal').hidden){$('settingsModal').hidden=true;if($('navSet'))$('navSet').setAttribute('aria-pressed','false')}
  const sheet=$('sheet');
  if(!b&&!sheet.hidden&&sheet.contains(document.activeElement))document.activeElement.blur();
@@ -2749,8 +2807,20 @@ $('setTips').onclick=()=>{tipsAlways=!tipsAlways;try{localStorage.setItem('jingy
 $('setMouse').onclick=()=>{const next=!mouseLookPref;if(next){openSettings(false);setMouseLookPref(true)}else{setMouseLookPref(false)}};
 $('setInvert').onclick=()=>{$('invert7').click();syncSettingsUI()};
 $('setFull').onclick=()=>{wideScreen7();setTimeout(syncSettingsUI,120)};
+const setTabNames={general:'画面与声音',keys:'按键映射',actions:'角色与操作'};
+for(const b of document.querySelectorAll('.set-nav [data-stab]'))b.onclick=()=>{
+ const k=b.dataset.stab;
+ for(const x of document.querySelectorAll('.set-nav [data-stab]'))x.setAttribute('aria-selected',String(x===b));
+ for(const p of document.querySelectorAll('.set-pane'))p.hidden=p.dataset.spane!==k;
+ if($('setTitle'))$('setTitle').textContent=setTabNames[k]||'游戏设置';
+};
 $('setGender').onclick=()=>{pick9(hero7.j===8?9:8);openSettings(false)};
 $('setReset').onclick=()=>{reset();openSettings(false)};
+$('setToMap').onclick=()=>{openSettings(false);page(true,'map')};
+$('setExit').onclick=async()=>{
+ try{await fetch('/leave',{method:'POST'})}catch{}
+ location.replace('/');
+};
 if($('navQuest'))$('navQuest').onclick=()=>page(true,'quests');
 if($('navCenter'))$('navCenter').onclick=()=>recenter7();
 if($('navFull'))$('navFull').onclick=()=>wideScreen7();
@@ -2823,7 +2893,8 @@ addEventListener('keydown',e=>{
   return
  }
  if(!$('sheet').hidden){
-  if(e.code==='KeyM'||e.code==='Escape'){e.preventDefault();if(!e.repeat)page(false)}
+  if(e.code==='KeyM'||e.code==='Escape'||(mapIs3D&&e.code==='KeyV')){e.preventDefault();if(!e.repeat)page(false);return}
+  if(mapIs3D&&!e.repeat){if(e.code==='KeyC')$('mapClay').click();if(e.code==='KeyT'){dayToggle();skyDirty=true}if(e.code==='KeyY'){rainToggle();skyDirty=true}}
   if(e.code==='Tab'){
    const links=$('sheet').querySelectorAll('button:not([disabled]),select:not([disabled])'),start=links[0],end=links[links.length-1];
    if(e.shiftKey&&document.activeElement===start){e.preventDefault();end.focus()}
@@ -2842,8 +2913,8 @@ addEventListener('keydown',e=>{
  if(framing&&e.code==='Escape'){leaveFrame();return}
  if(framing&&!(e.code==='KeyK'&&framing<3&&!watch)&&!['KeyG','KeyL','KeyN','KeyP','KeyT','KeyY','KeyH'].includes(e.code))leaveFrame();
 
- if(e.code==='KeyV'&&!e.repeat){bird(!skyMode);return}
- if(skyMode){if(e.code==='Escape')bird(false);if(e.code==='KeyC'&&!e.repeat)$('clay').click();if(e.code==='KeyT'&&!e.repeat){dayToggle();skyDirty=true}if(e.code==='KeyY'&&!e.repeat){rainToggle();skyDirty=true}return}
+ if(e.code==='KeyV'&&!e.repeat){if(mapIs3D){page(false)}else if(!inside5){page(true,'map');setMapDim(true)}return}
+ if(skyMode){if(e.code==='Escape'||e.code==='KeyM'){page(false);return}if(e.code==='KeyC'&&!e.repeat)$('mapClay').click();if(e.code==='KeyT'&&!e.repeat){dayToggle();skyDirty=true}if(e.code==='KeyY'&&!e.repeat){rainToggle();skyDirty=true}return}
  if(e.code==='Escape'){if($('hud').classList.contains('clean'))clean();else openSettings(true);return}
  if(e.code==='KeyM'&&!e.repeat){page(!paused,'map');return}
  if(paused)return;
