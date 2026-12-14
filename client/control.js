@@ -1,12 +1,28 @@
 // Third person: camera owns the viewing azimuth, not the walking rig.
-const chase={boom:0,area:-1,lastX:Infinity,lastZ:Infinity,manual:-1,center:false,pedal:false,hold:null,invertY:false};
+const chase={boom:0,area:-1,lastX:Infinity,lastZ:Infinity,manual:-1,center:false,lock:false,pedal:false,hold:null,invertY:false};
+try{chase.lock=localStorage.getItem('jingyue-camlock')==='1'}catch{}
 let footX7=0,footZ7=0;
 function lensYaw7(){return headA-(side7&&!ride&&!pushing?1.43:0)}
+function syncLockUI7(){
+ const b=$('navCenter'),c=$('center7');
+ if(b){b.setAttribute('aria-pressed',String(chase.lock));b.title=(chase.lock?'视野锁定：已开启 · 点击关闭':'视野锁定：关闭 · 点击开启')+' [C]'}
+ if(c){c.setAttribute('aria-pressed',String(chase.lock));c.textContent=chase.lock?'已锁视野':'锁视野'}
+ if(typeof syncSettingsUI==='function')syncSettingsUI();
+}
+function setViewLock7(on,quiet=false){
+ chase.lock=!!on;
+ try{localStorage.setItem('jingyue-camlock',chase.lock?'1':'0')}catch{}
+ if(chase.lock){
+  if(framing)leaveFrame();
+  if(skyMode)bird(false);
+  side7=false;syncFollow7();$('follow7').textContent='侧面跟拍';
+  chasingReset7();chase.center=true;tilt=.094;
+ }
+ syncLockUI7();
+ if(!quiet)tell(chase.lock?'视野锁定 · 开启（镜头跟随前进方向）':'视野锁定 · 关闭（自由视角）',1.8);
+}
 function recenter7(){
- if(framing){leaveFrame()}
- if(skyMode){bird(false)}
- side7=false;syncFollow7();$('follow7').textContent='侧面跟拍';
- chasingReset7();chase.center=true;tilt=.094;
+ setViewLock7(!chase.lock);
 }
 function chasingReset7(){
  chase.manual=-1;chase.center=false;chase.boom=0;chase.area=-1;
@@ -153,6 +169,19 @@ function drive(dt){
   let rat=(min(1.86,1.16+.34*abs(vel))/(1+.0031*vel*vel))*band7(.035,1.06,abs(vel));
   p.a+=turn*rat*dt*(vel<-.02?-1:1);
   ds=vel*dt;dx=sin(p.a)*ds;dz=-cos(p.a)*ds;
+ }else if(chase.lock){
+  if(abs(vel)<.001){footX7=footZ7=0}
+  const turnRate=pushing?1.95:2.35;
+  if(abs(vx)>.04){p.a=angle(p.a+vx*turnRate*dt)}
+  const speed=pushing?1.486:fast?5.1:1.943;
+  const fwd=vy>=0?vy:vy*.65;
+  let targetX=sin(p.a)*fwd*speed,targetZ=-cos(p.a)*fwd*speed;
+  let sx=targetX-footX7,sz=targetZ-footZ7,rate=(hop?2.17:!(vx||vy)?9.05:11.6)*dt;
+  let f=min(1,rate/max(.000001,hypot(sx,sz)));
+  footX7+=sx*f;footZ7+=sz*f;
+  vel=hypot(footX7,footZ7);
+  turn=smooth(turn,clamp(vx,-1,1),14,dt);
+  dx=footX7*dt;dz=footZ7*dt;ds=vel*dt*(fwd<0?-1:1);
  }else{
   if(abs(vel)<.001){footX7=footZ7=0}
   const a=lensYaw7(),w=max(1,hypot(vx,vy)),speed=(pushing?1.486:fast?5.1:1.943)/w;
@@ -198,7 +227,11 @@ function drive(dt){
  lean=smooth(lean,steerTilt,8.55,dt);moving=smooth(moving,min(abs(vel)*.885,1),11.46,dt);
  mount=reduce?+ride:smooth(mount,+ride,12.75,dt);
  if(!ride)stride7(dt,dl,ds);else for(let l of legs)l.lock=null;
- if(chase.center&&!drag){
+ if(chase.lock&&!drag){
+  let d=angle(p.a-headA);
+  headA+=d*(1-Math.exp(-14*dt));
+  if(abs(d)<.002){headA=p.a;chase.center=false}
+ }else if(chase.center&&!drag){
   let d=angle(p.a-headA);
   headA+=d*(1-Math.exp(-14.7*dt));if(abs(d)<.003){headA=p.a;chase.center=false}
  }else if(ride&&!drag&&vel>.35&&clock>=chase.manual){
