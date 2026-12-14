@@ -13,9 +13,10 @@ function chasingReset7(){
 }
 function defaultFov7(){return cam.aspect<.76?67:cam.aspect>1.5?54:58}
 function viewLock7(){
- let b=$('wide7'),full=!!document.fullscreenElement;
- b.textContent=full?'退出全屏':innerWidth>innerHeight?'全屏':'横屏';
- b.setAttribute('aria-pressed',String(full))
+ let b=$('wide7'),n=$('navFull'),full=!!document.fullscreenElement;
+ const txt=full?'退出全屏':innerWidth>innerHeight?'全屏':'横屏';
+ if(b){b.textContent=txt;b.setAttribute('aria-pressed',String(full))}
+ if(n){n.setAttribute('aria-pressed',String(full));n.title=txt+' [Z]'}
 }
 async function wideScreen7(){
  if(document.fullscreenElement){
