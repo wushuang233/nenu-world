@@ -214,7 +214,7 @@ function openCourtyard(){
  };
  mute.onclick=()=>{quiet=!quiet;mute.textContent=quiet?'接收消息':'静音';mute.setAttribute('aria-pressed',String(quiet));line(quiet?'已暂停接收其他人的文字。':'已恢复接收消息。',false,'sys')};
  $('collapse').onclick=()=>visible(false);
- $('exitRoom').onclick=async()=>{
+ if($('exitRoom'))$('exitRoom').onclick=async()=>{
   try{const r=await fetch('/leave',{method:'POST'});if(r.ok){alive=false;location.replace('/');return}}catch{}
   line('退出未成功，请在网络恢复后再试。',false,'sys')
  };
