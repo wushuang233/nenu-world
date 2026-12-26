@@ -689,8 +689,9 @@ function h1(x,v){
  for(let i=1;i<v.length;i++)if(x<v[i][0])return lerp(v[i-1][1],v[i][1],(x-v[i-1][0])/(v[i][0]-v[i-1][0]));
  return v.at(-1)[1]
 }
+var _hdRefY=-4.68;
 function grade(x,z){
- if(typeof hdWorld!=='undefined'&&hdWorld.ready)return hdGround.heightAt(x,z,typeof p!=='undefined'?(p._y??0):0);
+ if(typeof hdWorld!=='undefined'&&hdWorld.ready)return hdGround.heightAt(x,z,_hdRefY);
  return h1(x,terrain.x)+h1(z,terrain.z)
 }
 __DESKTOP_WORLD__
@@ -1415,7 +1416,7 @@ for(const o of scene.children){
 function tiltAt(x,z,a){return atan2(streetY(x+.54*sin(a),z-.54*cos(a))-streetY(x-.54*sin(a),z+.54*cos(a)),1.08)}
 function streetY(X,Z){
  if(inside5)return inside5.floor(X,Z);
- if(hdWorld.ready)return hdGround.heightAt(X,Z,typeof p!=='undefined'?(p._y??0):0);
+ if(hdWorld.ready)return hdGround.heightAt(X,Z,_hdRefY);
  let h=max(steps(X,Z)||-.019,hallHeight(X,Z));
  if((X< -431&&Z>87||Z>298)&&X< -50)h=max(h,courtY9(X,Z));
  if(X< -700||Z>348){
@@ -1683,7 +1684,7 @@ function free(x,z,r=.33,cam=false){
  return freeOutside(x,z,r,cam,ride||pushing)
 }
 function freeOutside(x,z,r,cam,withBike){
- if(hdWorld.ready)return hdGround.freeWeb(x,z,r,cam,typeof p!=='undefined'?(p._y??hdGround.heightAt(x,z,0)):0);
+ if(hdWorld.ready)return hdGround.freeWeb(x,z,r,cam,_hdRefY);
  if(!cam&&!inside(x,z,base))return false;
  if(!cam&&withBike&&stairZone(x,z))return false;
  let bins=qCells.get(bucket(x,z));
@@ -1754,7 +1755,7 @@ function mountBike(explicit=false){
  vel=0;turn=0;orbit=0;changed=clock;updateMode()
 }
 function reset(){invalidateRace7();chasingReset7();side7=false;$('follow7').textContent='侧面跟拍';if(inside5)leave5(true);clearHop();moving=0;
- Object.assign(p,{x:36.0,z:-172.0,a:2.95,_y:-4.68});pushing=false;cycles.forEach((o,id)=>dockAt(id,o.home));choose(nearest());previousRide=-1;release();zoom=zoomTarget=1;
+ Object.assign(p,{x:36.0,z:-172.0,a:2.95,_y:-4.68});_hdRefY=-4.68;pushing=false;cycles.forEach((o,id)=>dockAt(id,o.home));choose(nearest());previousRide=-1;release();zoom=zoomTarget=1;
  vel=step=turn=lean=orbit=mount=0;tilt=.055;headA=2.95;active=false;ride=false;first=true;updateMode();update5();tell('回到博硕路 · 雕塑门')
 }
 let period=1, rainOn=false,wet=0;
@@ -2433,7 +2434,7 @@ function renderActor(dt){
  let x=lerp(ride?fromWalk.x:p.x,park.x,m),z=lerp(ride?fromWalk.z:p.z,park.z,m),y=.056*sin(m*PI);
  detail7(hero7,lightMode&&framing!==2);
  let [floor9,view9]=chassis9(x,z,dt,m);
- p._y=floor9;
+ _hdRefY=p._y=floor9;
  avatar.position.set(x,y+floor9+.0012+hop,z);avatar.rotation.set(tiltAt(x,z,p.a)*m,-p.a,lean*m,'YXZ');
  bike.position.set(park.x,streetY(park.x,park.z)+(ride||pushing?-.009:.025),park.z);bike.rotation.set(tiltAt(park.x,park.z,park.a),-park.a,ride?lean:pushing?0:.051,'YXZ');fork.rotation.y=ride?-turn*.48:.11;
  personShade.material.opacity=.985-.88*hop;personShade.position.set(x,streetY(x,z)+.034,z);personShade.rotation.z=-p.a;
@@ -2621,7 +2622,7 @@ function jumpXY(wx,wz,label){
  if(inside5)leave5(true);
  side7=false;$('follow7').textContent='侧面跟拍';
  invalidateRace7();chasingReset7();clearHop();let was=vehicleEnd();
- Object.assign(p,{x:tx,z:tz,a:p.a,_y:ty});headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=false;
+ Object.assign(p,{x:tx,z:tz,a:p.a,_y:ty});_hdRefY=ty;headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=false;
  choose(nearest());updateMode();tilt=.038;zoom=zoomTarget=1;update5();
  let nearName=label;
  if(!nearName){let best=1e9;for(const [lx,ly,nm] of planPins){const d=hypot(tx-lx,tz-ly);if(d<best){best=d;nearName=nm+'附近'}}}
@@ -2927,7 +2928,7 @@ function jump(i){
  const name=stops[i][0];
  if(inside5)leave5(true);
  side7=false;$('follow7').textContent='侧面跟拍';
- invalidateRace7();chasingReset7();clearHop();let was=vehicleEnd();Object.assign(p,spot);headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=i===0;choose(nearest());updateMode();tilt=i===18?-.159:i===20?-.061:i===2?-.24:i===3?-.087:i===5?-.16:i===1?-.069:.038;zoom=zoomTarget=1;if(i===55||i===56)tilt=-.19;else if(i===41)tilt=-.15;else if(i===42)tilt=-.24;else if(i===46)tilt=.106;else if(i>=51&&i<=54)tilt=-.089;update5();tell(was?'车已归还原位 · '+name:name,1.8);return true
+ invalidateRace7();chasingReset7();clearHop();let was=vehicleEnd();Object.assign(p,spot);if(spot._y!==undefined)_hdRefY=spot._y;headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=i===0;choose(nearest());updateMode();tilt=i===18?-.159:i===20?-.061:i===2?-.24:i===3?-.087:i===5?-.16:i===1?-.069:.038;zoom=zoomTarget=1;if(i===55||i===56)tilt=-.19;else if(i===41)tilt=-.15;else if(i===42)tilt=-.24;else if(i===46)tilt=.106;else if(i>=51&&i<=54)tilt=-.089;update5();tell(was?'车已归还原位 · '+name:name,1.8);return true
 
 }
 $('travel').onclick=()=>jump($('dest').selectedIndex);
