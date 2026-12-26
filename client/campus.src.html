@@ -583,7 +583,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <div id="survey" hidden><button class="zoom" id="zout" aria-label="缩小">−</button><button class="zoom" id="zin" aria-label="放大">+</button><button id="clay">白模</button><button id="return">回到地面</button></div>
 <div id="mapcredit">© OpenStreetMap contributors　·　ODbL 1.0</div>
 <div id="toast"></div></div>
-<div id="splash"><svg class="sp-leaf" viewBox="0 0 36 36" fill="none" stroke="#b57a2a" stroke-width="1.7" stroke-linejoin="round"><path d="M18 34Q17 26 9 19T4 4Q10 1 18 7Q24 1 32 4Q34 11 27 19T18 34Z M18 32V7m0 16L7 7m11 16L29 7M18 16l-5-9m5 9l5-9"/></svg><b>重回东师</b><span id="msg">推开雕塑门，风吹过星华公寓前的林荫道…</span><div class="sp-wrap"><div class="sp-track"><div class="sp-fill" id="spbar"></div></div><div class="sp-meta"><em id="spstage" style="font-style:normal">正在连接校园</em><strong class="sp-pct" id="sppct">0%</strong></div></div><div class="sp-tip">首次加载约 2.9 MB，之后再次进入秒开<br>WASD 漫步 · Shift 奔跑 · M 看地图 · K 换角色</div></div>
+<div id="splash"><svg class="sp-leaf" viewBox="0 0 36 36" fill="none" stroke="#b57a2a" stroke-width="1.7" stroke-linejoin="round"><path d="M18 34Q17 26 9 19T4 4Q10 1 18 7Q24 1 32 4Q34 11 27 19T18 34Z M18 32V7m0 16L7 7m11 16L29 7M18 16l-5-9m5 9l5-9"/></svg><b>重回东师</b><span id="msg">推开雕塑门，晚风吹过净月林荫道…</span><div class="sp-wrap"><div class="sp-track"><div class="sp-fill" id="spbar"></div></div><div class="sp-meta"><em id="spstage" style="font-style:normal">正在连接高清校园</em><strong class="sp-pct" id="sppct">0%</strong></div></div><div class="sp-tip">高清光影版 · 首次加载约 __HD_TOTAL_MB__ MB，之后再次进入秒开<br>WASD 漫步 · Shift 奔跑 · M 看地图 · T 切换日夜 · K 换角色</div></div>
 <div id="card5" role="dialog" aria-modal="true" aria-labelledby="cardTitle" hidden><article>
 <small id="cardPlace"></small><h2 id="cardTitle"></h2><p id="cardStory"></p><div id="stamp5"></div>
 <button id="fold">收好，继续走</button></article></div>
@@ -597,7 +597,7 @@ body:not(.touch) #hud.room5:has(#taskHUD7:not([hidden])) #toast{top:calc(var(--t
 <div class="tab-pane" data-pane="map">
  <div class="map-bottom">
   <div class="map-status-row"><div id="planLegend"><span><i style="background:#3da9fc;box-shadow:0 0 6px #3da9fc"></i>我</span><span><i style="background:#ff8566;box-shadow:0 0 6px #ff8566"></i>同伴</span><span><i style="background:#ffd044"></i>单车</span><span><i style="background:#e8bb62"></i>挑战</span></div></div>
-  <div id="quick" class="map-quick"><button data-stop="41">进图书馆</button><button data-stop="42">去一食堂</button><button data-stop="55">去二食堂</button><button data-stop="56">去体育馆</button><button data-stop="6">紫光桥</button><button data-stop="51">星华</button><button data-stop="52">日华</button><button data-stop="53">月华</button><button data-stop="54">春华</button><button data-stop="43">书香小径</button><button data-stop="44">西场外沿</button><button data-stop="45">东区跑道</button><button data-stop="50">看台前排</button><button data-stop="57">足球门</button><button data-stop="58">篮球架</button></div>
+  <div id="quick" class="map-quick"><button data-stop="3">进图书馆</button><button data-stop="13">去一食堂</button><button data-stop="14">去二食堂</button><button data-stop="9">去体育馆</button><button data-stop="1">旭日广场</button><button data-stop="2">经管钟楼</button><button data-stop="6">紫光桥</button><button data-stop="20">曲水映馆</button><button data-stop="21">经管树庭</button><button data-stop="23">教学楼石廊</button><button data-stop="22">政法学院</button><button data-stop="12">西区运动场</button><button data-stop="10">东区运动场</button><button data-stop="15">公寓区</button><button data-stop="5">一号门</button></div>
  </div>
 </div>
 
@@ -689,7 +689,11 @@ function h1(x,v){
  for(let i=1;i<v.length;i++)if(x<v[i][0])return lerp(v[i-1][1],v[i][1],(x-v[i-1][0])/(v[i][0]-v[i-1][0]));
  return v.at(-1)[1]
 }
-function grade(x,z){return h1(x,terrain.x)+h1(z,terrain.z)}
+function grade(x,z){
+ if(typeof hdWorld!=='undefined'&&hdWorld.ready)return hdGround.heightAt(x,z,typeof p!=='undefined'?(p._y??0):0);
+ return h1(x,terrain.x)+h1(z,terrain.z)
+}
+__DESKTOP_WORLD__
 
 let libraryGuide=true;
 const GLB_URL='__GLB_URL__',GLB_BYTES=__GLB_BYTES__;
@@ -712,33 +716,9 @@ function setLoadP(p,stage,line){
  if(tip&&line)tip.textContent=line;
 }
 async function loadGLB(){
- const lines=[
-  [0,'正在下载校园资源','推开雕塑门，风吹过星华公寓前的林荫道…'],
-  [25,'正在下载校园资源','搬运图书馆、一食堂、体育馆与紫光桥…'],
-  [50,'正在下载校园资源','给净月湖蓄水、把单车停在梧桐树下…']
- ];
- setLoadP(14,'正在连接校园 0.4 / 2.9 MB',lines[0][2]);
  const r=await fetch(GLB_URL,{cache:'force-cache'});
  if(!r.ok)throw Error('GLB '+r.status);
- let d;
- if(r.body&&r.body.getReader){
-  const rd=r.body.getReader(),chunks=[];let got=0;
-  for(;;){
-   const {done,value}=await rd.read();
-   if(done)break;
-   chunks.push(value);got+=value.byteLength;
-   const ratio=Math.min(1,got/GLB_BYTES),p=14+ratio*58;
-   let cur=lines[0];for(const it of lines)if(p>=it[0])cur=it;
-   setLoadP(p,'下载资源 '+(0.4+ratio*2.5).toFixed(1)+' / 2.9 MB',cur[2]);
-  }
-  const buf=new Uint8Array(got);let pos=0;
-  for(const c of chunks){buf.set(c,pos);pos+=c.byteLength}
-  d=buf.buffer;
- }else{
-  d=await r.arrayBuffer();
- }
- setLoadP(75,'正在解析校园模型','正在读取教学楼与林荫道网格…');
- await new Promise(res=>requestAnimationFrame(res));
+ const d=await r.arrayBuffer();
  const v=new DataView(d);
  if(v.getUint32(0,true)!==0x46546c67)throw Error("GLB");
  let size=v.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(d,20,size))),off=28+size;
@@ -790,11 +770,9 @@ function surface(name,c){
 
 
 async function run(){
-const {j,array,images}=await loadGLB();
-setLoadP(78,'正在搭建教学楼与道路','摆放建筑、林荫道与紫光桥…');
-await new Promise(res=>requestAnimationFrame(res));
 const cv=$('scene'),renderer=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'}),scene=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.13,2700),unit=V(0,1,0);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+const [_,{j,array,images}]=await Promise.all([hdWorld.load(scene,T,touch,setLoadP),loadGLB()]);
 let fog=scene.fog=new T.FogExp2(0xe6e0ce,.0077),skyLight=new T.HemisphereLight(0xe2efff,0xead3b8,1.7),key=new T.DirectionalLight(0xffdfaf,2.13);
 scene.add(skyLight,key,key.target);key.target.position.set(44,0,15);key.position.set(-12,85,81);key.castShadow=true;
 let sh=key.shadow;sh.mapSize.set(touch?1024:2048,touch?1024:2048);Object.assign(sh.camera,{left:-125,right:125,bottom:-97,top:100,near:.5,far:330});sh.camera.updateProjectionMatrix();sh.normalBias=.041;sh.bias=-.000135;
@@ -804,7 +782,7 @@ let bike=group(),fork=group(bike),front=group(fork),rear=group(bike),avatar=grou
 const zone=(x,z,w,d,h=8)=>rocks.push([x-w*.5,z-d*.5,x+w*.5,z+d*.5,h]),circle=(x,z,r)=>rounds.push([x,z,r]);
 const basic=p=>new T.MeshBasicMaterial(p),lam=p=>new T.MeshLambertMaterial(p),phong=p=>new T.MeshPhongMaterial(p);
 fork.position.z=-.54;rear.position.set(0,.347,.54);front.position.set(0,.347,0);
-let water;
+let water={offset:{x:0,y:0}};
 
 let skyMode=false,whiteMode=false,geo=[],marks=[],district=[],shX=-2e4,shZ=-2e4;
 const backgroundParts=[];
@@ -866,7 +844,7 @@ const env=new T.CubeTexture(Array.from({length:6},(_,i)=>canvas(256,256,(g,w,h)=
  }
 })));env.colorSpace=T.SRGBColorSpace;env.needsUpdate=true;
 for(let [name,r] of Object.entries({Silver:.8,Metal:.52,Gild:.21,PorticoGlass:.153,Glass:.27,GlassBlue:.20,Pool:.22,Stem:.208,Lattice:.45})){
- let m=mats[name];m.envMap=env;m.reflectivity=r;m.combine=T.MixOperation
+ let m=mats[name];if(!m)continue;m.envMap=env;m.reflectivity=r;m.combine=T.MixOperation
 }
 for(let m of shine){m.envMap=env;m.reflectivity=.144;m.combine=T.MixOperation}
 const vehicle={BikeFork:fork,BikeFrame:bike,BikeFront:front,BikeRear:rear};
@@ -908,7 +886,7 @@ function words(txt,x,y,z,w,h,a=0,fg='#fff0c6',bg='',sty='serif',sub=''){
 }
 
 // Integrated geometry replaces the name signs and clock hands.
-for(let obj of site.buildings){
+if(!hdWorld.ready)for(let obj of site.buildings){
  if([61,62,59,52,56,53,46,40,38,67,68,69,70,71,79,80,81].includes(obj.id)||!(obj.type==='res'||[37,38,82,53,43,58].includes(obj.id)))continue;
  let edges=obj.p.map(([x,z],i)=>{
  let [X,Z]=obj.p[(i+1)%obj.p.length],a=atan2(Z-z,x-X),L=hypot(X-x,Z-z),u=0;
@@ -949,7 +927,7 @@ void main(){
  col=mix(col,storm*(1.-n*.754),rain*.962);
  gl_FragColor=vec4(col,1.);
 }`});
-let sky=mesh(new T.SphereGeometry(2110,32,18),skyMat);sky.renderOrder=9;
+let sky=mesh(new T.SphereGeometry(2110,32,18),skyMat);sky.renderOrder=9;if(hdWorld.ready)sky.visible=false;
 
 const stampCache=new Map,geometry={box:new T.BoxGeometry(1,1,1),ball:new T.SphereGeometry(1,14,10),rod:new T.CylinderGeometry(1,1,1,8),cone:new T.CylinderGeometry(.67,1,1,7),plane:new T.PlaneGeometry(1,1),bush:new T.IcosahedronGeometry(1,0),twig:new T.CylinderGeometry(.54,1,1,5,1,true)};
 let v0=new T.Object3D();
@@ -972,6 +950,7 @@ function tree(x,z,h=9,pal=0,far=false){
  bough8(x,z,h,pal,far)
 }
 function sightline(x,z){return (x>-293&&x< -256&&z>-38&&z< -13)||(x>-287&&x< -237&&z>66&&z<117)||(x>-312&&x< -217&&z>195&&z<245)||(x> -221&&x<-205&&z>161&&z<204)||(x>-412&&x< -362&&abs(z)<22)}
+if(!hdWorld.ready){
 for(let [x,z,h,v] of site.trees){if(sightline(x,z)||noScatter(x,z))continue;
  let cosA=cos(1.375),sinA=sin(1.375),u=(x-238)*cosA-(z+7)*sinA,d=(x-238)*sinA+(z+7)*cosA;
  if(d>-13&&d<62&&abs(u)<15.1)continue;
@@ -986,6 +965,7 @@ for(let side of [-1,1]){
  }
 }
 for(let z=-145;z< -80;z+=9)tree(-44.5+.257*(z+177.8),z,9.2,0);
+}
 let lamps=[];
 function lamp(x,z){
  circle(x,z,.18);ao(x,z,1.36,1.36);
@@ -998,7 +978,7 @@ function lamp(x,z){
  lamps.push([x,z]);
  stamp('plane',0xffbd60,x,.093,z,8.6,8.6,1,0,-PI/2,4)
 }
-for(let q of site.lamps)if(!noScatter(...q)&&!sightline(...q)&&!(q[0]>-235&&q[0]<-209&&q[1]>147&&q[1]<170))lamp(...q);
+if(!hdWorld.ready)for(let q of site.lamps)if(!noScatter(...q)&&!sightline(...q)&&!(q[0]>-235&&q[0]<-209&&q[1]>147&&q[1]<170))lamp(...q);
 
 // Edge-work. In addition to the GLB, repeated iron pieces are instance batches.
 // Dark rails and masonry are interpretive; only athletic mesh is photo-backed.
@@ -1116,8 +1096,9 @@ function edgeBuilder(){
   let b=obj.boundingSphere;fence5.push([obj,b.center.x,b.center.z,b.radius,f])
  }
 }
-edgeBuilder();
+if(!hdWorld.ready)edgeBuilder();
 // Field-side trees and shaded benches. Neither placed on a lane centerline.
+if(!hdWorld.ready){
 for(let v=-45;v<=48;v+=7.48){
  let [x,z]=matPoint(-787,16,-.183,57.49,v);
  if(abs(abs(v)-27)>4.27)tree(x,z,9.43+sin(v)*.773,0,false)
@@ -1126,6 +1107,7 @@ for(let [x,z] of [[-386,-48.09],[-408,-55.78],[-398,55.75],[-442,-57.32],[-458.6
  if(!noScatter(x,z))tree(x,z,7.87+sin(x)*.747,1,false)
 }
 for(let [x,z]of [[-377.6,-55.8],[-407,-48.1],[-456.65,-57.31],[-460,-49.36],[-457.1,33.4],[-380,55.02],[-415,64],[-403,-164.81]])lamp(x,z);
+}
 function bench5(x,z,a){
  let part=(u,y,v,w,h,d,c)=>{let [X,Z]=matPoint(x,z,a,u,v);stamp('box',c,X,y,Z,w,h,d,a)};
  ao(x,z,2.5,1.402);for(let i=0;i<5;i++)part(0,.473,.109*i-.228,1.918,.066,.089,0x995832);
@@ -1136,11 +1118,11 @@ function bench5(x,z,a){
  for(let i=0;i<3;i++)part(0,.632+i*.136,-.27,1.899,.101,.065,0xad6d46);
  for(let i of [-.7,0,.7]){let [X,Z]=matPoint(x,z,a,i,0);circle(X,Z,.351)}
 }
-for(let [x,z,a] of [[-398,-48.267,3.102],[-389.83,-55.49,-.042],[-414.7,-49.3,3.102],[-460.91,-58.59,0],[-395.92,55.94,0],[-383.41,63.26,PI]])bench5(x,z,a);
+if(!hdWorld.ready)for(let [x,z,a] of [[-398,-48.267,3.102],[-389.83,-55.49,-.042],[-414.7,-49.3,3.102],[-460.91,-58.59,0],[-395.92,55.94,0],[-383.41,63.26,PI]])bench5(x,z,a);
 
 
 // Background fringe is scenography only, never shown in survey or the plan.
-{
+if(!hdWorld.ready){
  let items=[],bg=new T.Object3D();
  function scenery(x,z,w,d,h,c){
  bg.position.set(x,grade(x,z)+h*.5-1.05,z);bg.scale.set(w,h,d);bg.updateMatrix();items.push([bg.matrix.clone(),c])}
@@ -1160,7 +1142,7 @@ for(let [x,z,a] of [[-398,-48.267,3.102],[-389.83,-55.49,-.042],[-414.7,-49.3,3.
  items.forEach(([m,c],i)=>{rim.setMatrixAt(i,m);rim.setColorAt(i,color(c))});scene.add(rim);backgroundParts.push(rim)
 }
 // Outer verge, well outside the walkable polygon. Keep its random stream local.
-{
+if(!hdWorld.ready){
  let hold=seed;seed=401778;let count=rounds.length,trees=nTree;
  for(let k=0;k<35;k++){
   let x=-167+6.924*k,z=-241.65-.26*(x+60)+random(-3.998,4.2);
@@ -1168,6 +1150,7 @@ for(let [x,z,a] of [[-398,-48.267,3.102],[-389.83,-55.49,-.042],[-414.7,-49.3,3.
  }
  rounds.length=count;nTree=trees;seed=hold
 }
+if(!hdWorld.ready){
 for(let i=0;i<12;i++)if(i!==9)lamp(sin(tau*i/12)*56.6,cos(tau*i/12)*56.6);
 for(let x of [-116,-146,-178,-229,-254,-283,-305])for(let s of [-1,1]){
   let z=-1+(x<-205?11.2:10.26)*s;
@@ -1180,6 +1163,7 @@ for(let x of [-116,-146,-178,-229,-254,-283,-305])for(let s of [-1,1]){
 for(let x=-878;x< -87;x+=12.873){ // stop the outer row before the paved Gate 2 approach
  if([ -675,-339,-63].some(X=>abs(X-x)<16))continue;
  let z=-194.3+sin(.173*x)*.492;tree(x,z,7.419+sin(x)*1.84,1,true)
+}
 }
 // Local palette and clipped fan leaves. No source photograph or billboard.
 // A separate stable seed keeps leaf edits independent of the bicycle shuffle.
@@ -1310,6 +1294,7 @@ crown7();
 let canopy=lam({vertexColors:true}),globe=lam({emissive:0xffd094,emissiveIntensity:.15}),spill=basic({map:glower,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
 const leafMaterial=lam({side:T.DoubleSide});
 let batchMaterials=[lam({}),basic({map:shadeTex,transparent:true,opacity:.68,depthWrite:false}),canopy,globe,spill,leafMaterial,branchInk9];
+if(!hdWorld.ready){
 for(let {g,variant,items} of stampCache.values()){
  let o=new T.InstancedMesh(geometry[g],batchMaterials[variant],items.length);
  items.forEach(([m,c],i)=>{o.setMatrixAt(i,m);o.setColorAt(i,color(c))});o.castShadow=variant===0||variant===2||variant===6;o.receiveShadow=variant===6||variant===0||variant===5||variant===2;scene.add(o)
@@ -1317,12 +1302,13 @@ for(let {g,variant,items} of stampCache.values()){
  o.computeBoundingSphere();let bb=o.boundingSphere;
  nearChunks.push([o,bb.center.x,bb.center.z,bb.radius]);district.push([o,variant])
 }
+}
 function sign(x,z,t,a=0){
  let m=lam({color:0x29464a}),w=2.7;
  let post=mesh(new T.CylinderGeometry(.044,.068,2.5,9),m);post.position.set(x,1.25+grade(x,z),z);circle(x,z,.1);
  for(let i of [0,PI])words(t,x+.036*sin(a+i),2.32,z+.036*cos(a+i),w,.5,a+i,'#fff8ce','#1f4f4a','sans-serif');
 }
-
+if(!hdWorld.ready){
 sign(-51.5,-122,'旭日广场 ↑　图书馆 →',PI+.254);
 sign(-72,-22,'图书馆 ↑　经管学院 ↗',PI/2);
 sign(-186,21.9,'↑ 图书馆　← 南环路',PI/2);
@@ -1334,6 +1320,7 @@ for(let [x,z,a,t] of ways.signs)sign(x,z,t,a);
 for(let [x,z,a,t] of ways.park)if(!t.includes('弧口')){
  let [X,Z]=matPoint(x,z,a,t.includes('示意')?4.62:2.47,.162);
  for(let s of [0,PI])words(t,X+.081*sin(a+s),2.307,Z+.081*cos(a+s),t.includes('示意')?2.2:1.533,.357,a+s,'#edf3d6','#215064','sans-serif')
+}
 }
 function refreshVisibility(x,z){
  if(!skyMode&&hypot(x-shX,z-shZ)<16)return;
@@ -1426,6 +1413,7 @@ for(const o of scene.children){
 function tiltAt(x,z,a){return atan2(streetY(x+.54*sin(a),z-.54*cos(a))-streetY(x-.54*sin(a),z+.54*cos(a)),1.08)}
 function streetY(X,Z){
  if(inside5)return inside5.floor(X,Z);
+ if(hdWorld.ready)return hdGround.heightAt(X,Z,typeof p!=='undefined'?(p._y??0):0);
  let h=max(steps(X,Z)||-.019,hallHeight(X,Z));
  if((X< -431&&Z>87||Z>298)&&X< -50)h=max(h,courtY9(X,Z));
  if(X< -700||Z>348){
@@ -1577,7 +1565,7 @@ for(let [i,x,z,X,Z,j,phase]of [[27,-505.1,-21.51,-470.5,-21.51,4,.12],[30,-466.6
  student({D,road:'dorm'+i,point:t=>[x+ux*t,z+uz*t,atan2(ux,-uz)]},j,phase)
 }
 let pushing=false;
-let fromWalk={x:0,z:0};let player={x:-73.624,z:-187.304,a:2.248},park={x:-64.67,z:-195.21,a:2.889},ride=false,paused=false,night=false,dusk=0,orbit=0,tilt=.097,zoom=1,zoomTarget=1,clock=0,headA=2.158,changed=-8,dist=0,wasHere=0,active=false,current='',first=true;
+let fromWalk={x:0,z:0};let player={x:36.0,z:-172.0,a:2.95,_y:-4.68},park={x:34.5,z:-170.0,a:2.95},ride=false,paused=false,night=false,dusk=.5,orbit=0,tilt=.055,zoom=1,zoomTarget=1,clock=0,headA=2.95,changed=-8,dist=0,wasHere=0,active=false,current='',first=true;
 let keyset={},drag=null,joyID=null,jx=0,jy=0,touchHold=false,toastEnd=0,linger=0;
 const p=player,space=(a,b)=>hypot(a.x-b.x,a.z-b.z),mode=$('mod');
 
@@ -1693,6 +1681,7 @@ function free(x,z,r=.33,cam=false){
  return freeOutside(x,z,r,cam,ride||pushing)
 }
 function freeOutside(x,z,r,cam,withBike){
+ if(hdWorld.ready)return hdGround.freeWeb(x,z,r,cam,typeof p!=='undefined'?(p._y??hdGround.heightAt(x,z,0)):0);
  if(!cam&&!inside(x,z,base))return false;
  if(!cam&&withBike&&stairZone(x,z))return false;
  let bins=qCells.get(bucket(x,z));
@@ -1763,10 +1752,10 @@ function mountBike(explicit=false){
  vel=0;turn=0;orbit=0;changed=clock;updateMode()
 }
 function reset(){invalidateRace7();chasingReset7();side7=false;$('follow7').textContent='侧面跟拍';if(inside5)leave5(true);clearHop();moving=0;
- Object.assign(p,{x:-73.624,z:-187.304,a:2.248});pushing=false;cycles.forEach((o,id)=>dockAt(id,o.home));choose(nearest());previousRide=-1;release();zoom=1;
- vel=step=turn=lean=orbit=mount=0;tilt=.097;headA=2.158;active=false;ride=false;first=true;updateMode();update5();tell('回到博硕路 · 雕塑门')
+ Object.assign(p,{x:36.0,z:-172.0,a:2.95,_y:-4.68});pushing=false;cycles.forEach((o,id)=>dockAt(id,o.home));choose(nearest());previousRide=-1;release();zoom=zoomTarget=1;
+ vel=step=turn=lean=orbit=mount=0;tilt=.055;headA=2.95;active=false;ride=false;first=true;updateMode();update5();tell('回到博硕路 · 雕塑门')
 }
-let period=0, rainOn=false,wet=0;
+let period=1, rainOn=false,wet=0;
 const names=['晴昼','黄昏','夜晚'], weatherIcons=['sun','set','moon'];
 function weatherUI(){
  icon('skyicon',weatherIcons[period]);$('timeText').textContent=names[period];
@@ -1908,7 +1897,7 @@ function lighting(dt){
  skyMat.uniforms.night.value=n;skyMat.uniforms.rain.value=q;
  fog.color.set(0xe3e9ec).lerp(color(0xf7b789),warm).lerp(color(0x32385c),nightMix).lerp(color(0x9fb9ce).lerp(color(0x202d46),nightMix),q*.79);
  fog.density=(.00447+.0006*n+.0032*q);puddleGlow.value=warm;puddleNight.value=nightMix;puddleTime.value=reduce?0:clock;puddleRain.value=q;
- for(let [name,r] of Object.entries({Silver:.73,Metal:.45,Gild:.21,Glass:.33,GlassBlue:.278,Pool:.27,Stem:.208,Lattice:.45}))mats[name].reflectivity=r*(1-.88*n)*(1-.47*q);
+ for(let [name,r] of Object.entries({Silver:.73,Metal:.45,Gild:.21,Glass:.33,GlassBlue:.278,Pool:.27,Stem:.208,Lattice:.45}))if(mats[name])mats[name].reflectivity=r*(1-.88*n)*(1-.47*q);
  for(let m of shine)m.reflectivity=.157*(1-.9*n)*(1-.49*q);
 let lit=clamp(n*1.48-.169+q*.288,0,1);
  globe.emissiveIntensity=.04+lit*2.786;spill.opacity=lit*(.451+q*.264);
@@ -1916,32 +1905,39 @@ let lit=clamp(n*1.48-.169+q*.288,0,1);
 }
 
 const stops=[
- ['博硕路 · 雕塑门',-65.27,-197.68,2.889],
- ['旭日广场 · 大菜花',24,.12,-1.57],
- ['经管钟楼',-56,-10.37,-.88],
- ['净月图书馆',-336,.45,-1.566],
- ['传媒科学学院',-69,23.5,-2.25],
- ['净月大街 · 一号门',256.9,-3.24,-1.372],
- ['紫光桥',105,-6.48,-.233],
- ['美术音乐楼',-17,103,2.99],
- ['综合教学楼',-272,160,-3.11],
- ['综合体育馆',-244,295,-2.84],
- ['东区田径场',-250,480,.12],
- ['东区宿舍',242,378,.61],
- ['西区田径场',-787,32,.2],
- ['第二食堂',-353,103,-1.55],
- ['光华公寓',-622,-1,-.27],
- ['净月学生一舍',-748,-161,-2.851],
- ['西南公寓',-814,210,-1.46],
- ['南环路',-501,156,1.57],
- ['信息科学与技术学院',-217.65,164.154,-.425],
- ['校训石',-76.371,.394,-1.57],
- ['冬华公寓 · 连廊',-439,208.65,1.57],
- ['环境学院 · 内院',-266.42,225.388,.018],
- ['政法学院 · 步行街',-272.74,-13.156,-.005],
- ['外国语学院 · 旧导览 36（北区）',-251.169,90.674,-PI/2],
- ['环境学院 · 转角景石',-207.916,202.875,-1.253],
- ['外国语学院 · 现址方向（南区示意）',79.901,439.76,-2.885]
+ ['博硕路 · 雕塑门',36.0,-172.0,2.95],
+ ['旭日广场 · 大菜花',69.0,-15.6,-1.57],
+ ['经管钟楼',-6.0,-15.0,-1.57],
+ ['净月图书馆',-301.0,0.0,-1.57],
+ ['传媒科学学院',5.0,24.4,-2.25],
+ ['净月大街 · 一号门',304.0,-2.0,-1.57],
+ ['紫光桥',182.0,-2.0,-1.57],
+ ['美术音乐楼',55.0,145.0,2.99],
+ ['综合教学楼',-196.0,147.0,-3.11],
+ ['综合体育馆',-175.0,285.0,-2.84],
+ ['东区田径场',-216.0,451.0,.12],
+ ['东区宿舍',220.0,320.0,.61],
+ ['西区田径场',-656.0,0.0,.2],
+ ['第一食堂',-271.0,-103.0,-1.55],
+ ['第二食堂',-271.0,103.0,-1.55],
+ ['星华公寓',-399.0,-10.0,-1.57],
+ ['日华公寓',-426.0,-80.0,-1.57],
+ ['月华公寓',-426.0,40.0,-1.57],
+ ['春华公寓',-426.0,100.0,-1.57],
+ ['信息科学与技术学院',-135.0,166.0,-.425],
+ ['曲水映馆',-163.0,-15.9,-1.57],
+ ['经管楼树庭',-162.0,-15.6,-1.57],
+ ['政法学院 · 步行街',-191.0,-26.7,-1.57],
+ ['教学楼石廊',-152.5,34.8,-1.57],
+ ['步行街',-86.0,-1.0,-1.57],
+ ['环境学院',-186.0,223.0,.018]
+];
+// Re-anchor the 4 indoor venue doors to exact HD campus entrances
+ways.doors=[
+ {id:1,name:'图书馆',x:-301.0,z:0.0,r:8,span:8,stop:3},
+ {id:2,name:'一食堂',x:-271.0,z:-103.0,r:8,span:8,stop:13},
+ {id:3,name:'二食堂',x:-271.0,z:103.0,r:8,span:8,stop:14},
+ {id:4,name:'体育馆',x:-175.0,z:285.0,r:8,span:8,stop:9}
 ];
 // One animated rig follows the selected bicycle. Each parked bike has its own coordinates,
 // colour, extras and baked mesh at the same scale. Entering the map never erases a ride.
@@ -2035,7 +2031,18 @@ function bay(x,z,a,k,m){
 }
 // Slots are immutable pavement coordinates exported to the Blender build as bays.json.
 // Player map destinations and parking never share a source of truth.
-const racks=[{"name":"雕塑门外沿","road":104,"start":1,"x":-71.668,"z":-184.619,"dx":0.972224,"dz":-0.234054,"a":-0.236245,"n":5,"gap":1.47},{"name":"经管钟楼外","road":40,"start":0,"x":-106.988,"z":-19.524,"dx":-0.999997,"dz":-0.002616,"a":-3.138977,"n":5,"gap":1.47},{"name":"传媒门外","road":100,"start":0,"x":-85.412,"z":28.195,"dx":0.796162,"dz":-0.605083,"a":2.491722,"n":5,"gap":3.11},{"name":"图书馆东","road":21,"start":0,"x":-365.436,"z":16.974,"dx":-0.005805,"dz":0.999983,"a":1.576601,"n":4,"gap":1.47},{"name":"信息学院外","road":3,"start":6,"x":-242.252,"z":150.538,"dx":0.999987,"dz":-0.005016,"a":3.136576,"n":5,"gap":1.47},{"name":"综合楼前","road":3,"start":6,"x":-292.965,"z":164.033,"dx":0.999987,"dz":-0.005016,"a":-0.005017,"n":3,"gap":1.47},{"name":"一号门内","road":24,"start":2,"x":211.028,"z":-10.489,"dx":-0.987829,"dz":0.155543,"a":2.985415,"n":3,"gap":1.95},{"name":"音乐楼前","road":32,"start":0,"x":-8.295,"z":118.039,"dx":-0.99934,"dz":0.036323,"a":-0.036331,"n":3,"gap":1.47},{"name":"教学西路","road":41,"start":0,"x":-262.524,"z":-13.019,"dx":-0.99978,"dz":-0.020958,"a":0.020959,"n":3,"gap":1.47},{"name":"冬华公寓路旁","road":73,"start":0,"x":-439.965,"z":192.398,"dx":-0.010752,"dz":0.999942,"a":1.581549,"n":3,"gap":1.47},{"name":"体育馆北路","road":18,"start":1,"x":-265.407,"z":297.15,"dx":-0.999977,"dz":-0.006743,"a":-3.13485,"n":3,"gap":1.47},{"name":"东区南路","road":14,"start":0,"x":136.031,"z":299.758,"dx":-0.999954,"dz":-0.009558,"a":-3.132035,"n":3,"gap":1.47},{"name":"西区学生一舍","road":49,"start":0,"x":-741.981,"z":-155.997,"dx":-0.99998,"dz":0.006369,"a":-0.006369,"n":3,"gap":1.47},{"name":"南环路","road":75,"start":0,"x":-335.982,"z":251.926,"dx":-0.014924,"dz":0.999889,"a":1.585721,"n":3,"gap":1.47},{"name":"二食堂东侧","road":36,"start":0,"x":-356.658,"z":114.031,"dx":-0.005772,"dz":0.999983,"a":-1.565025,"n":3,"gap":1.47}],slots=[];
+const racks=[
+ {name:'雕塑门外沿',x:32.0,z:-168.0,a:2.95,n:4,gap:1.47},
+ {name:'旭日广场',x:66.0,z:-18.0,a:-1.57,n:4,gap:1.47},
+ {name:'经管钟楼外',x:-6.0,z:-18.0,a:-1.57,n:4,gap:1.47},
+ {name:'图书馆前',x:-296.0,z:-4.0,a:-1.57,n:4,gap:1.47},
+ {name:'一食堂前',x:-268.0,z:-100.0,a:-1.57,n:3,gap:1.47},
+ {name:'二食堂前',x:-268.0,z:100.0,a:-1.57,n:3,gap:1.47},
+ {name:'综合教学楼',x:-194.0,z:144.0,a:0,n:3,gap:1.47},
+ {name:'体育馆前',x:-175.0,z:281.0,a:0,n:3,gap:1.47},
+ {name:'紫光桥东',x:184.0,z:-4.0,a:-1.57,n:3,gap:1.47},
+ {name:'星华公寓',x:-396.0,z:-10.0,a:-1.57,n:3,gap:1.47}
+],slots=[];
 
 const touristCount=stops.length;
 function standPoint(i){
@@ -2044,7 +2051,8 @@ function standPoint(i){
   let x=b.x+l*sin(b.a)+d*cos(b.a),z=b.z-l*cos(b.a)+d*sin(b.a);
   if(free(x,z,.42))return {x,z,a:b.a+PI}
  }
- throw Error('no pedestrian space at bay '+i)
+ if(hdWorld.ready){const sp=hdGround.placeWeb(b.x,b.z);if(sp)return {x:sp.x,z:sp.z,a:b.a+PI}}
+ return {x:b.x,z:b.z,a:b.a+PI}
 }
 // Persistent random layout: identical on reload, new on explicit reshuffle.
 let lotSeed=41037,lcg=0;
@@ -2070,8 +2078,9 @@ racks.forEach((b,m)=>{
  let first=slots.length;
  for(let i=0;i<b.n+2;i++){
   let d=i-(b.n+1)*.5;
-  let s={x:b.x+cos(b.a)*d,z:b.z+sin(b.a)*d,a:b.a,m,no:first+i};
-  if(!free(s.x,s.z,.51))throw Error('bay clearance '+m+':'+i);
+  let sx=b.x+cos(b.a)*d,sz=b.z+sin(b.a)*d;
+  if(hdWorld.ready&&!free(sx,sz,.45)){const sp=hdGround.placeWeb(sx,sz);if(sp){sx=sp.x;sz=sp.z}}
+  let s={x:sx,z:sz,a:b.a,m,no:first+i};
   b.stalls.push(s);slots.push(s);
  }
  let seq=0;for(let j of randomSlots(b.n,m)){
@@ -2111,10 +2120,14 @@ function pushSet(){
 }
 function spawnLoc(i){
  if(!stops[i])return null;
- let [,x,z,a]=stops[i],entry=ways.doors.find(d=>(d.stop??d.id+40)===i);
+ let [,x,z,a]=stops[i];
+ if(hdWorld.ready){
+  const sp=hdGround.placeWeb(x,z);
+  if(sp)return {x:sp.x,z:sp.z,a,_y:sp.y};
+ }
+ let entry=ways.doors.find(d=>(d.stop??d.id+40)===i);
  for(let off of [0,2,-2,4,-4,7,-7,12,-12]){
   let X=x+off*cos(a),Z=z+off*sin(a);
-  // Preflight in the destination space. Inventory and player state are still untouched.
   if(entry&&(abs(X-entry.x)>=entry.r||abs(Z-entry.z)>=entry.span))continue;
   if(Number.isFinite(X+Z+a)&&freeOutside(X,Z,.595,false,false))return {x:X,z:Z,a}
  }
@@ -2138,6 +2151,15 @@ function clearOfRoads(x,z){
 }
 function curbPoint(){
  if(!ride&&!pushing)return null;
+ if(hdWorld.ready){
+  const bx=p.x+sin(p.a)*1.1,bz=p.z-cos(p.a)*1.1;
+  if(freeOutside(bx,bz,.55,false,false)){
+   const sx=p.x-cos(p.a)*1.15,sz=p.z-sin(p.a)*1.15;
+   const stand=freeOutside(sx,sz,.4,false,false)?{x:sx,z:sz,a:p.a}:{x:p.x,z:p.z,a:p.a};
+   return {x:bx,z:bz,a:p.a,stand};
+  }
+  return null;
+ }
  let result=null,limit=4.06;
  for(let e of edges){
   if(!e.ok)continue;
@@ -2409,6 +2431,7 @@ function renderActor(dt){
  let x=lerp(ride?fromWalk.x:p.x,park.x,m),z=lerp(ride?fromWalk.z:p.z,park.z,m),y=.056*sin(m*PI);
  detail7(hero7,lightMode&&framing!==2);
  let [floor9,view9]=chassis9(x,z,dt,m);
+ p._y=floor9;
  avatar.position.set(x,y+floor9+.0012+hop,z);avatar.rotation.set(tiltAt(x,z,p.a)*m,-p.a,lean*m,'YXZ');
  bike.position.set(park.x,streetY(park.x,park.z)+(ride||pushing?-.009:.025),park.z);bike.rotation.set(tiltAt(park.x,park.z,park.a),-park.a,ride?lean:pushing?0:.051,'YXZ');fork.rotation.y=ride?-turn*.48:.11;
  personShade.material.opacity=.985-.88*hop;personShade.position.set(x,streetY(x,z)+.034,z);personShade.rotation.z=-p.a;
@@ -2444,20 +2467,21 @@ function inform(){
 
 // Overview and minimap share the model's metre grid. Bearing points grid north.
 const planPins=[
- [-35,-162,'雕塑门',0],[0,13,'旭日广场',1],[-126,-66,'钟楼',2],[-227,3,'步行街',22],
- [-410,3,'图书馆',41],[233,-13,'正门',5],[-781,7,'西区田径场',12],[-249,457,'东区田径场',10],
- [-549,57,'公寓区',14],[247,406,'东区公寓',11],[-261,219,'综合教学楼',8],[-5,174,'美术 · 音乐',7],
- [-803,248,'高级公寓',16],[-116,88,'传媒',4],[-395,112,'二食堂',55],[-396,-110,'一食堂',42],[-252,324,'体育馆',56]
+ [36,-172,'雕塑门',0],[69,-15,'旭日广场',1],[-6,-15,'经管钟楼',2],[-86,-1,'步行街',24],
+ [-301,0,'净月图书馆',3],[304,-2,'一号门',5],[-656,0,'西区运动场',12],[-216,451,'东区运动场',10],
+ [-399,-10,'公寓区',15],[220,320,'东区宿舍',11],[-196,147,'综合教学楼',8],[55,145,'美术 · 音乐',7],
+ [5,24,'传媒学院',4],[-271,103,'二食堂',14],[-271,-103,'一食堂',13],[-175,285,'体育馆',9],
+ [-163,-16,'曲水映馆',20],[182,-2,'紫光桥',6],[-191,-27,'政法学院',22]
 ];
 let planHover=null,planCursor=null,planPinBoxes=[];
-const planView={x:-277,z:161,scale:1,base:1,dpr:1,drag:null,moved:false};
+const planView={x:-180,z:100,scale:1,base:1,dpr:1,drag:null,moved:false};
 function fitPlanCanvas(reset=false){
  const c=$('plan');if(!c)return;
  const dpr=min(2,devicePixelRatio||1),W=max(320,Math.round(innerWidth*dpr)),H=max(240,Math.round(innerHeight*dpr));
  if(c.width!==W||c.height!==H){c.width=W;c.height=H}
  planView.dpr=dpr;
- planView.base=min(W/1440,H/880);
- if(reset||!planView.scale){planView.x=-277;planView.z=161;planView.scale=planView.base}
+ planView.base=min(W/1220,H/860);
+ if(reset||!planView.scale){planView.x=-180;planView.z=100;planView.scale=planView.base}
 }
 
 function mapping(big=false){
@@ -2473,36 +2497,24 @@ function mapping(big=false){
  function line(a,w,c){g.beginPath();a.forEach(([x,y],i)=>i?g.lineTo(X(x),Z(y)):g.moveTo(X(x),Z(y)));g.strokeStyle=c;g.lineCap='round';g.lineJoin='round';g.lineWidth=w*scale;g.stroke()}
  function pill(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 
- // Cozy twilight-sage RPG map base
+ // Cozy parchment RPG map base — draw pre-rendered HD campus_map.webp when ready
  g.fillStyle=big?'#ebe6da':'#e6e1d5';g.fillRect(0,0,W,H);
- if(big){
-  g.strokeStyle='rgba(120,112,96,0.14)';g.lineWidth=1*dpr;
-  for(let gx=-1400;gx<=900;gx+=100){let sx=X(gx);if(sx>=0&&sx<=W){g.beginPath();g.moveTo(sx,0);g.lineTo(sx,H);g.stroke()}}
-  for(let gz=-600;gz<=900;gz+=100){let sz=Z(gz);if(sz>=0&&sz<=H){g.beginPath();g.moveTo(0,sz);g.lineTo(W,sz);g.stroke()}}
+ if(hdWorld.mapImg&&hdWorld.mapImg.complete&&hdWorld.mapImg.naturalWidth>0){
+  const b=hdWorld.mapBounds;
+  g.drawImage(hdWorld.mapImg,X(b.x0),Z(b.z0),(b.x1-b.x0)*scale,(b.z1-b.z0)*scale);
+  if(big){
+   g.strokeStyle='rgba(120,112,96,0.12)';g.lineWidth=1*dpr;
+   for(let gx=-800;gx<=400;gx+=100){let sx=X(gx);if(sx>=0&&sx<=W){g.beginPath();g.moveTo(sx,0);g.lineTo(sx,H);g.stroke()}}
+   for(let gz=-300;gz<=500;gz+=100){let sz=Z(gz);if(sz>=0&&sz<=H){g.beginPath();g.moveTo(0,sz);g.lineTo(W,sz);g.stroke()}}
+  }
+  for(let d of ways.doors){disk(d.x,d.z,big?6.5:4.5,'#fff7d6');disk(d.x,d.z,big?4.2:3.2,'#179886')}
+ }else{
+  poly(site.osp,big?'#dce5d2':'#d7e2cc','rgba(148,166,136,0.55)',(big?2:1.6)*dpr);
+  for(let a of site.wet){poly(a,'#7bbad6','rgba(196,232,248,0.75)',(big?2:1.4)*dpr)}
+  for(let t of site.roads)line(t.q,t.w+(big?4.4:4.6),'rgba(165,156,140,0.65)');
+  for(let t of site.roads)line(t.q,t.w+(big?1.6:2.6),t.kind=='walk'?'#f3eee2':'#ffffff');
+  for(let d of ways.doors){disk(d.x,d.z,big?6.2:4.3,'#fff7d6');disk(d.x,d.z,big?4:3.0,'#179886')}
  }
- poly(site.osp,big?'#dce5d2':'#d7e2cc','rgba(148,166,136,0.55)',(big?2:1.6)*dpr);
- for(let a of site.wet){poly(a,'#7bbad6','rgba(196,232,248,0.75)',(big?2:1.4)*dpr)}
- // Road casing + sandstone surface
- for(let t of site.roads)line(t.q,t.w+(big?4.4:4.6),'rgba(165,156,140,0.65)');
- for(let t of site.roads)line(t.q,t.w+(big?1.6:2.6),t.kind=='walk'?'#f3eee2':'#ffffff');
- for(let [x,z,r,h,a] of site.tracks){
-  let l=[[x-.5*sin(a)*h,z-.5*cos(a)*h],[x+.5*sin(a)*h,z+.5*cos(a)*h]];
-  line(l,r*2+3,'rgba(120,104,88,0.28)');line(l,r*2,'#d47a5b');line(l,r*2-18,'#79b38c');
- }
- for(let [x,z,w,d,a] of site.courts)poly([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([u,v])=>[x+u*cos(a)+v*sin(a),z+v*cos(a)-u*sin(a)]),'#c9916d','rgba(255,244,214,0.3)',1.1*dpr);
- disk(0,0,58,'#5d8d59');disk(0,0,24,'#ebd9b6');disk(0,0,6,'#9b8e7c');
- for(let a of ways.lanes)line(a.q,a.w+(big?.6:1.15),'#f6ebd0');
- for(let s of ways.runs)line(s.q,s.kind==='mesh'?1.28:1.73,s.kind==='mesh'?'#3d6971':'#555b52');
-
- // 3D drop-shadowed building footprints
- g.save();g.translate((big?3.5:2)*dpr,(big?5.5:3)*dpr);
- for(let a of site.buildings)if(a.id!==81)poly(a.p,'rgba(90,78,66,0.22)');
- for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'rgba(90,78,66,0.22)');
- g.restore();
- for(let a of site.buildings)if(a.id!==81)poly(a.p,'#d68366','rgba(255,250,242,0.55)',(big?1.1:.7)*dpr);
- for(let q of ways.halls)for(let [x,z,w,d,h] of q.boxes)if(h>3)poly([[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],'#c46a4e','rgba(255,250,242,0.55)',(big?1.1:.7)*dpr);
- for(let a of site.hard)poly(a,'#8c553b');
- for(let d of ways.doors){disk(d.x,d.z,big?6.2:4.3,'#fff7d6');disk(d.x,d.z,big?4:3.0,'#179886')}
 
  // Bikes
  for(let i=0;i<cycles.length;i++)if(i!==chosen||(!ride&&!pushing)){
@@ -2587,12 +2599,18 @@ function mapping(big=false){
  }
 }
 function jumpXY(wx,wz,label){
- let tx=wx,tz=wz,ok=freeOutside(tx,tz,.68,false,false);
- if(!ok){
-  outer:for(let rad=2;rad<=28;rad+=2.5){
-   for(let k=0;k<16;k++){
-    let a=k*tau/16,cx=wx+cos(a)*rad,cz=wz+sin(a)*rad;
-    if(freeOutside(cx,cz,.68,false,false)){tx=cx;tz=cz;ok=true;break outer}
+ let tx=wx,tz=wz,ty=0,ok=false;
+ if(hdWorld.ready){
+  const sp=hdGround.placeWeb(wx,wz);
+  if(sp){tx=sp.x;tz=sp.z;ty=sp.y;ok=true}
+ }else{
+  ok=freeOutside(tx,tz,.68,false,false);
+  if(!ok){
+   outer:for(let rad=2;rad<=28;rad+=2.5){
+    for(let k=0;k<16;k++){
+     let a=k*tau/16,cx=wx+cos(a)*rad,cz=wz+sin(a)*rad;
+     if(freeOutside(cx,cz,.68,false,false)){tx=cx;tz=cz;ok=true;break outer}
+    }
    }
   }
  }
@@ -2601,7 +2619,7 @@ function jumpXY(wx,wz,label){
  if(inside5)leave5(true);
  side7=false;$('follow7').textContent='侧面跟拍';
  invalidateRace7();chasingReset7();clearHop();let was=vehicleEnd();
- Object.assign(p,{x:tx,z:tz,a:p.a});headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=false;
+ Object.assign(p,{x:tx,z:tz,a:p.a,_y:ty});headA=p.a;active=true;orbit=vel=turn=lean=moving=mount=0;ride=false;first=false;
  choose(nearest());updateMode();tilt=.038;zoom=zoomTarget=1;update5();
  let nearName=label;
  if(!nearName){let best=1e9;for(const [lx,ly,nm] of planPins){const d=hypot(tx-lx,tz-ly);if(d<best){best=d;nearName=nm+'附近'}}}
@@ -2859,7 +2877,7 @@ $('use').onclick=mountBike;$('eye').onclick=clean;$('sun').onclick=dayToggle;$('
 
 const ortho=new T.OrthographicCamera(-800,800,460,-460,1,4400);
 const skyRay=new T.Raycaster(),skyPlane=new T.Plane(new T.Vector3(0,1,0),0),skyHit=new T.Vector3();
-let oYaw=-.12,oPitch=1.01,oMag=1,oMagTarget=1,oX=-275,oZ=160;
+let oYaw=-.12,oPitch=1.01,oMag=1,oMagTarget=1,oX=-180,oZ=100;
 var skyDirty=true;
 function orbitSky(){
  let a=innerWidth/innerHeight,H=max(830,1510/a)/oMag/2;
@@ -2882,13 +2900,13 @@ function bird(v){
  release();skyMode=v;whiteMode=false;
  $('hud').classList.toggle('flying',v);$('survey').hidden=!v;cv.classList.toggle('sky-click',v);
  scene.fog=v?null:fog;scene.background=v?color(0xe6e5d0):null;
- sky.visible=avatar.visible=bike.visible=cycleShade.visible=bodyShadow.visible=personShade.visible=!v;
+ sky.visible=!hdWorld.ready&&!v;avatar.visible=bike.visible=cycleShade.visible=bodyShadow.visible=personShade.visible=!v;
  shX=shZ=-3e4;refreshVisibility(p.x,p.z);
  if(v){
   for(let fn of students)fn(0);
   renderer.shadowMap.enabled=false;
   renderer.setPixelRatio(min(1.25,devicePixelRatio||1));
-  oX=-275;oZ=160;oYaw=-.157;oPitch=.922;oMag=oMagTarget=1;paint();orbitSky();$('toast').style.opacity=0;skyDirty=true;
+  oX=-180;oZ=100;oYaw=-.157;oPitch=.922;oMag=oMagTarget=1;paint();orbitSky();$('toast').style.opacity=0;skyDirty=true;
  }else{
   renderer.shadowMap.enabled=true;renderer.shadowMap.needsUpdate=true;
   size();
@@ -3549,7 +3567,7 @@ function animate(time){
 
  if(skyMode){
   if(abs(oMag-oMagTarget)>.0015){oMag=smooth(oMag,oMagTarget,14,dt);skyDirty=true}else if(oMag!==oMagTarget){oMag=oMagTarget;skyDirty=true}
-  if(skyDirty){lighting(dt);if(whiteMode){skyLight.intensity=1.61;key.intensity=2.39}orbitSky();skyDirty=false;renderer.render(scene,ortho)}
+  if(skyDirty){lighting(dt);if(whiteMode){skyLight.intensity=1.61;key.intensity=2.39}orbitSky();hdWorld.update(ortho,period,dusk,wet,whiteMode,true);skyDirty=false;renderer.render(scene,ortho)}
   requestAnimationFrame(animate);return
  }
  zoom=smooth(zoom,zoomTarget,12,dt);
@@ -3562,7 +3580,7 @@ function animate(time){
  if(!reduce||!loaded){water.offset.x=Math.sin(clock*.253)*.036;water.offset.y=.024*sin(clock*.318);skyMat.uniforms.tick.value=clock}
  refreshVisibility(watch?watch.g.position.x:p.x,watch?watch.g.position.z:p.z);
  arrangeBikes();renderActor(dt);if(framing)updateFrame();stormView();for(let fn of students)fn(reduce?0:clock);questFrame7();renderCompanions(dt);inform();if(clock-lastMap>.033){mapping();lastMap=clock}
- drift6(clock);renderer.render(scene,cam);
+ drift6(clock);hdWorld.update(cam,period,dusk,wet,whiteMode,false);renderer.render(scene,cam);
  if(!loaded){loaded=true;setLoadP(100,'准备就绪','欢迎回到净月校园');setTimeout(()=>{const sp=$('splash');sp.style.opacity='0';sp.style.pointerEvents='none';setTimeout(()=>{sp.hidden=true},460)},110);if(!tipsAlways){tipsTimer=setTimeout(()=>{const kt=$('keytips');if(kt&&!tipsAlways)kt.classList.add('auto-hidden')},30000)}}
  requestAnimationFrame(animate)
 }

@@ -91,6 +91,11 @@ class Room:
         p=STATIC/name
         if not p.is_file():raise web.HTTPNotFound()
         return web.FileResponse(p,headers={'Cache-Control':'public,max-age=31536000,immutable','Vary':'Accept-Encoding'})
+    async def hd_asset(self,req):
+        name=req.match_info['asset']
+        p=STATIC/'hd'/name
+        if not p.is_file():raise web.HTTPNotFound()
+        return web.FileResponse(p,headers={'Cache-Control':'public,max-age=31536000,immutable','Vary':'Accept-Encoding'})
 
     async def play(self,req):
         if not self.active(self.who(req)):raise web.HTTPSeeOther('/')
@@ -260,7 +265,9 @@ class Room:
         a=web.Application(client_max_size=2048,middlewares=[self.guard])
         a.on_response_prepare.append(self.response_headers)
         a.cleanup_ctx.append(self.startup);a.on_shutdown.append(self.shutdown)
-        a.add_routes([web.get('/',self.front),web.get('/play',self.play),web.get('/avenue.jpg',self.image),web.get(r'/{asset:campus\.[a-f0-9]+\.glb}',self.campus_glb),
+        a.add_routes([web.get('/',self.front),web.get('/play',self.play),web.get('/avenue.jpg',self.image),
+                      web.get(r'/{asset:(?:campus|bike)\.[a-f0-9]+\.glb}',self.campus_glb),
+                      web.get(r'/hd/{asset:[a-z0-9_.-]+\.(?:bin|webp|jpg|png)}',self.hd_asset),
                       web.get('/session',self.flash),web.post('/enter',self.enter),web.post('/leave',self.leave),
                       web.get('/courtyard',self.channel),web.get('/healthz',self.flash)])
         return a
