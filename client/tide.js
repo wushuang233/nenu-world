@@ -14,7 +14,9 @@ const shore8=tex(canvas(448,1600,(g,w,h)=>{
  g.restore()
 }));
 shore8.colorSpace=T.NoColorSpace;shore8.wrapS=shore8.wrapT=T.ClampToEdgeWrapping;
-const tide8=mats.Pool;tide8.envMap=null;tide8.shininess=99;tide8.specular.set(0x7ca4ac);
+const tide8=mats.Pool;
+if(tide8){
+tide8.envMap=null;tide8.shininess=99;tide8.specular.set(0x7ca4ac);
 tide8.onBeforeCompile=s=>{
  Object.assign(s.uniforms,{shore8:{value:shore8},earth7:{value:earth7},riverClock:puddleTime,rain8:puddleRain,gold8:puddleGlow,night8:puddleNight});
  s.vertexShader='varying vec3 delta8;\n'+s.vertexShader.replace('#include <project_vertex>','delta8=(modelMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>');
@@ -81,6 +83,7 @@ tide8.onBeforeCompile=s=>{
  `)
 };
 tide8.customProgramCacheKey=()=>'BrookR5';
+}
 for(let n of ['Meadow','Loam','Rim','Verge','Riprap','Waterline','Mulch','Hedge','Evergreen','Lime','Abutment','Lintel']){
  let m=mats[n];if(!m)continue;
  const bank=['Loam','Rim','Verge','Riprap','Waterline'].includes(n);

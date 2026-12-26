@@ -1288,7 +1288,9 @@ const driftSeeds=[],fallTones=[0xf8bd45,0xf7d47a,0xe7932f,0xeca24f,0xf1be37,0x9d
 }
 
 
+if(!hdWorld.ready){
 __SPORTS__
+}
 const glower=tex(canvas(128,128,g=>{let a=g.createRadialGradient(64,64,1,64,64,64);a.addColorStop(0,'#fff');a.addColorStop(.46,'#ffffff73');a.addColorStop(1,'#ffffff00');g.fillStyle=a;g.fillRect(0,0,128,128)}));
 crown7();
 let canopy=lam({vertexColors:true}),globe=lam({emissive:0xffd094,emissiveIntensity:.15}),spill=basic({map:glower,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
@@ -3587,6 +3589,6 @@ function animate(time){
 requestAnimationFrame(animate);
 __TEST__
 }
-run().catch(e=>{console.error(e.stack||e);$('msg').textContent='请用新版 Chrome、Edge 或 Safari 打开，允许 WebGL 与硬件加速。'});
+run().catch(e=>{console.error(e.stack||e);$('msg').textContent='加载出错：'+(e?.message||e)+'（请允许 WebGL 与硬件加速）'});
 </script></body></html>
 
