@@ -1940,10 +1940,10 @@ const stops=[
 ];
 // Re-anchor the 4 indoor venue doors to exact HD campus entrances
 ways.doors=[
- {id:1,name:'图书馆',x:-301.0,z:0.0,r:8,span:8,stop:3},
- {id:2,name:'一食堂',x:-271.0,z:-103.0,r:8,span:8,stop:13},
- {id:3,name:'二食堂',x:-271.0,z:103.0,r:8,span:8,stop:14},
- {id:4,name:'体育馆',x:-175.0,z:285.0,r:8,span:8,stop:9}
+ {id:1,stop:3,label:'图书馆',x:-306.0,z:0.0,a:-1.5708,r:3.8,span:5.0},
+ {id:2,stop:13,label:'一食堂',x:-274.0,z:-103.0,a:-1.5708,r:3.6,span:3.6},
+ {id:3,stop:14,label:'二食堂',x:-274.0,z:103.0,a:-1.5708,r:3.6,span:3.6},
+ {id:4,stop:9,label:'体育馆',x:-175.0,z:288.0,a:-3.1416,r:3.8,span:3.8}
 ];
 // One animated rig follows the selected bicycle. Each parked bike has its own coordinates,
 // colour, extras and baked mesh at the same scale. Entering the map never erases a ride.
@@ -2041,11 +2041,11 @@ const racks=[
  {name:'雕塑门外沿',x:32.0,z:-168.0,a:2.95,n:4,gap:1.47},
  {name:'旭日广场',x:66.0,z:-18.0,a:-1.57,n:4,gap:1.47},
  {name:'经管钟楼外',x:-6.0,z:-18.0,a:-1.57,n:4,gap:1.47},
- {name:'图书馆前',x:-296.0,z:-4.0,a:-1.57,n:4,gap:1.47},
- {name:'一食堂前',x:-268.0,z:-100.0,a:-1.57,n:3,gap:1.47},
- {name:'二食堂前',x:-268.0,z:100.0,a:-1.57,n:3,gap:1.47},
+ {name:'图书馆前',x:-291.0,z:-14.0,a:-1.57,n:4,gap:1.47},
+ {name:'一食堂前',x:-262.0,z:-96.0,a:-1.57,n:3,gap:1.47},
+ {name:'二食堂前',x:-262.0,z:96.0,a:-1.57,n:3,gap:1.47},
  {name:'综合教学楼',x:-194.0,z:144.0,a:0,n:3,gap:1.47},
- {name:'体育馆前',x:-175.0,z:281.0,a:0,n:3,gap:1.47},
+ {name:'体育馆前',x:-175.0,z:274.0,a:0,n:3,gap:1.47},
  {name:'紫光桥东',x:184.0,z:-4.0,a:-1.57,n:3,gap:1.47},
  {name:'星华公寓',x:-396.0,z:-10.0,a:-1.57,n:3,gap:1.47}
 ],slots=[];
@@ -2079,13 +2079,38 @@ function rearrange(){
 }
 if($('shuffle'))$('shuffle').onclick=rearrange;
 
+const rackPadM=lam({color:0x4e545a}),rackLineM=lam({color:0xe8e4d8}),rackSteelM=phong({color:0xb8c0c6,shininess:38}),rackSignM=lam({color:0x214c62}),rackPostM=lam({color:0x36444c});
+const pSignTex=tex(canvas(128,128,(g,w,h)=>{g.fillStyle='#1f4b63';g.fillRect(0,0,w,h);g.strokeStyle='#f2efe4';g.lineWidth=8;g.strokeRect(8,8,w-16,h-16);g.fillStyle='#f8f6ee';g.font='bold 78px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('P',w/2,h/2+4)}));
+const rackFaceM=lam({map:pSignTex,side:T.DoubleSide});
 racks.forEach((b,m)=>{
+ if(hdWorld.ready){
+  const sp=hdGround.placeWeb(b.x,b.z);
+  if(sp){b.x=sp.x;b.z=sp.z}
+ }
  b.stalls=[];
- let first=slots.length;
- for(let i=0;i<b.n+2;i++){
-  let d=i-(b.n+1)*.5;
+ let first=slots.length,nSlots=b.n+2,width=nSlots+1.4;
+ if(hdWorld.ready){
+  const rg=group(),by=hdGround.heightAt(b.x,b.z,0);
+  rg.position.set(b.x,by,b.z);rg.rotation.y=-b.a;
+  const pad=mesh(geometry.box,rackPadM,rg);pad.scale.set(width,.04,2.45);pad.position.set(0,.02,0);
+  for(const zOff of [-1.14,1.14]){const ln=mesh(geometry.box,rackLineM,rg);ln.scale.set(width-.2,.012,.06);ln.position.set(0,.044,zOff)}
+  const rail=mesh(geometry.box,rackSteelM,rg);rail.scale.set(width-.5,.06,.09);rail.position.set(0,.08,.95);
+  for(let i=0;i<nSlots;i++){
+   const u=i-(nSlots-1)*.5;
+   const div=mesh(geometry.box,rackLineM,rg);div.scale.set(.05,.01,2.24);div.position.set(u-.5,.043,0);
+   for(const dx of [-.11,.11]){
+    const leg=mesh(geometry.rod,rackSteelM,rg);leg.scale.set(.022,.44,.022);leg.position.set(u+dx,.28,.82);leg.rotation.x=.22;
+   }
+   const top=mesh(geometry.box,rackSteelM,rg);top.scale.set(.26,.042,.042);top.position.set(u,.49,.87);
+  }
+  const px=width*.5-.28;
+  const post=mesh(geometry.rod,rackPostM,rg);post.scale.set(.042,1.82,.042);post.position.set(px,.92,.76);
+  const signBox=mesh(geometry.box,rackSignM,rg);signBox.scale.set(.56,.56,.07);signBox.position.set(px,1.92,.76);
+  for(const s of [-1,1]){const pl=mesh(new T.PlaneGeometry(.5,.5),rackFaceM,rg);pl.position.set(px,1.92,.76+s*.038);if(s<0)pl.rotation.y=PI}
+ }
+ for(let i=0;i<nSlots;i++){
+  let d=i-(nSlots-1)*.5;
   let sx=b.x+cos(b.a)*d,sz=b.z+sin(b.a)*d;
-  if(hdWorld.ready&&!free(sx,sz,.45)){const sp=hdGround.placeWeb(sx,sz);if(sp){sx=sp.x;sz=sp.z}}
   let s={x:sx,z:sz,a:b.a,m,no:first+i};
   b.stalls.push(s);slots.push(s);
  }
